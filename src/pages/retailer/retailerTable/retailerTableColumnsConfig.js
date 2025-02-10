@@ -18,6 +18,11 @@ export const retailerTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
+    // columnHelper.accessor("gst_number", {
+    //   header: "GST No.",
+    //   cell: (info) => info.getValue(),
+    //   footer: (props) => props.column.id,
+    // }),
     columnHelper.accessor("p_status", {
       header: "Profile Status",
       cell: (info) => info.getValue(),
@@ -74,7 +79,7 @@ export const retailerTableColumnsConfig = {
             }}
             onClick={() => handleOpenModal(props.row.original)}
           >
-            Pending
+            View & verify
           </button>
         </div>
       ),

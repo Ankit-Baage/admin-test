@@ -82,6 +82,14 @@ export const formConfig = {
       media_type: "image",
       disabled: true,
     },
+    {
+      id: "gstNumber",
+      type: "text",
+      defaultValue: formData.gst_number,
+      label: "GST Number",
+      placeholder: "GST Number",
+      disabled: true,
+    },
   ],
   order: (formData) => [
     {

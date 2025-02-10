@@ -87,7 +87,7 @@ export const Modal = () => {
       });
     } catch (error) {
       toast.update(id, {
-        render: error.message.displayMessage || "An error occurred!",
+        render: error?.data?.message?.displayMessage || "An error occurred!",
         type: "error",
         isLoading: false,
         autoClose: 2000,
@@ -192,7 +192,7 @@ export const Modal = () => {
         });
       } catch (error) {
         toast.update(id, {
-          render: error.message.displayMessage || "An error occurred!",
+          render: error?.data?.message?.displayMessage || "An error occurred!",
           type: "error",
           isLoading: false,
           autoClose: 2000,

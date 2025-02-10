@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.fd24c30e.css",
-    "main.js": "/static/js/main.b13361e8.js",
+    "main.js": "/static/js/main.16c07766.js",
     "static/js/453.a0db7fed.chunk.js": "/static/js/453.a0db7fed.chunk.js",
     "static/media/new_phone.svg": "/static/media/new_phone.4b078645c5682e0c8378ec37d42b1e7c.svg",
     "static/media/payment.svg": "/static/media/payment.c6989f2534cb32ea70bc1ee140d33fa2.svg",
@@ -35,11 +35,11 @@
     "static/media/totalSales.svg": "/static/media/totalSales.7ed645bb4f680be4ead79cbb47eb624b.svg",
     "static/media/dropDown__down__icon.svg": "/static/media/dropDown__down__icon.edb5649d97763e10cbc8.svg",
     "main.fd24c30e.css.map": "/static/css/main.fd24c30e.css.map",
-    "main.b13361e8.js.map": "/static/js/main.b13361e8.js.map",
+    "main.16c07766.js.map": "/static/js/main.16c07766.js.map",
     "453.a0db7fed.chunk.js.map": "/static/js/453.a0db7fed.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.fd24c30e.css",
-    "static/js/main.b13361e8.js"
+    "static/js/main.16c07766.js"
   ]
 }
