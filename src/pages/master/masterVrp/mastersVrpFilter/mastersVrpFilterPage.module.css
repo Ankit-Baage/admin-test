@@ -1,0 +1,24 @@
+.box {
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.box__content {
+  width: 50%
+}
+
+
+.box__btn{
+  border-radius: 4px;
+  padding: 12px 64px;
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 400;
+  font-family: "Poppins", sans;
+  color: #FFFFFF;
+  background-color: #FF6F3F;
+  cursor: pointer;
+}
