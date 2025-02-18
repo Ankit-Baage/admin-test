@@ -2,31 +2,38 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import { orderTableColumnsConfig } from "./orderTableColumnsConfig";
 import { Table } from "../../../component/table/Table";
-import { useDispatch } from "react-redux";
-import { onOpen } from "../../../store/orderActionModalSlice";
+import { useDispatch, useSelector } from "react-redux";
 import { openModal } from "../../../store/modalSlice";
+import { useGetOrderByIdQuery } from "../../../services/orderApiSlice";
 
 export const OrderTablePage = ({ data }) => {
   const [columnDefs, setColumnDefs] = useState([]);
+  const [orderId, setOrderId] = useState(null);
+
+  const { data: orderDetails, isLoading } = useGetOrderByIdQuery(orderId, {
+    skip: !orderId, // Avoid unnecessary API calls
+  });
 
   const dispatch = useDispatch();
+  console.log("orderDetails ", orderDetails)
   const handleOpenModal = useCallback(
     (rowData, identifier) => {
-      console.log(identifier);
+      setOrderId(rowData.id)
+      console.log(rowData.order_id)
       dispatch(
         openModal({
           component: "DynamicForm",
           uiData: {
             heading: "View And Verify",
             primaryButtonLabel: "Verify",
-            isGridRequired: true
+            isGridRequired: true,
           },
           configData: {
-            ...rowData,
-            identifier
+            ...orderDetails,
+            identifier,
           },
           operationType: identifier,
-          module: "order"
+          module: "order",
         })
       );
     },

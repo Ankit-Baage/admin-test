@@ -106,7 +106,7 @@ export const formConfig = {
       defaultValue: formData?.transaction_id,
       label: "Transaction Id",
       placeholder: "Transaction Id",
-      disabled: false, // Read-only field for update as well
+      disabled: true,
     },
     {
       id: "paymentStatus",
@@ -114,16 +114,17 @@ export const formConfig = {
       defaultValue: formData.payment_status,
       label: "Payment Status",
       placeholder: "Payment Status",
-      disabled: true, // Read-only field for update as well
+      disabled: true, 
     },
     {
-      id: "paymentDetails",
+      id: "razorpay",
       type: "text",
-      defaultValue: formData.payment_details,
-      label: "Payment Details",
-      placeholder: "Payment Details",
-      // disabled: true,
+      defaultValue: formData.rz_order_id,
+      label: "Razorpay order Id",
+      placeholder: "Razorpay order Id",
+      disabled: true, 
     },
+    
     {
       id: "status",
       type: "select",
@@ -141,6 +142,14 @@ export const formConfig = {
       defaultValue: formData?.url,
       url: formData?.url,
       urlLabel: formData?.urlLabel,
+    },
+    {
+      id: "paymentDetails",
+      type: "textarea",
+      defaultValue: formData.payment_details,
+      label: "Payment Details",
+      placeholder: "Payment Details",
+      disabled: true,
     },
   ],
   advertisement: (formData) => [
