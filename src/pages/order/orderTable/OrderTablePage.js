@@ -1,25 +1,30 @@
-import React, { useCallback, useEffect, useState } from "react";
-
-import { orderTableColumnsConfig } from "./orderTableColumnsConfig";
-import { Table } from "../../../component/table/Table";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { openModal } from "../../../store/modalSlice";
 import { useGetOrderByIdQuery } from "../../../services/orderApiSlice";
+import { orderTableColumnsConfig } from "./orderTableColumnsConfig";
+import { Table } from "../../../component/table/Table";
 
 export const OrderTablePage = ({ data }) => {
   const [columnDefs, setColumnDefs] = useState([]);
   const [orderId, setOrderId] = useState(null);
+  const [selectedRow, setSelectedRow] = useState(null);
+  const dispatch = useDispatch();
 
-  const { data: orderDetails, isLoading } = useGetOrderByIdQuery(orderId, {
-    skip: !orderId, // Avoid unnecessary API calls
+  // Fetch order details when orderId updates
+  const { data: orderDetails, isSuccess, isFetching } = useGetOrderByIdQuery(orderId, {
+    skip: !orderId, // Prevent unnecessary API calls
   });
 
-  const dispatch = useDispatch();
-  console.log("orderDetails ", orderDetails)
-  const handleOpenModal = useCallback(
-    (rowData, identifier) => {
-      setOrderId(rowData.id)
-      console.log(rowData.order_id)
+  // Handle row click - set orderId first
+  const handleOpenModal = (rowData, identifier) => {
+    setOrderId(rowData.id); // Step 1: Set orderId
+    setSelectedRow({ rowData, identifier }); // Step 2: Store rowData for later use
+  };
+
+  // Step 3: Open modal only when API has returned the latest data
+  useEffect(() => {
+    if (!isFetching && isSuccess && orderDetails && selectedRow && orderId === selectedRow.rowData.id) {
       dispatch(
         openModal({
           component: "DynamicForm",
@@ -29,20 +34,21 @@ export const OrderTablePage = ({ data }) => {
             isGridRequired: true,
           },
           configData: {
-            ...orderDetails,
-            identifier,
+            ...orderDetails, // Now has the latest data
+            identifier: selectedRow.identifier,
           },
-          operationType: identifier,
+          operationType: selectedRow.identifier,
           module: "order",
         })
       );
-    },
-    [dispatch]
-  );
+      setSelectedRow(null); // Reset after modal opens
+    }
+  }, [isFetching, isSuccess, orderDetails, orderId, dispatch, selectedRow]);
 
+  // Set Table Columns
   useEffect(() => {
     setColumnDefs(orderTableColumnsConfig["order"](handleOpenModal));
-  }, [handleOpenModal]);
+  }, []);
 
   return <Table data={data} columns={columnDefs} />;
 };

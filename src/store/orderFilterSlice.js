@@ -10,7 +10,6 @@ const orderFilterSlice = createSlice({
     setOrderFilter: (state, action) => {
       state.status = action.payload.status || null;
       state.search = action.payload.search || null;
-      
     },
 
     clearOrderFilters: (state) => {
