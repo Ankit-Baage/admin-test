@@ -16,3 +16,7 @@ export const uploadImageUrl = `${baseUrl}${version}${mode}/accounts/${uploadImag
 
 export const retailersListUrl = `${baseUrl}${version}${mode}${role}${retailers}`
 export const ordersListUrl = `${baseUrl}${version}${mode}${role}${orders}`
+
+const coupons ='/coupons' 
+
+export const couponListUrl=`${baseUrl}${version}${mode}${coupons}`

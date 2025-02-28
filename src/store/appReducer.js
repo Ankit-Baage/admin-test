@@ -18,18 +18,20 @@ import orderFilterReducer from "./orderFilterSlice";
 import orderActionModalReducer from "./orderActionModalSlice";
 import retailerFilterReducer from "./retailerFilterSlice";
 import retailerActionModalReducer from "./retailerActionModalSlice";
-import modalReducer from "./modalSlice"
-import orderIdReducer from "./orderIdSlice"
+import modalReducer from "./modalSlice";
+import orderIdReducer from "./orderIdSlice";
+import couponFilterReducer from "./couponFilterSlice"
 
 const appReducer = combineReducers({
   auth: authReducer,
   categoryFilter: categoryFilterReducer,
   orderFilter: orderFilterReducer,
   orderActionModal: orderActionModalReducer,
-  retailerFilter:retailerFilterReducer,
+  retailerFilter: retailerFilterReducer,
   retailerActionModal: retailerActionModalReducer,
   modal: modalReducer,
   orderId: orderIdReducer,
+  couponFilter: couponFilterReducer,
 
   actionModal: actionModalReducer,
   advertisementActionModal: advertisementActionModalReducer,

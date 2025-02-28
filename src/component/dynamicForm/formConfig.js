@@ -1,3 +1,5 @@
+import { formatToYYYYMMDD } from "../../utils/dateFormatter";
+
 export const formConfig = {
   inventory: (formData) => [
     {
@@ -42,7 +44,9 @@ export const formConfig = {
         { id: 4, label: "Rejected" },
       ],
       label: "Choose Status",
-      defaultValue: [0, 1, 2].includes(formData.p_status_id) ? "" : formData.p_status_id
+      defaultValue: [0, 1, 2].includes(formData.p_status_id)
+        ? ""
+        : formData.p_status_id,
       // disabled: true,
     },
 
@@ -114,7 +118,7 @@ export const formConfig = {
       defaultValue: formData.payment_status,
       label: "Payment Status",
       placeholder: "Payment Status",
-      disabled: true, 
+      disabled: true,
     },
     {
       id: "razorpay",
@@ -122,9 +126,9 @@ export const formConfig = {
       defaultValue: formData.rz_order_id,
       label: "Razorpay order Id",
       placeholder: "Razorpay order Id",
-      disabled: true, 
+      disabled: true,
     },
-    
+
     {
       id: "status",
       type: "select",
@@ -133,7 +137,8 @@ export const formConfig = {
         { id: 2, label: "Reject" },
       ],
       label: "Choose Status",
-      defaultValue: formData.approval_status !== "0" ? formData.approval_status : ""
+      defaultValue:
+        formData.approval_status !== "0" ? formData.approval_status : "",
     },
 
     {
@@ -215,6 +220,91 @@ export const formConfig = {
       defaultValue: formData.params,
       label: "Parameters",
       placeholder: "Parameters",
+      disabled: formData.identifier === "Delete",
+    },
+  ],
+  coupon: (formData) => [
+    {
+      id: "code",
+      type: "text",
+      defaultValue: formData?.code,
+      label: "Coupon Code",
+      placeholder: "Coupon Code",
+      disabled: false, // Read-only field for update as well
+    },
+    {
+      id: "discount_value",
+      type: "text",
+      defaultValue: formData?.discount_value,
+      label: "Amount",
+      placeholder: "Amount",
+      disabled: false, // Read-only field for update as well
+    },
+    {
+      id: "min_order_value",
+      type: "text",
+      defaultValue: formData?.min_order_value,
+      label: "Cart Value",
+      placeholder: "Cart Value",
+      disabled: false, // Read-only field for update as well
+    },
+    {
+      id: "max_redeemable_amount",
+      type: "text",
+      defaultValue: formData?.max_redeemable_amount,
+      label: "Redeemable Value",
+      placeholder: "Redeemable Value",
+      disabled: false, // Read-only field for update as well
+    },
+    {
+      id: "discount_type",
+      name: "couponType",
+      label: "Choose Coupon Type",
+      type: "select",
+      options: [
+        { id: "percentage", label: "Percentage" },
+        { id: "amount", label: "Amount" },
+      ],
+      defaultValue: formData?.discount_type,
+    },
+    {
+      id: "membership",
+      type: "multipleSelect",
+      label: "Select Membership",
+      options: [
+        { id: 1, label: "Silver" },
+        { id: 2, label: "Gold" },
+        { id: 3, label: "Platinum" },
+      ],
+      defaultValue: formData.membership || [],
+    },
+    {
+      id: "category_id",
+      type: "multipleSelect",
+      label: "Select Categories",
+      options: [
+        { id: 5, label: "VRP" },
+        { id: 6, label: "Spares" },
+        { id: 7, label: "Open Box" },
+        { id: 8, label: "New Phone" },
+      ],
+      defaultValue: formData.category_id || [],
+    },
+    {
+      id: "dateRange",
+      type: "dateRange",
+      label: "Select Date Range",
+      defaultValue: {
+        start_date: formatToYYYYMMDD(formData.start_date) || "",
+        end_date: formatToYYYYMMDD(formData.end_date) || "",
+      },
+    },
+    {
+      id: "description",
+      type: "textarea",
+      defaultValue: formData.descrption,
+      label: "Description",
+      placeholder: "Description",
       disabled: formData.identifier === "Delete",
     },
   ],

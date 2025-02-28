@@ -16,6 +16,7 @@ import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantP
 import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
 import { RetailerPage } from "./pages/retailer/RetailerPage";
 import { OrderPage } from "./pages/order/OrderPage";
+import { CouponPage } from "./pages/coupon/CouponPage";
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           { path: ":category", element: <CategoryPage /> },
           { path: "advertisement", element: <AdvertisementPage /> },
+          { path: "coupon", element: <CouponPage /> },
 
           {
             path: "masters",

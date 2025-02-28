@@ -7,6 +7,7 @@ import new_phone from "../../assets/new_phone.svg";
 import payment from "../../assets/payment.svg";
 import profile from "../../assets/profile.svg";
 import advertisement from "../../assets/advertisement__sidebar.svg"
+import coupon from "../../assets/coupon.svg"
 
 export const dropdowns = [
   {
@@ -63,6 +64,12 @@ export const withoutDropdowns = [
     image: profile,
     name: "Profile Verification",
     path: "retailers",
+  },
+  {
+    id: "coupon",
+    image: coupon,
+    name: "Manage Coupons",
+    path: "coupon",
   },
   
 ];

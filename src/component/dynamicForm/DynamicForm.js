@@ -4,10 +4,12 @@ import { FormInput } from "./formInput/FormInput";
 
 import classes from "./dynamicForm.module.css";
 
-import {  FormTextArea } from "./formTextArea/FormTextArea";
+import { FormTextArea } from "./formTextArea/FormTextArea";
 import { CustomMediaPreview } from "./customMediaPreview/CustomMediaPreview";
 import { FormSelect } from "./formSelect/FormSelect";
 import { FormUploadInput } from "./formUploadInput/FormUploadInput";
+import { FormMultipleSelect } from "./formMultipleSelect/FormMultipleSelect";
+import { FormDateRange } from "./formDateRange/FormDateRange";
 
 export const DynamicForm = ({
   heading,
@@ -20,10 +22,14 @@ export const DynamicForm = ({
   isGridRequired,
 }) => {
   const defaultValues = config.reduce((acc, field) => {
-    acc[field.id] = field.defaultValue ?? ""; // Set default values for each field
+    if (field.type === "dateRange") {
+      acc[field.id] = field.defaultValue ?? { start_date: "", end_date: "" };
+    } else {
+      acc[field.id] = field.defaultValue ?? "";
+    }
     return acc;
   }, {});
-  const { register, handleSubmit, setValue, formState } = useForm({
+  const { register, handleSubmit, setValue, formState, control } = useForm({
     defaultValues,
   });
   const { isValid } = formState;
@@ -77,6 +83,25 @@ export const DynamicForm = ({
                   disabled={field.disabled}
                 />
               );
+            case "multipleSelect":
+              return (
+                <FormMultipleSelect
+                  key={key}
+                  id={field.id}
+                  options={field.options}
+                  label={field.label}
+                  control={control} // Pass control for React Hook Form
+                />
+              );
+            case "dateRange":
+              return (
+                <FormDateRange
+                  key={key}
+                  id={field.id}
+                  control={control}
+                  label={field.label}
+                />
+              );
 
             case "file":
               return (
@@ -88,7 +113,6 @@ export const DynamicForm = ({
                   urlLabel={field?.urlLabel}
                   url={field?.url}
                   disabled={field.disabled}
-
                 />
               );
             case "textarea": // Add support for CustomTextArea

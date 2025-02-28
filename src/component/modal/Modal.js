@@ -19,6 +19,12 @@ import {
   useDeleteAdvertisementListMutation,
   useUpdateAdvertisementListMutation,
 } from "../../services/updateAdvertisementSlice";
+import {
+  useCreateCouponMutation,
+  useDeleteCouponMutation,
+  useUpdateCouponMutation,
+} from "../../services/couponApiSlice";
+import { convertToTimestamp } from "../../utils/dateFormatter";
 
 export const Modal = () => {
   const dispatch = useDispatch();
@@ -33,6 +39,10 @@ export const Modal = () => {
   const [deleteAdvertisementList] = useDeleteAdvertisementListMutation();
   const [addAdvertisement] = useAddAdvertisementMutation();
   const [updateAdvertisementList] = useUpdateAdvertisementListMutation();
+
+  const [addCoupon] = useCreateCouponMutation();
+  const [updateCoupon] = useUpdateCouponMutation();
+  const [deleteCoupon] = useDeleteCouponMutation();
 
   const modalConfig = useMemo(() => {
     if (!configData) return [];
@@ -93,9 +103,10 @@ export const Modal = () => {
         autoClose: 2000,
       });
       console.error(error);
-    } finally {
-      dispatch(closeModal());
     }
+    // } finally {
+    //   dispatch(closeModal());
+    // }
   }, [approveRequest, configData, dispatch, module]);
 
   const handlers = useMemo(
@@ -155,14 +166,64 @@ export const Modal = () => {
           return deleteAdvertisementList({ id: configData.id }).unwrap();
         }
       },
+
+      coupon: async (data) => {
+        if (operationType === "Add") {
+          const payload = {
+            code: data.code,
+            description: data.description,
+            min_order_value: data.min_order_value,
+            discount_value: data.discount_value,
+            max_redeemable_amount: data.max_redeemable_amount,
+            discount_type: data.discount_type,
+            membership: data.membership,
+            category_id: data.category_id,
+            start_date: convertToTimestamp(data.dateRange.start_date),
+            end_date: convertToTimestamp(data.dateRange.end_date),
+          };
+          return addCoupon(payload).unwrap();
+          // console.log("payload ", payload);
+          // console.log("data ", data);
+        } else if (operationType === "Edit") {
+          const payload = {
+            code: data.code,
+            description: data.description,
+            min_order_value: data.min_order_value,
+            discount_value: data.discount_value,
+            max_redeemable_amount: data.max_redeemable_amount,
+            discount_type: data.discount_type,
+            membership: data.membership,
+            category_id: data.category_id,
+            start_date: convertToTimestamp(data.dateRange.start_date),
+            end_date: convertToTimestamp(data.dateRange.end_date),
+          };
+          return updateCoupon({
+            ...payload,
+            id: configData?.id,
+          }).unwrap();
+        } else {
+          const couponId = configData?.id;
+          if (!couponId) {
+            console.error("Coupon ID is missing!");
+            return;
+          }
+          return deleteCoupon(couponId).unwrap();
+        }
+      },
     }),
     [
       addAdvertisement,
-      configData,
+      addCoupon,
+      configData?.category,
+      configData?.id,
+      configData?.payment_id,
+      configData?.request_id,
       deleteAdvertisementList,
+      deleteCoupon,
       operationType,
       rejectRequest,
       updateAdvertisementList,
+      updateCoupon,
       updateOrderList,
       updateRetailerList,
     ]
