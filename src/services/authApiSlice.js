@@ -23,7 +23,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
       },
     }),
     userProfile: builder.query({
-      query: () => "/profile",
+      query: () => "profile",
       providesTags: ["user"],
       onQueryStarted: async (arg, { queryFulfilled }) => {
         try {
