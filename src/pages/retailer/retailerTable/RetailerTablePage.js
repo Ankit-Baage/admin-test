@@ -31,6 +31,7 @@ export const RetailerTablePage = ({ data }) => {
             },
             configData: {
               ...rowData,
+              disabled: rowData.p_status === "Incomplete"
             },
             operationType: "primary",
             module: "retailer"

@@ -20,6 +20,7 @@ export const DynamicForm = ({
   secondaryButtonLabel,
   onSecondHandler,
   isGridRequired,
+  disabled,
 }) => {
   const defaultValues = config.reduce((acc, field) => {
     if (field.type === "dateRange") {
@@ -29,6 +30,15 @@ export const DynamicForm = ({
     }
     return acc;
   }, {});
+
+  // const defaultValues = config.reduce((acc, field) => {
+  //   if (field.type === "dateRange") {
+  //     acc[field.id] = field.defaultValue ?? { start_date: undefined, end_date: undefined };
+  //   } else {
+  //     acc[field.id] = field.defaultValue; // Instead of ""
+  //   }
+  //   return acc;
+  // }, {});
   const { register, handleSubmit, setValue, formState, control } = useForm({
     defaultValues,
   });
@@ -151,9 +161,9 @@ export const DynamicForm = ({
           type="submit"
           style={{ width: !secondaryButtonLabel ? "100%" : "" }}
           className={`${classes.form__btn} ${
-            isValid ? classes.form__btn__enabled : ""
+            isValid && !disabled ? classes.form__btn__enabled : ""
           }`}
-          disabled={!isValid}
+          disabled={!isValid || disabled}
         >
           {primaryButtonLabel}
         </button>

@@ -107,7 +107,7 @@ export const Modal = () => {
     // } finally {
     //   dispatch(closeModal());
     // }
-  }, [approveRequest, configData, dispatch, module]);
+  }, [approveRequest, configData, module]);
 
   const handlers = useMemo(
     () => ({
@@ -298,6 +298,7 @@ export const Modal = () => {
                   onClose={handleClose}
                   primaryButtonLabel={uiData?.primaryButtonLabel}
                   secondaryButtonLabel={uiData?.secondaryButtonLabel}
+                  disabled = {configData.disabled}
                 />
               ) : component === "PriorityPortal" ? (
                 <PriorityPortal
