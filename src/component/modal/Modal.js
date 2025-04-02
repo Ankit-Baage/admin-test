@@ -180,6 +180,7 @@ export const Modal = () => {
             category_id: data.category_id,
             start_date: convertToTimestamp(data.dateRange.start_date),
             end_date: convertToTimestamp(data.dateRange.end_date),
+            is_active: +data.is_active
           };
           return addCoupon(payload).unwrap();
           // console.log("payload ", payload);
@@ -196,7 +197,10 @@ export const Modal = () => {
             category_id: data.category_id,
             start_date: convertToTimestamp(data.dateRange.start_date),
             end_date: convertToTimestamp(data.dateRange.end_date),
+            is_active: +data.is_active
+            
           };
+          
           return updateCoupon({
             ...payload,
             id: configData?.id,

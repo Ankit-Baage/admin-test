@@ -46,48 +46,53 @@ export const couponTableColumnsConfig = {
     columnHelper.display({
       id: "actions",
       header: <div style={{ textAlign: "center" }}>Action</div>,
-      cell: (props) => (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
-          <button
+      cell: (props) => {
+        const { is_active } = props.row.original;
+
+        return (
+          <div
             style={{
-              color: "#46CD80",
-              fontSize: "12px",
-              lineHeight: "12px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
+              display: "flex",
+              justifyContent: "center",
+              flexDirection: "row",
+              alignItems: "center",
             }}
-            onClick={() => handleOpenModal(props.row.original, "Edit")}
           >
-            Edit
-          </button>
-          |
-          <button
-            style={{
-              color: "#FE0000",
-              fontSize: "14px",
-              lineHeight: "14px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onClick={() => handleOpenModal(props.row.original, "Delete")}
-          >
-            Delete
-          </button>
-        </div>
-      ),
+            <button
+              style={{
+                color: "#46CD80",
+                fontSize: "12px",
+                lineHeight: "12px",
+                fontWeight: 500,
+                fontFamily: "Poppins, sans",
+                padding: "8px",
+                border: "none",
+                cursor: "pointer",
+              }}
+              onClick={() => handleOpenModal(props.row.original, "Edit")}
+            >
+              Edit
+            </button>
+            |
+            <button
+              style={{
+                color: is_active ? "#FE0000" : "#E6E6E6",
+                fontSize: "14px",
+                lineHeight: "14px",
+                fontWeight: 500,
+                fontFamily: "Poppins, sans",
+                padding: "8px",
+                border: "none",
+                cursor: "pointer",
+              }}
+              onClick={() => handleOpenModal(props.row.original, "Delete")}
+              disabled={!is_active}
+            >
+              Delete
+            </button>
+          </div>
+        );
+      },
     }),
   ],
 };

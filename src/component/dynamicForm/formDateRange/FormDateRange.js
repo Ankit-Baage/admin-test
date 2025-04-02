@@ -31,6 +31,7 @@ export const FormDateRange = ({ control, id, label }) => {
     <div className={classes.box}>
       <div className={classes.boxWrapper}>
         {!startDate && <span className={classes.placeholder}>Start Date</span>}
+        <h2 className={classes.box__text}>From</h2>
         <input
           id="start"
           type="date"
@@ -41,6 +42,7 @@ export const FormDateRange = ({ control, id, label }) => {
       </div>
       <div className={classes.boxWrapper}>
         {!endDate && <span className={classes.placeholder}>End Date</span>}
+        <h2 className={classes.box__text}>To</h2>
         <input
           id="end"
           type="date"

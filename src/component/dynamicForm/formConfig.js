@@ -268,9 +268,32 @@ export const formConfig = {
       defaultValue: formData?.discount_type,
     },
     {
+      id: "is_active",
+      name: "activate",
+      label: "Activate",
+      type: "select",
+      options: [
+        { id: "0", label: "Inactive" },
+        { id: "1", label: "Active" },
+      ],
+      defaultValue: formData?.is_active,
+    },
+    {
       id: "membership",
       type: "multipleSelect",
-      label: "Select Membership",
+      label:
+        formData.membership?.length > 0
+          ? formData.membership
+              .map((id) => {
+                const selectedOption = [
+                  { id: 1, label: "Silver" },
+                  { id: 2, label: "Gold" },
+                  { id: 3, label: "Platinum" },
+                ].find((option) => option.id === id);
+                return selectedOption ? selectedOption.label : "";
+              })
+              .join(", ")
+          : "Select Membership",
       options: [
         { id: 1, label: "Silver" },
         { id: 2, label: "Gold" },
@@ -281,7 +304,20 @@ export const formConfig = {
     {
       id: "category_id",
       type: "multipleSelect",
-      label: "Select Categories",
+      label:
+        formData.category_id?.length > 0
+          ? formData.category_id
+              .map((id) => {
+                const selectedOption = [
+                  { id: 5, label: "VRP" },
+                  { id: 6, label: "Spares" },
+                  { id: 7, label: "Open Box" },
+                  { id: 8, label: "New Phone" },
+                ].find((option) => option.id === id);
+                return selectedOption ? selectedOption.label : "";
+              })
+              .join(", ")
+          : "Select Categories",
       options: [
         { id: 5, label: "VRP" },
         { id: 6, label: "Spares" },

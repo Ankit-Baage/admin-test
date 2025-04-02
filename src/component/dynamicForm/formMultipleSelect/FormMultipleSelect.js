@@ -23,7 +23,14 @@ export const FormMultipleSelect = ({ label, options, control, id }) => {
 
   return (
     <div className={classes.box}>
-      <div className={classes.box__select} onClick={toggleDropdown}>
+      <div
+        className={classes.box__select}
+        onClick={toggleDropdown}
+        style={{
+          color: value.length > 0 ? "#FF6F3F" : "9b9b9b", // Change text color when values are selected
+          borderColor: value.length > 0 ? "#FF6F3F" : "#E6E6E6", // Optional: change border color
+        }}
+      >
         {label}
       </div>
       {isOpen && (
