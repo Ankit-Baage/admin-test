@@ -33,7 +33,9 @@ export const MastersVariantTablePage = ({ data }) => {
           color: rowData.color,
           part_name:rowData.part_name,
           original_price: rowData.original_price,
-          price: rowData.price
+          price: rowData.price,
+          product_details:rowData.product_details,
+          specifications: rowData.specifications
         })
       );
     },

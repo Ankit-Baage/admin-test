@@ -17,6 +17,8 @@ import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersC
 import { RetailerPage } from "./pages/retailer/RetailerPage";
 import { OrderPage } from "./pages/order/OrderPage";
 import { CouponPage } from "./pages/coupon/CouponPage";
+import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
+
 
 const router = createBrowserRouter([
   {
@@ -34,6 +36,7 @@ const router = createBrowserRouter([
           { path: ":category", element: <CategoryPage /> },
           { path: "advertisement", element: <AdvertisementPage /> },
           { path: "coupon", element: <CouponPage /> },
+          { path: "specs", element: <FormFieldArray /> },
 
           {
             path: "masters",

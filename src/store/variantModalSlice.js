@@ -33,6 +33,8 @@ const variantModalSlice = createSlice({
         part_name: action.payload.part_name,
         price: action.payload.price,
         original_price: action.payload.original_price,
+        product_details: action.payload.product_details,
+        specifications: action.payload.specifications,
       };
     },
     onClose: (state) => {
@@ -49,6 +51,8 @@ const variantModalSlice = createSlice({
         part_name: null,
         price: null,
         original_price: null,
+        product_details: null,
+        specifications: null,
       };
     },
   },

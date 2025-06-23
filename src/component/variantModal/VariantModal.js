@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "framer-motion";
 
@@ -17,11 +17,19 @@ import {
   useUpdateVariantMutation,
 } from "../../services/mastersVariantMutationSlice";
 import { selectMastersVariantState } from "../../store/mastersVariantFilterSlice";
+import { FormFieldArray } from "../dynamicForm/formFieldArray/FormFieldArray";
+import { FormFieldSpecsArray } from "../dynamicForm/formFieldSpecsArray/FormFieldSpecsArray";
 
 export const VariantModal = () => {
   const { isOpen, variantData } = useSelector(selectVariantModalState);
 
-  const { register, handleSubmit, reset, formState } = useForm({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+    formState: { isDirty, isValid },
+  } = useForm({
     defaultValues: {
       brand: "",
       model: "",
@@ -31,10 +39,11 @@ export const VariantModal = () => {
       part_name: "",
       price: "",
       original_price: "",
+      product_details: variantData?.product_details || [],
+      specifications: variantData?.specifications || [],
     },
   });
-
-  const { isDirty, isValid } = formState;
+  console.log("product_details",  variantData?.product_details)
 
   const inputs = [
     { id: "brand", type: "text", placeholder: "Brand", register: register },
@@ -60,6 +69,22 @@ export const VariantModal = () => {
       placeholder: "Original price",
       register: register,
     },
+    {
+      id: "product_details",
+      type: "dynamic-list",
+      placeholder: "Product Details",
+      register: register,
+      defaultValue: variantData?.product_details || [],
+    },
+    {
+      id: "specifications",
+      type: "specs-array",
+      placeholder__head: "Heading",
+      placeholder__value: "Value",
+      register: register,
+      label: "Specifications",
+      defaultValue: variantData?.specifications || [],
+    },
   ];
 
   const dispatch = useDispatch();
@@ -79,7 +104,11 @@ export const VariantModal = () => {
         masterVariantState.category === "new_phones" ||
         masterVariantState.category === "open_box"
       ) {
-        return input.id !== "part_name";
+        return (
+          input.id !== "part_name" &&
+          input.id !== "product_details" &&
+          input.id !== "specifications"
+        );
       }
       return true; // Render all inputs for other categories
     });
@@ -87,6 +116,44 @@ export const VariantModal = () => {
   };
 
   const filteredInputs = getFilteredInputs();
+  const renderInputComponent = (input) => {
+    switch (input.type) {
+      case "dynamic-list":
+        return (
+          <FormFieldArray
+            key={input.id}
+            name={input.id}
+            label={input.placeholder}
+            control={control}
+            register={register}
+          />
+        );
+
+      case "specs-array":
+        return (
+          <FormFieldSpecsArray
+            key={input.id}
+            name={input.id}
+            label={input.label}
+            placeholder__head={input.placeholder__head}
+            placeholder__value={input.placeholder__value}
+            control={control}
+            register={register}
+          />
+        );
+
+      default:
+        return (
+          <CustomInput
+            key={input.id}
+            id={input.id}
+            type={input.type}
+            placeholder={input.placeholder}
+            register={input.register}
+          />
+        );
+    }
+  };
 
   useEffect(() => {
     if (variantData) {
@@ -99,6 +166,8 @@ export const VariantModal = () => {
         part_name: variantData?.part_name,
         price: variantData?.price,
         original_price: variantData?.original_price,
+        product_details: variantData?.product_details || [],
+        specifications: variantData?.specifications || [],
       });
     }
   }, [variantData, reset]);
@@ -110,14 +179,15 @@ export const VariantModal = () => {
         ...formData,
         category: masterVariantState.category,
       };
-      try {
-        const response = await updateVariant(advertisementData).unwrap();
-        toast.success(response.message.displayMessage);
-        handleClose();
-      } catch (err) {
-        console.error("Failed to update advertisement:", err);
-        toast.error(err.data.message.displayMessage);
-      }
+      // try {
+      //   const response = await updateVariant(advertisementData).unwrap();
+      //   toast.success(response.message.displayMessage);
+      //   handleClose();
+      // } catch (err) {
+      //   console.error("Failed to update advertisement:", err);
+      //   toast.error(err.data.message.displayMessage);
+      // }
+      console.log("variant", formData);
     } else if (variantData?.action === "Delete") {
       try {
         const response = await deleteVariant({
@@ -171,15 +241,7 @@ export const VariantModal = () => {
             Do You Want To {variantData?.action} ?
           </h3>
           <div className={classes.form__group__box}>
-            {filteredInputs.map((input) => (
-              <CustomInput
-                key={input.id}
-                id={input.id}
-                type={input.type}
-                placeholder={input.placeholder}
-                register={input.register}
-              />
-            ))}
+            {filteredInputs.map(renderInputComponent)}
           </div>
 
           <div className={classes.buttonGroup}>

@@ -9,6 +9,7 @@
 }
 
 .box {
+  max-height: 68vh;
   position: fixed;
   top: 40%;
   left: 24%;
@@ -19,6 +20,7 @@
   padding: 24px;
   border-radius: 8px;
   background-color: #FFFFFF;
+  overflow-y: auto;
   z-index: 11;
 }
 
