@@ -43,47 +43,41 @@ export const VariantModal = () => {
       specifications: variantData?.specifications || [],
     },
   });
-  console.log("product_details",  variantData?.product_details)
+  console.log("product_details", variantData?.product_details);
 
   const inputs = [
-    { id: "brand", type: "text", placeholder: "Brand", register: register },
-    { id: "model", type: "text", placeholder: "Model", register: register },
-    { id: "ram", type: "text", placeholder: "Ram", register: register },
-    { id: "rom", type: "text", placeholder: "Rom", register: register },
-    { id: "color", type: "text", placeholder: "Color", register: register },
+    { id: "brand", type: "text", placeholder: "Brand" },
+    { id: "model", type: "text", placeholder: "Model" },
+    { id: "ram", type: "text", placeholder: "Ram" },
+    { id: "rom", type: "text", placeholder: "Rom" },
+    { id: "color", type: "text", placeholder: "Color" },
     {
       id: "part_name",
       type: "text",
       placeholder: "Part Name",
-      register: register,
     },
     {
       id: "price",
       type: "text",
       placeholder: "Price",
-      register: register,
     },
     {
       id: "original_price",
       type: "text",
       placeholder: "Original price",
-      register: register,
     },
     {
       id: "product_details",
       type: "dynamic-list",
       placeholder: "Product Details",
-      register: register,
-      defaultValue: variantData?.product_details || [],
     },
     {
       id: "specifications",
       type: "specs-array",
       placeholder__head: "Heading",
       placeholder__value: "Value",
-      register: register,
+
       label: "Specifications",
-      defaultValue: variantData?.specifications || [],
     },
   ];
 
@@ -149,7 +143,7 @@ export const VariantModal = () => {
             id={input.id}
             type={input.type}
             placeholder={input.placeholder}
-            register={input.register}
+            register={register}
           />
         );
     }
@@ -157,20 +151,25 @@ export const VariantModal = () => {
 
   useEffect(() => {
     if (variantData) {
-      reset({
-        brand: variantData?.brand,
-        model: variantData?.model,
-        color: variantData?.color,
-        ram: variantData?.ram,
-        rom: variantData?.rom,
-        part_name: variantData?.part_name,
-        price: variantData?.price,
-        original_price: variantData?.original_price,
-        product_details: variantData?.product_details || [],
-        specifications: variantData?.specifications || [],
-      });
+      const baseReset = {
+        brand: variantData.brand || "",
+        model: variantData.model || "",
+        color: variantData.color || "",
+        part_name: variantData.part_name || "",
+        price: variantData.price || "",
+        original_price: variantData.original_price || "",
+        product_details: variantData.product_details || [],
+        specifications: variantData.specifications || [],
+      };
+
+      if (masterVariantState.category !== "spares") {
+        baseReset.ram = variantData.ram || "";
+        baseReset.rom = variantData.rom || "";
+      }
+
+      reset(baseReset);
     }
-  }, [variantData, reset]);
+  }, [variantData, masterVariantState.category, reset]);
 
   const submitHandler = async (formData) => {
     if (variantData?.action === "Edit") {
@@ -179,14 +178,14 @@ export const VariantModal = () => {
         ...formData,
         category: masterVariantState.category,
       };
-      // try {
-      //   const response = await updateVariant(advertisementData).unwrap();
-      //   toast.success(response.message.displayMessage);
-      //   handleClose();
-      // } catch (err) {
-      //   console.error("Failed to update advertisement:", err);
-      //   toast.error(err.data.message.displayMessage);
-      // }
+      try {
+        const response = await updateVariant(advertisementData).unwrap();
+        toast.success(response.message.displayMessage);
+        handleClose();
+      } catch (err) {
+        console.error("Failed to update advertisement:", err);
+        toast.error(err.data.message.displayMessage);
+      }
       console.log("variant", formData);
     } else if (variantData?.action === "Delete") {
       try {

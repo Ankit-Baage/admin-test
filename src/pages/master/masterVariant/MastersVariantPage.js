@@ -54,10 +54,10 @@ export const MastersVariantPage = () => {
   const tableData = useSelector(selectMastersVariantList);
   console.log(data?.ids.length);
 
-  const handleAdd = () => {
+  const handleAdd = (action) => {
     dispatch(
       onOpen({
-        action: "Add",
+        action: action,
         brand: null,
         model: null,
         ram: null,
@@ -66,6 +66,8 @@ export const MastersVariantPage = () => {
         part_name: null,
         price: null,
         original_price: null,
+        product_details: [],
+        specifications: [],
       })
     );
   };
@@ -90,7 +92,7 @@ export const MastersVariantPage = () => {
             {data?.ids.length}
           </h3>
         </div>
-        <button className={classes.head__btn} onClick={handleAdd}>
+        <button className={classes.head__btn} onClick={() => handleAdd("Add")}>
           Add
         </button>
       </div>

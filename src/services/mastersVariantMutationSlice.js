@@ -2,25 +2,26 @@ import { apiSlice } from "./apiSlice";
 
 export const mastersVariantMutationsSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // Add Variant Mutation
+    // 🔧 Add Variant Mutation
     addVariant: builder.mutation({
-      query: ({ category, brand, model, part_name, color, price, original_price }) => ({
-        url: `masters/${category}`,
-        method: "POST",
-        body: { brand, model, part_name, color, price, original_price },
-      }),
-      onQueryStarted: async (
-        { category, brand, model, part_name, color, price, original_price },
-        { dispatch, queryFulfilled }
-      ) => {
+      query: (payload) => {
+        const { category, ...body } = payload;
+        return {
+          url: `masters/${category}`,
+          method: "POST",
+          body,
+        };
+      },
+      async onQueryStarted(payload, { dispatch, queryFulfilled }) {
+        const { category, brand, model } = payload;
         try {
           const { data } = await queryFulfilled;
           dispatch(
             apiSlice.util.updateQueryData(
               "getMastersVariantList",
-              undefined,
+              { category, brand, model },
               (draft) => {
-                draft.entities[data.id] = data;
+                if (data?.id) draft.entities[data.id] = data;
               }
             )
           );
@@ -33,36 +34,35 @@ export const mastersVariantMutationsSlice = apiSlice.injectEndpoints({
       ],
     }),
 
-    // Update Variant Mutation
+    // ✏️ Update Variant Mutation
     updateVariant: builder.mutation({
-      query: ({ id, category, brand, model, part_name, color, price, original_price }) => ({
-        url: `masters/${category}`,
-        method: "PUT",
-        body: { id, brand, model, part_name, color, price, original_price },
-      }),
-      onQueryStarted: async (
-        { id, category, brand, model, part_name, color, price, original_price },
-        { dispatch, queryFulfilled }
-      ) => {
-        // Optimistically update the cache
-        dispatch(
+      query: (payload) => {
+        const { category, ...body } = payload;
+        return {
+          url: `masters/${category}`,
+          method: "PUT",
+          body,
+        };
+      },
+      async onQueryStarted(payload, { dispatch, queryFulfilled }) {
+        const { id, category, brand, model, ...updatedFields } = payload;
+        // Optimistically update
+        const patchResult = dispatch(
           apiSlice.util.updateQueryData(
             "getMastersVariantList",
-            undefined,
+            { category, brand, model },
             (draft) => {
-              const variant = draft.entities[id];
-              if (variant) {
-                variant.part_name = part_name;
-                variant.color = color;
-                variant.price = price;
-                variant.original_price = original_price;
+              if (draft.entities[id]) {
+                Object.assign(draft.entities[id], updatedFields);
               }
             }
           )
         );
+
         try {
           await queryFulfilled;
         } catch (err) {
+          patchResult.undo(); // Rollback if failed
           console.error("Update variant failed:", err);
         }
       },
@@ -71,26 +71,27 @@ export const mastersVariantMutationsSlice = apiSlice.injectEndpoints({
       ],
     }),
 
-    // Delete Variant Mutation
+    // ❌ Delete Variant Mutation
     deleteVariant: builder.mutation({
       query: ({ id, category }) => ({
         url: `masters/${category}?id=${id}`,
         method: "DELETE",
       }),
-      onQueryStarted: async ({ id }, { dispatch, queryFulfilled }) => {
-        // Optimistically remove the item from cache
-        dispatch(
+      async onQueryStarted({ id, category, brand, model }, { dispatch, queryFulfilled }) {
+        const patchResult = dispatch(
           apiSlice.util.updateQueryData(
             "getMastersVariantList",
-            undefined,
+            { category, brand, model },
             (draft) => {
               delete draft.entities[id];
             }
           )
         );
+
         try {
           await queryFulfilled;
         } catch (err) {
+          patchResult.undo(); // Rollback
           console.error("Delete variant failed:", err);
         }
       },
