@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useFieldArray } from "react-hook-form";
 import classes from "./formFieldSpecsArray.module.css";
@@ -12,35 +12,38 @@ export const FormFieldSpecsArray = ({
   placeholder__head,
   placeholder__value,
   control,
+  getValues,
 }) => {
   const { fields, append, remove } = useFieldArray({
     control,
     name,
   });
 
-  // Ensure at least one empty field exists on mount
-  useEffect(() => {
-    if (fields.length === 0) {
+  const handleAdd = () => {
+    const allFields = getValues(name);
+    const last = allFields?.[allFields.length - 1];
+
+    const canAdd = !last || (last.name?.trim() && last.value?.trim());
+
+    if (canAdd) {
       append({ name: "", value: "" });
+    } else {
+      return;
     }
-  }, [fields, append]);
-
-  const handleRemove = (index) => {
-    remove(index);
-
-    // If it was the last item, append an empty one
-    setTimeout(() => {
-      if (fields.length === 1) {
-        append({ name: "", value: "" });
-      }
-    }, 0);
   };
+
+  const handleRemove = (index) => remove(index);
 
   return (
     <motion.div
       className={classes.box}
       layout
-      transition={{ layout: { duration: 0.4, ease: [0.25, 0.8, 0.25, 1] } }}
+      transition={{
+        layout: {
+          duration: 0.4,
+          ease: [0.25, 0.8, 0.25, 1],
+        },
+      }}
       initial={{ opacity: 0, y: -30 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -30 }}
@@ -81,11 +84,7 @@ export const FormFieldSpecsArray = ({
         ))}
       </AnimatePresence>
 
-      <button
-        type="button"
-        onClick={() => append({ name: "", value: "" })}
-        className={classes.box__add}
-      >
+      <button type="button" onClick={handleAdd} className={classes.box__add}>
         + Add
       </button>
     </motion.div>

@@ -20,6 +20,7 @@ export const mastersListSlice = apiSlice.injectEndpoints({
         if (queryParams.length > 0) {
           queryString += `?${queryParams.join("&")}`;
         }
+        // console.log(quer)
 
         return queryString;
       },

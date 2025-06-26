@@ -16,22 +16,9 @@ export const FormFieldArray = ({
     name,
   });
 
-  // Add one field initially if none
-  useEffect(() => {
-    if (fields.length === 0) {
-      append("");
-    }
-  }, [fields, append]);
 
   const handleRemove = (index) => {
     remove(index);
-
-    // After a tick, if that was the last item, add a new empty one
-    setTimeout(() => {
-      if (fields.length === 1) {
-        append("");
-      }
-    }, 0);
   };
 
   return (

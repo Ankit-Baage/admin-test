@@ -29,6 +29,7 @@ export const VariantModal = () => {
     reset,
     control,
     formState: { isDirty, isValid },
+    getValues,
   } = useForm({
     defaultValues: {
       brand: "",
@@ -39,8 +40,8 @@ export const VariantModal = () => {
       part_name: "",
       price: "",
       original_price: "",
-      product_details: variantData?.product_details || [],
-      specifications: variantData?.specifications || [],
+      product_details: [],
+      specifications: [],
     },
   });
   console.log("product_details", variantData?.product_details);
@@ -133,6 +134,7 @@ export const VariantModal = () => {
             placeholder__value={input.placeholder__value}
             control={control}
             register={register}
+            getValues={getValues}
           />
         );
 
