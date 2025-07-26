@@ -344,4 +344,55 @@ export const formConfig = {
       disabled: formData.identifier === "Delete",
     },
   ],
+  cancellation: (formData) => [
+    {
+      id: "id",
+      type: "text",
+      defaultValue: formData?.id,
+      label: "Request Id",
+      placeholder: "Request Id",
+      disabled: true, // Read-only field for update as well
+    },
+    {
+      id: "user_id",
+      type: "text",
+      defaultValue: formData?.user_id,
+      label: "User Id",
+      placeholder: "User Id",
+      disabled: true,
+    },
+    {
+      id: "ordered_on",
+      type: "text",
+      defaultValue: formData.ordered_on,
+      label: "Order Date",
+      placeholder: "Order Date",
+      disabled: true,
+    },
+    {
+      id: "postal_code",
+      type: "text",
+      defaultValue: formData.postal_code,
+      label: "Pin Code",
+      placeholder: "Pin Code",
+      disabled: true,
+    },
+    {
+      id: "total_amount",
+      type: "text",
+      defaultValue: formData.total_amount,
+      label: "Total Amount",
+      placeholder: "Total Amount",
+      disabled: true,
+    },
+
+    {
+      id: "remarks",
+      type: "textarea",
+      defaultValue: formData.remarks,
+      label: "Remarks",
+      placeholder: "Remarks",
+      // disabled: true,
+    },
+  ],
 };

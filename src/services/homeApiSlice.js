@@ -62,7 +62,7 @@ export const homeApiSlice = apiSlice.injectEndpoints({
           return [];
         }
         const imageMap = [profileVerification, sales];
-        const pathMap = ["retailers", "orders"]
+        const pathMap = ["retailers", "orders","cancellation"]
         const transformedData = response.data.map((item, index) => ({
           ...item,
           id: index + 1,

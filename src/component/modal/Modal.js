@@ -25,6 +25,7 @@ import {
   useUpdateCouponMutation,
 } from "../../services/couponApiSlice";
 import { convertToTimestamp } from "../../utils/dateFormatter";
+import { usePatchCancellationStatusMutation } from "../../services/cancellationApiSlice";
 
 export const Modal = () => {
   const dispatch = useDispatch();
@@ -43,6 +44,8 @@ export const Modal = () => {
   const [addCoupon] = useCreateCouponMutation();
   const [updateCoupon] = useUpdateCouponMutation();
   const [deleteCoupon] = useDeleteCouponMutation();
+
+  const [updateCancellationStatus] = usePatchCancellationStatusMutation();
 
   const modalConfig = useMemo(() => {
     if (!configData) return [];
@@ -76,13 +79,20 @@ export const Modal = () => {
           }).unwrap();
           break;
 
-        case "anotherModule":
+        case "cancellation":
           // Handle approve operation for "anotherModule"
-          response = await approveRequest({
-            category: configData.category,
-            request_id: configData.request_id,
+          response = await updateCancellationStatus({
+            order_id: configData?.id,
+            order_status: configData?.order_status,
           }).unwrap();
           break;
+
+        //    cancellation: async (data) =>
+        // updateCancellationStatus({
+        //   order_id: configData?.id,
+        //   order_status: configData?.order_status,
+        //   ...(data?.remarks && { remarks: data.remarks }),
+        // }),
 
         default:
           console.error(`Unsupported module: ${module}!`);
@@ -107,7 +117,7 @@ export const Modal = () => {
     // } finally {
     //   dispatch(closeModal());
     // }
-  }, [approveRequest, configData, module]);
+  }, [approveRequest, configData, module, updateCancellationStatus]);
 
   const handlers = useMemo(
     () => ({
@@ -139,7 +149,12 @@ export const Modal = () => {
               url: data.url,
             }).unwrap()
           : null,
-
+      cancellation: async (data) =>
+        updateCancellationStatus({
+          order_id: configData?.id,
+          order_status: configData?.order_status,
+          ...(data?.remarks && { remarks: data.remarks }),
+        }),
       advertisement: async (data) => {
         if (operationType === "Add") {
           return addAdvertisement({
@@ -180,7 +195,7 @@ export const Modal = () => {
             category_id: data.category_id,
             start_date: convertToTimestamp(data.dateRange.start_date),
             end_date: convertToTimestamp(data.dateRange.end_date),
-            is_active: +data.is_active
+            is_active: +data.is_active,
           };
           return addCoupon(payload).unwrap();
           // console.log("payload ", payload);
@@ -197,10 +212,9 @@ export const Modal = () => {
             category_id: data.category_id,
             start_date: convertToTimestamp(data.dateRange.start_date),
             end_date: convertToTimestamp(data.dateRange.end_date),
-            is_active: +data.is_active
-            
+            is_active: +data.is_active,
           };
-          
+
           return updateCoupon({
             ...payload,
             id: configData?.id,
@@ -220,6 +234,7 @@ export const Modal = () => {
       addCoupon,
       configData?.category,
       configData?.id,
+      configData?.order_status,
       configData?.payment_id,
       configData?.request_id,
       deleteAdvertisementList,
@@ -227,6 +242,7 @@ export const Modal = () => {
       operationType,
       rejectRequest,
       updateAdvertisementList,
+      updateCancellationStatus,
       updateCoupon,
       updateOrderList,
       updateRetailerList,
@@ -302,7 +318,7 @@ export const Modal = () => {
                   onClose={handleClose}
                   primaryButtonLabel={uiData?.primaryButtonLabel}
                   secondaryButtonLabel={uiData?.secondaryButtonLabel}
-                  disabled = {configData.disabled}
+                  disabled={configData.disabled}
                 />
               ) : component === "PriorityPortal" ? (
                 <PriorityPortal

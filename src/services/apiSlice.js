@@ -53,7 +53,8 @@ export const apiSlice = createApi({
     "mastersvariantprexo",
     "sparespart_names",
     "retailersList",
-    "ordersList"
+    "ordersList",
+    "cancellations"
   ],
   endpoints: (builder) => ({}),
 });

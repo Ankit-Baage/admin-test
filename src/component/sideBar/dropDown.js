@@ -60,6 +60,12 @@ export const withoutDropdowns = [
     path: "orders",
   },
   {
+    id: "cancellation_request",
+    image: payment,
+    name: "Cancellation Requests",
+    path: "cancellation",
+  },
+  {
     id: "profile_verification",
     image: profile,
     name: "Profile Verification",

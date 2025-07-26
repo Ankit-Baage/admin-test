@@ -15,17 +15,19 @@ import variantModalReducer from "./variantModalSlice";
 import mediaPreviewReducer from "./mediaPreviewSlice";
 import mastersVrpActionModalReducer from "./mastersVrpActionModalSlice";
 import orderFilterReducer from "./orderFilterSlice";
+import cancellationFilterReducer from "./cancellationFilterSlice";
 import orderActionModalReducer from "./orderActionModalSlice";
 import retailerFilterReducer from "./retailerFilterSlice";
 import retailerActionModalReducer from "./retailerActionModalSlice";
 import modalReducer from "./modalSlice";
 import orderIdReducer from "./orderIdSlice";
-import couponFilterReducer from "./couponFilterSlice"
+import couponFilterReducer from "./couponFilterSlice";
 
 const appReducer = combineReducers({
   auth: authReducer,
   categoryFilter: categoryFilterReducer,
   orderFilter: orderFilterReducer,
+  cancellationFilter: cancellationFilterReducer,
   orderActionModal: orderActionModalReducer,
   retailerFilter: retailerFilterReducer,
   retailerActionModal: retailerActionModalReducer,
