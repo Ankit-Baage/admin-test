@@ -79,14 +79,6 @@ export const Modal = () => {
           }).unwrap();
           break;
 
-        case "cancellation":
-          // Handle approve operation for "anotherModule"
-          response = await updateCancellationStatus({
-            order_id: configData?.id,
-            order_status: configData?.order_status,
-          }).unwrap();
-          break;
-
         //    cancellation: async (data) =>
         // updateCancellationStatus({
         //   order_id: configData?.id,
@@ -117,7 +109,7 @@ export const Modal = () => {
     // } finally {
     //   dispatch(closeModal());
     // }
-  }, [approveRequest, configData, module, updateCancellationStatus]);
+  }, [approveRequest, configData, module]);
 
   const handlers = useMemo(
     () => ({
@@ -264,6 +256,7 @@ export const Modal = () => {
         if (!handler) throw new Error(`Unsupported module: ${module}!`);
 
         const response = await handler(data);
+       
 
         toast.update(id, {
           render: response?.message?.displayMessage,

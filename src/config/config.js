@@ -1,7 +1,7 @@
 // export const baseUrl = "https://dev.backend.mobigarage.com/";
 
 export const baseUrl =
-  process.env.NODE_ENV === "production"
+  process.env.REACT_APP_PROD_ENV === "TRUE"
     ? process.env.REACT_APP_PROD_BASE_URL
     : process.env.REACT_APP_DEV_BASE_URL;
 

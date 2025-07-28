@@ -21,7 +21,7 @@ export const CancellationTablePage = ({ data }) => {
         openModal({
           component: "DynamicForm",
           uiData: {
-            heading: "Approve or Reject the request.",
+            heading:`${identifier} Request`,
             primaryButtonLabel: identifier,
             
           },
