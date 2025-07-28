@@ -49,13 +49,40 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
     }),
 
     patchCancellationStatus: builder.mutation({
-      query: ({ order_id, order_status, remarks }) => ({
+      query: ({ id, order_status, remarks }) => ({
         url: `orders/cancellation_requests`,
         method: "PATCH",
-        body: { order_id, order_status, ...(remarks && { remarks }) },
+        body: { order_id: id, order_status, ...(remarks && { remarks }) },
       }),
-      invalidatesTags: (result, error, { order_id }) => [
-        { type: "cancellations", id: order_id },
+      // transformResponse: (response) => {
+      //   console.log("Cancellation PATCH response:", response);
+      //   return response?.data;
+      // },
+      onQueryStarted: async (
+        { id, order_status, remarks, filters },
+        { dispatch, queryFulfilled }
+      ) => {
+        try {
+          const { data: updatedCancellation } = await queryFulfilled;
+
+          dispatch(
+            apiSlice.util.updateQueryData(
+              "getCancellationsList",
+              filters || {},
+              (draft) => {
+                const existing = draft.entities[id];
+                if (existing) {
+                  Object.assign(existing, updatedCancellation);
+                }
+              }
+            )
+          );
+        } catch (err) {
+          console.error("Failed to update cancellation:", err);
+        }
+      },
+      invalidatesTags: (result, error, { id }) => [
+        { type: "cancellations", id },
         { type: "cancellations", id: "cancellationsList" },
       ],
     }),

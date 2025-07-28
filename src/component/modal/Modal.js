@@ -79,20 +79,13 @@ export const Modal = () => {
           }).unwrap();
           break;
 
-        //    cancellation: async (data) =>
-        // updateCancellationStatus({
-        //   order_id: configData?.id,
-        //   order_status: configData?.order_status,
-        //   ...(data?.remarks && { remarks: data.remarks }),
-        // }),
-
         default:
           console.error(`Unsupported module: ${module}!`);
           return;
       }
 
       toast.update(id, {
-        render: response.message.displayMessage,
+        render: response?.message?.displayMessage,
         type: "success",
         isLoading: false,
         autoClose: 2000,
@@ -144,9 +137,10 @@ export const Modal = () => {
       cancellation: async (data) =>
         updateCancellationStatus({
           order_id: configData?.id,
+          id: configData?.id,
           order_status: configData?.order_status,
           ...(data?.remarks && { remarks: data.remarks }),
-        }),
+        }).unwrap(),
       advertisement: async (data) => {
         if (operationType === "Add") {
           return addAdvertisement({
@@ -256,7 +250,7 @@ export const Modal = () => {
         if (!handler) throw new Error(`Unsupported module: ${module}!`);
 
         const response = await handler(data);
-       
+        console.log(response);
 
         toast.update(id, {
           render: response?.message?.displayMessage,
