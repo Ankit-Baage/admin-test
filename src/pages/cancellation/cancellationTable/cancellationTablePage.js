@@ -22,8 +22,8 @@ export const CancellationTablePage = ({ data }) => {
           component: "DynamicForm",
           uiData: {
             heading: "Approve or Reject the request.",
-            primaryButtonLabel: "Reject",
-            secondaryButtonLabel: "Approve",
+            primaryButtonLabel: identifier,
+            
           },
           configData: {
             ...rowData,

@@ -57,9 +57,10 @@ const router = createBrowserRouter([
           { path: "cancellation", element: <CancellationPage /> },
         ],
       },
+      { path: "login", element: <LoginPage /> },
     ],
   },
-  { path: "login", element: <LoginPage /> },
+  
 ]);
 
 function App() {
