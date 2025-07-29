@@ -23,6 +23,7 @@ export const CancellationTablePage = ({ data }) => {
           uiData: {
             heading:`${identifier} Request`,
             primaryButtonLabel: identifier,
+            isGridRequired: true,
             
           },
           configData: {
