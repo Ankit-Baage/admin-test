@@ -20,7 +20,6 @@ import { CouponPage } from "./pages/coupon/CouponPage";
 import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
 import { CancellationPage } from "./pages/cancellation/CancellationPage";
 
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -57,10 +56,9 @@ const router = createBrowserRouter([
           { path: "cancellation", element: <CancellationPage /> },
         ],
       },
-      { path: "login", element: <LoginPage /> },
     ],
   },
-  
+  { path: "login", element: <LoginPage /> },
 ]);
 
 function App() {
