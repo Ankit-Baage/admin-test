@@ -66,6 +66,12 @@ export const withoutDropdowns = [
     path: "cancellation",
   },
   {
+    id: "refund_request",
+    image: payment,
+    name: "Refund Requests",
+    path: "refund",
+  },
+  {
     id: "profile_verification",
     image: profile,
     name: "Profile Verification",

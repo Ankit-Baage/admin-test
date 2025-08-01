@@ -26,6 +26,7 @@ import {
 } from "../../services/couponApiSlice";
 import { convertToTimestamp } from "../../utils/dateFormatter";
 import { usePatchCancellationStatusMutation } from "../../services/cancellationApiSlice";
+import { usePatchRefundStatusMutation } from "../../services/refundApiSlice";
 
 export const Modal = () => {
   const dispatch = useDispatch();
@@ -46,6 +47,7 @@ export const Modal = () => {
   const [deleteCoupon] = useDeleteCouponMutation();
 
   const [updateCancellationStatus] = usePatchCancellationStatusMutation();
+  const [updateRefundStatus] = usePatchRefundStatusMutation();
 
   const modalConfig = useMemo(() => {
     if (!configData) return [];
@@ -141,6 +143,18 @@ export const Modal = () => {
           order_status: configData?.order_status,
           ...(data?.remarks && { remarks: data.remarks }),
         }).unwrap(),
+      refund: async (data) =>
+        // console.log("refund Modal", {
+        //   // ...data,
+        //   shipment_id: configData?.id,
+        //   status: configData?.status,
+        //   remarks:data?.remarks
+        // }),
+        updateRefundStatus({
+          id: configData?.id,
+          status: configData?.status,
+          remarks: data.remarks,
+        }).unwrap(),
       advertisement: async (data) => {
         if (operationType === "Add") {
           return addAdvertisement({
@@ -223,6 +237,7 @@ export const Modal = () => {
       configData?.order_status,
       configData?.payment_id,
       configData?.request_id,
+      configData?.status,
       deleteAdvertisementList,
       deleteCoupon,
       operationType,
@@ -231,6 +246,7 @@ export const Modal = () => {
       updateCancellationStatus,
       updateCoupon,
       updateOrderList,
+      updateRefundStatus,
       updateRetailerList,
     ]
   );

@@ -395,4 +395,55 @@ export const formConfig = {
       // disabled: true,
     },
   ],
+   refund: (formData) => [
+    {
+      id: "id",
+      type: "text",
+      defaultValue: formData?.id,
+      label: "Request Id",
+      placeholder: "Request Id",
+      disabled: true, // Read-only field for update as well
+    },
+    {
+      id: "order_id",
+      type: "text",
+      defaultValue: formData?.order_id,
+      label: "Order Id",
+      placeholder: "Order Id",
+      disabled: true,
+    },
+    {
+      id: "delivered_on",
+      type: "text",
+      defaultValue: formData.delivered_on,
+      label: "Delivered On",
+      placeholder: "Delivered On",
+      disabled: true,
+    },
+    {
+      id: "postal_code",
+      type: "text",
+      defaultValue: formData.postal_code,
+      label: "Pin Code",
+      placeholder: "Pin Code",
+      disabled: true,
+    },
+    {
+      id: "price",
+      type: "text",
+      defaultValue: formData.price,
+      label: "Total Amount",
+      placeholder: "Total Amount",
+      disabled: true,
+    },
+
+    {
+      id: "remarks",
+      type: "textarea",
+      defaultValue: formData.reason,
+      label: "Remarks",
+      placeholder: "Remarks",
+      // disabled: true,
+    },
+  ],
 };

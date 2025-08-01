@@ -16,6 +16,7 @@ import mediaPreviewReducer from "./mediaPreviewSlice";
 import mastersVrpActionModalReducer from "./mastersVrpActionModalSlice";
 import orderFilterReducer from "./orderFilterSlice";
 import cancellationFilterReducer from "./cancellationFilterSlice";
+import refundFilterReducer from "./refundFilterSlice";
 import orderActionModalReducer from "./orderActionModalSlice";
 import retailerFilterReducer from "./retailerFilterSlice";
 import retailerActionModalReducer from "./retailerActionModalSlice";
@@ -28,6 +29,7 @@ const appReducer = combineReducers({
   categoryFilter: categoryFilterReducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
+  refundFilter: refundFilterReducer,
   orderActionModal: orderActionModalReducer,
   retailerFilter: retailerFilterReducer,
   retailerActionModal: retailerActionModalReducer,

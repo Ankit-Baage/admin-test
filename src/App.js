@@ -19,6 +19,7 @@ import { OrderPage } from "./pages/order/OrderPage";
 import { CouponPage } from "./pages/coupon/CouponPage";
 import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
 import { CancellationPage } from "./pages/cancellation/CancellationPage";
+import { RefundPage } from "./pages/refund/RefundPage";
 
 const router = createBrowserRouter([
   {
@@ -54,6 +55,7 @@ const router = createBrowserRouter([
           { path: "retailers", element: <RetailerPage /> },
           { path: "orders", element: <OrderPage /> },
           { path: "cancellation", element: <CancellationPage /> },
+          { path: "refund", element: <RefundPage /> },
         ],
       },
     ],

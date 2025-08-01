@@ -1,9 +1,6 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
 import { apiSlice } from "./apiSlice";
-import {
-  buildQueryString,
-  extractReadableLabel,
-} from "../utils/buildQueryString";
+import { buildQueryString } from "../utils/buildQueryString";
 
 // Create an adapter for the cancellations list
 const cancellationsListAdapter = createEntityAdapter({
@@ -22,7 +19,6 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
       transformResponse: (responseData) => {
         const loadedCancellationsList = responseData.data.map((item) => ({
           ...item,
-          urlLabel: item.url ? extractReadableLabel(item.url) : "",
         }));
 
         return cancellationsListAdapter.setAll(
