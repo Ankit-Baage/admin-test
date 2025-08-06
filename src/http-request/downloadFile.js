@@ -20,7 +20,7 @@ export const downloadFile = async (url) => {
 
 export const downloadRequest = async ({ category, requestId }) => {
   try {
-    const downloadUrl = `${URL}/${category}/download_file?request_id=${requestId}`;
+    const downloadUrl = `${URL}${category}/download_file?request_id=${requestId}`;
     console.log("URL:", downloadUrl);
     const fileData = await downloadFile(downloadUrl);
 

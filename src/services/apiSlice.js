@@ -54,7 +54,8 @@ export const apiSlice = createApi({
     "sparespart_names",
     "retailersList",
     "ordersList",
-    "cancellations"
+    "cancellations",
+    "refund"
   ],
   endpoints: (builder) => ({}),
 });
