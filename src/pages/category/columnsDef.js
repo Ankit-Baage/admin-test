@@ -98,7 +98,7 @@ export const columnsConfig = {
       ),
     }),
   ],
-  spares: (handleOpenModal, handleDownload) => [
+  spares: (handleOpenModal, handleDownload,  handleProductList) => [
     columnHelper.accessor("request_id", {
       header: "Request Id",
       cell: (info) => info.getValue(),
@@ -123,7 +123,28 @@ export const columnsConfig = {
       id: "actions",
       header: <div style={{ textAlign: "center" }}>Action</div>,
       cell: (props) => (
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div style={{ display: "flex", justifyContent: "center",columnGap: "10px", }}>
+        <button
+            disabled={
+              props.row.original.approval_status === "pending for status"
+            }
+            onClick={() => handleProductList(props.row.original.request_id)}
+            style={{
+              width: "76px",
+              color: "#313131", // Dark text for contrast
+              backgroundColor: "#FFFFFF", // White background
+              fontSize: "12px",
+              lineHeight: "12px",
+              fontWeight: 500,
+              fontFamily: "Poppins, sans-serif",
+              borderRadius: "4px",
+              padding: "8px",
+              border: "1px solid #CCCCCC", // Light border
+              cursor: "pointer",
+            }}
+          >
+            View
+          </button>
           <button
             style={{
               width: "76px",
@@ -151,15 +172,7 @@ export const columnsConfig = {
               ? "Pending"
               : "Rejected"}
           </button>
-        </div>
-      ),
-    }),
-    columnHelper.display({
-      id: "download",
-      header: <div style={{ textAlign: "center" }}>Download</div>,
-      cell: (props) => (
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <button
+           <button
             disabled={
               props.row.original.approval_status === "pending for status"
             }
@@ -183,6 +196,35 @@ export const columnsConfig = {
         </div>
       ),
     }),
+    // columnHelper.display({
+    //   id: "download",
+    //   header: <div style={{ textAlign: "center" }}>Download</div>,
+    //   cell: (props) => (
+    //     <div style={{ display: "flex", justifyContent: "center" }}>
+    //       <button
+    //         disabled={
+    //           props.row.original.approval_status === "pending for status"
+    //         }
+    //         style={{
+    //           width: "76px",
+    //           color: "#FFFFFF",
+    //           backgroundColor: "#46CD80",
+    //           fontSize: "12px",
+    //           lineHeight: "12px",
+    //           fontWeight: 500,
+    //           fontFamily: "Poppins, sans",
+    //           borderRadius: "4px",
+    //           padding: "8px",
+    //           border: "none",
+    //           cursor: "pointer",
+    //         }}
+    //         onClick={() => handleDownload(props.row.original)}
+    //       >
+    //         Download
+    //       </button>
+    //     </div>
+    //   ),
+    // }),
   ],
   new_phones: (handleOpenModal, handleDownload) => [
     columnHelper.accessor("request_id", {

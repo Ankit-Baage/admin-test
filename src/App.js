@@ -20,6 +20,8 @@ import { CouponPage } from "./pages/coupon/CouponPage";
 import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
 import { CancellationPage } from "./pages/cancellation/CancellationPage";
 import { RefundPage } from "./pages/refund/RefundPage";
+import { ProductListPage } from "./pages/category/productList/ProductListPage";
+import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -34,7 +36,14 @@ const router = createBrowserRouter([
 
         children: [
           { index: true, element: <HomePage /> },
-          { path: ":category", element: <CategoryPage /> },
+         {
+        path: ":category",
+        children: [
+          { index: true, element: <CategoryPage /> },
+          { path: ":inventory_id", element: <ProductListPage /> },
+          { path: ":inventory_id/:productId", element: <ProductDetailPage /> },
+        ],
+      },
           { path: "advertisement", element: <AdvertisementPage /> },
           { path: "coupon", element: <CouponPage /> },
           { path: "specs", element: <FormFieldArray /> },

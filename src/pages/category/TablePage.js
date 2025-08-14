@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { Table } from "../../component/table/Table";
 import { columnsConfig } from "./columnsDef";
@@ -13,6 +13,7 @@ export const TablePage = ({ data }) => {
   const [columnDefs, setColumnDefs] = useState([]);
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleDownload = useCallback(
     async (rowData) => {
@@ -42,10 +43,9 @@ export const TablePage = ({ data }) => {
     [category]
   );
 
-
   const handleOpenModal = useCallback(
     (rowData) => {
-      console.log(rowData)
+      console.log(rowData);
       dispatch(
         openModal({
           component: "DynamicForm",
@@ -56,21 +56,35 @@ export const TablePage = ({ data }) => {
           },
           configData: {
             category,
-            ...rowData, 
+            ...rowData,
           },
           operationType: "approve",
-          module: "inventory"
+          module: "inventory",
         })
       );
     },
     [category, dispatch]
   );
 
+  const handleProductList = useCallback(
+    (inventory_id) => {
+      console.log("PRODUCT LIST clicked:", inventory_id);
+      navigate(`/${category}/${inventory_id}`);
+    },
+    [navigate, category]
+  );
+
   useEffect(() => {
     if (columnsConfig[category]) {
-      setColumnDefs(columnsConfig[category](handleOpenModal, handleDownload));
+      setColumnDefs(
+        columnsConfig[category](
+          handleOpenModal,
+          handleDownload,
+          handleProductList
+        )
+      );
     }
-  }, [category, handleDownload, handleOpenModal]);
+  }, [category, handleDownload, handleOpenModal, handleProductList]);
 
   return <Table data={data} columns={columnDefs} />;
 };

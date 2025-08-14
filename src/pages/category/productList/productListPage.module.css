@@ -1,0 +1,24 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.box__head {
+    display: flex;
+    align-items: center;
+
+}
+.box__head__title {
+    font-family: "Poppins", sans;
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 500;
+    color: #2F3567;
+}
+
+.box__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  align-items: start;
+}

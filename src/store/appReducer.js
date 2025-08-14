@@ -23,6 +23,7 @@ import retailerActionModalReducer from "./retailerActionModalSlice";
 import modalReducer from "./modalSlice";
 import orderIdReducer from "./orderIdSlice";
 import couponFilterReducer from "./couponFilterSlice";
+import productListReducer from "./productListFilterSlice"
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -36,6 +37,7 @@ const appReducer = combineReducers({
   modal: modalReducer,
   orderId: orderIdReducer,
   couponFilter: couponFilterReducer,
+  productListFilter: productListReducer,
 
   actionModal: actionModalReducer,
   advertisementActionModal: advertisementActionModalReducer,
