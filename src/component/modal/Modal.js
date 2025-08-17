@@ -169,6 +169,7 @@ export const Modal = () => {
             navigate_to_page: data.navigateTo,
           }).unwrap();
         } else if (operationType === "Update") {
+          console.log("update", data)
           
           return updateAdvertisementList({
             id: configData.id,

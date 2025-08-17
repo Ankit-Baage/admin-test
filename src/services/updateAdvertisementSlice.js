@@ -9,6 +9,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
         category,
         page,
         url,
+        url_2,
         media_type,
         params,
         navigate_to_page,
@@ -21,6 +22,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
           category,
           page,
           url,
+          url_2,
           media_type,
           params,
           navigate_to_page,
@@ -43,6 +45,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
                   advertisement.category = data.category;
                   advertisement.page = data.page;
                   advertisement.url = data.url;
+                  advertisement.url_2 = data.url_2;
                   advertisement.media_type = data.media_type;
                 }
               }
@@ -87,6 +90,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
         category,
         page,
         url,
+        url_2,
         media_type,
         params,
         navigate_to_page,
@@ -98,6 +102,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
           category,
           page,
           url,
+          url_2,
           media_type,
           params,
           navigate_to_page,
