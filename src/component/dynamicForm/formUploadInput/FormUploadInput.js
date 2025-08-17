@@ -12,6 +12,7 @@ export const FormUploadInput = ({
   onSelection,
   onChange,
   disabled,
+  label
 }) => {
   const [uploadImage, setUploadImage] = useState("");
   const [ext, setExt] = useState("");
@@ -45,6 +46,7 @@ export const FormUploadInput = ({
 
   return (
     <div className={classes.form__group__upload}>
+      {label && <h4 className={classes.form__group__label}>{label}</h4>}
       <label
         htmlFor={`upload-${id}`}
         className={classes.form__field__upload__label}

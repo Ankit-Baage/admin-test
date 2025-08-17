@@ -157,22 +157,26 @@ export const Modal = () => {
         }).unwrap(),
       advertisement: async (data) => {
         if (operationType === "Add") {
+          console.log("add", data)
           return addAdvertisement({
             sequence: data.sequence,
             category: data.module,
             page: data.page,
             url: data.url,
+            url_2: data.url_2,
             media_type: data.mediaType,
             params: data.params,
             navigate_to_page: data.navigateTo,
           }).unwrap();
         } else if (operationType === "Update") {
+          
           return updateAdvertisementList({
             id: configData.id,
             sequence: data.sequence,
             category: data.module,
             page: data.page,
             url: data.url,
+            url_2: data.url_2,
             media_type: data.mediaType,
             params: data.params,
             navigate_to_page: data.navigateTo,

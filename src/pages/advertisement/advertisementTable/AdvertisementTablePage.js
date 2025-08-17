@@ -38,11 +38,11 @@ export const AdvertisementTablePage = ({ data, moduleList, pageList }) => {
   );
   
   const handleOpenView = useCallback(
-    (rowData) => {
-      console.log(rowData);
+    (rowData, imgType) => {
+      console.log(rowData, imgType);
       dispatch(
         openMedia({
-          url: rowData.url,
+          url: imgType === "lg" ? rowData.url_2 : rowData.url,
           media_type: rowData.media_type
         })
       );

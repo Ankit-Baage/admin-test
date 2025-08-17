@@ -41,9 +41,25 @@ export const advertisementTableColumnsConfig = {
               border: "none",
               cursor: "pointer",
             }}
-            onClick={() => handleOpenView(props.row.original)}
+            onClick={() => handleOpenView(props.row.original, "md")}
           >
-            View
+            View Image
+          </button>
+          |
+          <button
+            style={{
+              color: "#46CD80",
+              fontSize: "12px",
+              lineHeight: "12px",
+              fontWeight: 500,
+              fontFamily: "Poppins, sans",
+              padding: "8px",
+              border: "none",
+              cursor: "pointer",
+            }}
+            onClick={() => handleOpenView(props.row.original, "lg")}
+          >
+            View Large Image
           </button>
           |
           <button

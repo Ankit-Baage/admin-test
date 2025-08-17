@@ -29,6 +29,7 @@ export const advertisementListSlice = apiSlice.injectEndpoints({
           ...item,
           categoryLabel: categoryLabels[item.category] || "UNKNOWN",
           urlLabel: extractReadableLabel(item.url),
+          urlLabel_2: extractReadableLabel(item.url_2),
         }));
 
         console.log(loadedAdvertisementList);

@@ -179,9 +179,18 @@ export const formConfig = {
       id: "url",
       type: "file", // Allow editing
       defaultValue: formData?.url,
-      // label: "Upload",
+      label: "Upload phone image",
       url: formData?.url,
       urlLabel: formData?.urlLabel,
+      disabled: formData.identifier === "Delete",
+    },
+    {
+      id: "url_2",
+      type: "file", // Allow editing
+      defaultValue: formData?.url_2,
+      label: "Upload desktop image",
+      url: formData?.url_2,
+      urlLabel: formData?.urlLabel_2,
       disabled: formData.identifier === "Delete",
     },
     {

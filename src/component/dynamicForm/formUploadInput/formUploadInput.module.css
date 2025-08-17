@@ -1,12 +1,24 @@
-
 .form__group__upload {
   display: flex;
   column-gap: 8px;
   align-items: center;
   border-radius: 4px;
-  border: 1px dashed #00A267;
-  padding: 4px;
-  background-color: #EDFEF8;
+  border: 1px dashed #00a267;
+  padding: 12px 4px;
+  background-color: #edfef8;
+  position: relative;
+  margin-top: 16px;
+}
+
+.form__group__label {
+  position: absolute;
+  top: -22px;
+  font-family: "Poppins", sans;
+  font-size: 14px;
+  color: #9b9b9b;
+  background-color: #ffff;
+  padding: 0 12px;
+  font-weight: 400;
 }
 
 .form__field__upload__title {
@@ -15,28 +27,22 @@
   font-family: "Poppins", sans;
   font-weight: 400;
   padding-bottom: 4px;
-
 }
 
 .form__group__upload__box {
   position: relative;
   display: flex;
   flex-direction: column;
-
 }
-
-
-
 
 .form__field__upload__label {
   display: flex;
   column-gap: 8px;
   align-items: center;
-  background-color:#00A267;
+  background-color: #00a267;
   border-radius: 4px;
   cursor: pointer;
   padding: 4px 8px;
-
 }
 .upload__img {
   display: block;
@@ -47,16 +53,13 @@
 .upload__label {
   width: max-content;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: "Poppins", sans;
   font-weight: 400;
-
 }
-
 
 .form__field__upload {
   display: none;
-
 }
 
 .form__group__upload {
@@ -72,10 +75,3 @@
   font-weight: 400;
   word-break: break-all;
 }
-
-
-
-
-
-
-
