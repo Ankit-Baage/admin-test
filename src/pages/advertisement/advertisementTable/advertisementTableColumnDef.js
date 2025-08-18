@@ -19,8 +19,8 @@ export const advertisementTableColumnsConfig = {
       footer: (props) => props.column.id,
     }),
     columnHelper.display({
-      id: "actions",
-      header: <div style={{ textAlign: "center" }}>Action</div>,
+      id: "viewImage",
+      header: <div style={{ textAlign: "center" }}>View Image</div>,
       cell: (props) => (
         <div
           style={{
@@ -61,7 +61,54 @@ export const advertisementTableColumnsConfig = {
           >
             View Large Image
           </button>
+          {/* |
+          <button
+            style={{
+              color: "#FF6F3F",
+              fontSize: "12px",
+              lineHeight: "12px",
+              fontWeight: 500,
+              fontFamily: "Poppins, sans",
+              padding: "8px",
+              border: "none",
+              cursor: "pointer",
+            }}
+            onClick={() => handleOpenModal(props.row.original, "Update")}
+          >
+            Update
+          </button>
           |
+          <button
+            style={{
+              color: "#FE0000",
+              fontSize: "14px",
+              lineHeight: "14px",
+              fontWeight: 500,
+              fontFamily: "Poppins, sans",
+              padding: "8px",
+              border: "none",
+              cursor: "pointer",
+            }}
+            onClick={() => handleOpenModal(props.row.original, "Delete")}
+          >
+            Delete
+          </button> */}
+        </div>
+      ),
+    }),
+     columnHelper.display({
+      id: "actions",
+      header: <div style={{ textAlign: "center" }}>Actions</div>,
+      cell: (props) => (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+         
           <button
             style={{
               color: "#FF6F3F",
