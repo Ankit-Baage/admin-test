@@ -13,12 +13,16 @@ export const updateRetailerApiSlice = apiSlice.injectEndpoints({
       onQueryStarted: async ({ id, status }, { dispatch, queryFulfilled }) => {
         // Optimistic Update: Update the cache immediately
         const patchResult = dispatch(
-          apiSlice.util.updateQueryData("getRetailersList", undefined, (draft) => {
-            const retailer = draft.entities?.[id];
-            if (retailer) {
-              retailer.status = status; // Optimistic update
+          apiSlice.util.updateQueryData(
+            "getRetailersList",
+            undefined,
+            (draft) => {
+              const retailer = draft.entities?.[id];
+              if (retailer) {
+                retailer.status = status; // Optimistic update
+              }
             }
-          })
+          )
         );
 
         try {
@@ -27,12 +31,16 @@ export const updateRetailerApiSlice = apiSlice.injectEndpoints({
           // Ensure API response contains expected fields
           if (data?.status) {
             dispatch(
-              apiSlice.util.updateQueryData("getRetailersList", undefined, (draft) => {
-                const retailer = draft.entities?.[id];
-                if (retailer) {
-                  retailer.status = data.status; // Update with actual response
+              apiSlice.util.updateQueryData(
+                "getRetailersList",
+                undefined,
+                (draft) => {
+                  const retailer = draft.entities?.[id];
+                  if (retailer) {
+                    retailer.status = data.status; // Update with actual response
+                  }
                 }
-              })
+              )
             );
           } else {
             console.warn("Unexpected API response:", data);
@@ -44,7 +52,8 @@ export const updateRetailerApiSlice = apiSlice.injectEndpoints({
       },
 
       invalidatesTags: (result, error, { id }) => [
-        { type: "retailers", id }, // Only invalidate the updated retailer, not the entire list
+        { type: "retailers", id },
+        "ProfilePaymentSummary",
       ],
     }),
   }),

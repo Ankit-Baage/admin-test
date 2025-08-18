@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import { dateFormatter } from "../../../utils/dateFormatter";
 const columnHelper = createColumnHelper();
 
 export const refundTableColumnsConfig = {
@@ -15,7 +16,7 @@ export const refundTableColumnsConfig = {
     }),
     columnHelper.accessor("delivered_on", {
       header: "Delivered On",
-      cell: (info) => info.getValue(),
+      cell: (info) => dateFormatter(info.getValue()),
       footer: (props) => props.column.id,
     }),
     columnHelper.accessor("postal_code", {
@@ -28,8 +29,8 @@ export const refundTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
-   
-     columnHelper.display({
+
+    columnHelper.display({
       id: "actions",
       header: <div style={{ textAlign: "center" }}>Action</div>,
       cell: (props) => (

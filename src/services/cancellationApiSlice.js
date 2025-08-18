@@ -80,6 +80,7 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
       invalidatesTags: (result, error, { id }) => [
         { type: "cancellations", id },
         { type: "cancellations", id: "cancellationsList" },
+        { type: "ProfilePaymentSummary" },
       ],
     }),
   }),

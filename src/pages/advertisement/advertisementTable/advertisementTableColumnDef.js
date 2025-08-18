@@ -3,6 +3,11 @@ const columnHelper = createColumnHelper();
 
 export const advertisementTableColumnsConfig = {
   advertisement: (handleOpenModal, handleOpenView) => [
+    columnHelper.accessor("id", {
+      header: "Id",
+      cell: (info) => info.getValue(),
+      footer: (props) => props.column.id,
+    }),
     columnHelper.accessor("categoryLabel", {
       header: "Category",
       cell: (info) => info.getValue(),

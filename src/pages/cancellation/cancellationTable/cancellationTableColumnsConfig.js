@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import { dateFormatter } from "../../../utils/dateFormatter";
 const columnHelper = createColumnHelper();
 
 export const cancellationTableColumnsConfig = {
@@ -15,7 +16,7 @@ export const cancellationTableColumnsConfig = {
     }),
     columnHelper.accessor("ordered_on", {
       header: "Ordered On",
-      cell: (info) => info.getValue(),
+      cell: (info) => dateFormatter(info.getValue()),
       footer: (props) => props.column.id,
     }),
     columnHelper.accessor("postal_code", {

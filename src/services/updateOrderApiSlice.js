@@ -32,7 +32,7 @@ export const updateOrderApiSlice = apiSlice.injectEndpoints({
                   if (order) {
                     order.status = status; // Use the status you sent
                     order.url = url; // Use the URL you sent
-                    order.payment_id =payment_id; // Use the payment
+                    order.payment_id = payment_id; // Use the payment
                   }
                 }
               )
@@ -48,7 +48,8 @@ export const updateOrderApiSlice = apiSlice.injectEndpoints({
 
       invalidatesTags: (result, error, { id }) => [
         { type: "orders", id: "ordersList" }, // Invalidate the entire orders list
-        ...(id ? [{ type: "orders", id }] : []), // Also invalidate the specific order if an ID is present
+        ...(id ? [{ type: "orders", id }] : []),
+        "ProfilePaymentSummary",
       ],
     }),
   }),

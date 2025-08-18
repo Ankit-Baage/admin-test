@@ -76,6 +76,7 @@ export const refundListSlice = apiSlice.injectEndpoints({
       invalidatesTags: (result, error, { id }) => [
         { type: "refund", id },
         { type: "refund", id: "refundList" },
+        {type:"ProfilePaymentSummary"}
       ],
     }),
   }),

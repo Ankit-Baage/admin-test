@@ -1,5 +1,7 @@
 export const dateFormatter = (timestamp) => {
-  if (!timestamp) return "Invalid Date";
+  if (timestamp === null || timestamp === undefined || timestamp === "") {
+    return "";
+  }
   
   const date = new Date(Number(timestamp));
   if (isNaN(date.getTime())) return "Invalid Date";
