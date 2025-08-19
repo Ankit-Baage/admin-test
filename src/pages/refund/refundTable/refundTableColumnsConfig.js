@@ -24,6 +24,11 @@ export const refundTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
+    columnHelper.accessor("status", {
+      header: "Status",
+      cell: (info) => info.getValue(),
+      footer: (props) => props.column.id,
+    }),
     columnHelper.accessor("price", {
       header: "Total Amount",
       cell: (info) => info.getValue(),
@@ -43,15 +48,22 @@ export const refundTableColumnsConfig = {
           }}
         >
           <button
+            disabled={props.row.original.status !== "Refund Requested"}
             style={{
-              color: "#46CD80",
+              color:
+                props.row.original.status !== "Refund Requested"
+                  ? "#B0B0B0"
+                  : "#46CD80",
               fontSize: "12px",
               lineHeight: "12px",
               fontWeight: 500,
               fontFamily: "Poppins, sans",
               padding: "8px",
               border: "none",
-              cursor: "pointer",
+              cursor:
+                props.row.original.status !== "Refund Requested"
+                  ? "not-allowed"
+                  : "pointer",
             }}
             onClick={() => handleOpenModal(props.row.original, "Approve")}
           >
@@ -59,15 +71,22 @@ export const refundTableColumnsConfig = {
           </button>
           |
           <button
+            disabled={props.row.original.status !== "Refund Requested"}
             style={{
-              color: "#FE0000",
+              color:
+                props.row.original.status !== "Refund Requested"
+                  ? "#B0B0B0"
+                  : "#FE0000",
               fontSize: "14px",
               lineHeight: "14px",
               fontWeight: 500,
               fontFamily: "Poppins, sans",
               padding: "8px",
               border: "none",
-              cursor: "pointer",
+              cursor:
+                props.row.original.status !== "Refund Requested"
+                  ? "not-allowed"
+                  : "pointer",
             }}
             onClick={() => handleOpenModal(props.row.original, "Reject")}
           >
