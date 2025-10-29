@@ -1,6 +1,8 @@
 import { uploadImageUrl } from "../config/config";
 import axiosInstance from "../axios/axiosTokenMiddleware";
 
+
+
 export const uploadImageRequest = async (file) => {
   const formData = new FormData();
   formData.append("file", file);

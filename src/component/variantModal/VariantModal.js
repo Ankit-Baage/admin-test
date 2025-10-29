@@ -19,6 +19,7 @@ import {
 import { selectMastersVariantState } from "../../store/mastersVariantFilterSlice";
 import { FormFieldArray } from "../dynamicForm/formFieldArray/FormFieldArray";
 import { FormFieldSpecsArray } from "../dynamicForm/formFieldSpecsArray/FormFieldSpecsArray";
+import { FormUploadInput } from "../dynamicForm/formUploadInput/FormUploadInput";
 
 export const VariantModal = () => {
   const { isOpen, variantData } = useSelector(selectVariantModalState);
@@ -30,6 +31,8 @@ export const VariantModal = () => {
     control,
     formState: { isDirty, isValid },
     getValues,
+    setValue,
+    watch
   } = useForm({
     defaultValues: {
       brand: "",
@@ -42,6 +45,7 @@ export const VariantModal = () => {
       original_price: "",
       product_details: [],
       specifications: [],
+      spare_image: ""
     },
   });
   console.log("product_details", variantData?.product_details);
@@ -88,6 +92,8 @@ export const VariantModal = () => {
   const [updateVariant] = useUpdateVariantMutation();
   const [deleteVariant] = useDeleteVariantMutation();
   const [addVariant] = useAddVariantMutation();
+
+  const spareImageUrl = watch("spare_image");
 
   console.log("variantData :", masterVariantState);
 
@@ -162,6 +168,7 @@ export const VariantModal = () => {
         original_price: variantData.original_price || "",
         product_details: variantData.product_details || [],
         specifications: variantData.specifications || [],
+        spare_image: variantData.spare_image || "",
       };
 
       if (masterVariantState.category !== "spares") {
@@ -175,6 +182,7 @@ export const VariantModal = () => {
 
   const submitHandler = async (formData) => {
     if (variantData?.action === "Edit") {
+       console.log("Final Form Data ===>", formData);
       const advertisementData = {
         id: variantData.id,
         ...formData,
@@ -243,6 +251,20 @@ export const VariantModal = () => {
           </h3>
           <div className={classes.form__group__box}>
             {filteredInputs.map(renderInputComponent)}
+            <FormUploadInput
+              id="spare_image"
+              label="Spare variant Image"
+              uploadType="test"
+              extraParams={{
+                brand_name: getValues("brand"),
+                model_name: getValues("model"),
+                part_name: getValues("part_name"),
+                color_name: getValues("color"),
+                no: "1",
+              }}
+              url={spareImageUrl}
+              onChange={(id, imageUrl) => setValue(id, imageUrl, { shouldValidate: true })}
+            />
           </div>
 
           <div className={classes.buttonGroup}>

@@ -4,6 +4,7 @@ import { uploadImageRequest } from "../../../http-request/uploadImageRequest";
 import uploadIcon from "../../../assets/upload-icon.svg";
 import classes from "./formUploadInput.module.css";
 import { extractReadableLabel } from "../../../utils/buildQueryString";
+import { testUploadImageRequest } from "../../../http-request/testUploadRequest";
 
 export const FormUploadInput = ({
   id,
@@ -12,7 +13,9 @@ export const FormUploadInput = ({
   onSelection,
   onChange,
   disabled,
-  label
+  label,
+  uploadType = "default", // 👈 "default" | "test" | "other"
+  extraParams = {}, // 👈 optional parameters for custom upload APIs
 }) => {
   const [uploadImage, setUploadImage] = useState("");
   const [ext, setExt] = useState("");
@@ -29,15 +32,22 @@ export const FormUploadInput = ({
     if (!selectedFile) return;
 
     try {
-      // Upload the selected file using the provided request function
-      const response = await uploadImageRequest(selectedFile);
-      const imageUrl = response.data.fileUrl;
+      let response;
+
+      // Choose upload request based on type
+      if (uploadType === "test") {
+        response = await testUploadImageRequest(selectedFile, extraParams);
+      } else {
+        response = await uploadImageRequest(selectedFile);
+      }
+
+      const imageUrl = response?.data?.fileUrl;
       const showUrl = extractReadableLabel(imageUrl);
 
-      // Update the local state and trigger callbacks
+      // Update state and notify parent
       setUploadImage(imageUrl);
-      if (onChange) onChange(id, imageUrl); // Sync with the parent form
-      if (onSelection) onSelection(imageUrl); // Optional callback
+      if (onChange) onChange(id, imageUrl);
+      if (onSelection) onSelection(imageUrl);
       setExt(showUrl);
     } catch (error) {
       console.error(`File upload failed for ${id}:`, error);
@@ -62,7 +72,7 @@ export const FormUploadInput = ({
           disabled={disabled}
         />
       </label>
-      <span className={classes.uploadedUrl}>{ext||urlLabel}</span>
+      <span className={classes.uploadedUrl}>{ext || urlLabel}</span>
     </div>
   );
 };
