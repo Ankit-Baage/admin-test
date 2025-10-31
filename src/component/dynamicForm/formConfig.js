@@ -224,6 +224,14 @@ export const formConfig = {
       disabled: formData.identifier === "Delete",
     },
     {
+      id: "alt",
+      type: "text",
+      defaultValue: formData.alt,
+      label: "Description",
+      placeholder: "Description",
+      disabled: formData.identifier === "Delete",
+    },
+    {
       id: "params",
       type: "textarea",
       defaultValue: formData.params,

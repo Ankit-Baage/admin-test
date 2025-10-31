@@ -157,7 +157,7 @@ export const Modal = () => {
         }).unwrap(),
       advertisement: async (data) => {
         if (operationType === "Add") {
-          console.log("add", data)
+          console.log("add", data);
           return addAdvertisement({
             sequence: data.sequence,
             category: data.module,
@@ -167,10 +167,11 @@ export const Modal = () => {
             media_type: data.mediaType,
             params: data.params,
             navigate_to_page: data.navigateTo,
+            alt: data.alt,
           }).unwrap();
         } else if (operationType === "Update") {
-          console.log("update", data)
-          
+          console.log("update", data);
+
           return updateAdvertisementList({
             id: configData.id,
             sequence: data.sequence,
@@ -181,6 +182,7 @@ export const Modal = () => {
             media_type: data.mediaType,
             params: data.params,
             navigate_to_page: data.navigateTo,
+            alt: data.alt,
           }).unwrap();
         } else {
           return deleteAdvertisementList({ id: configData.id }).unwrap();
