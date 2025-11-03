@@ -14,6 +14,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
         params,
         navigate_to_page,
         alt,
+        tag
       }) => ({
         url: `advertisement`,
         method: "PUT",
@@ -28,6 +29,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
           params,
           navigate_to_page,
           alt,
+          tag
         },
       }),
       onQueryStarted: async (
@@ -50,6 +52,7 @@ export const advertisementSlice = apiSlice.injectEndpoints({
                   advertisement.url_2 = data.url_2;
                   advertisement.media_type = data.media_type;
                   advertisement.alt = data.alt;
+                  advertisement.tag = data.tag;
                 }
               }
             )

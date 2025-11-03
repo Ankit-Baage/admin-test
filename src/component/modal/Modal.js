@@ -168,6 +168,7 @@ export const Modal = () => {
             params: data.params,
             navigate_to_page: data.navigateTo,
             alt: data.alt,
+            tag: data.tag,
           }).unwrap();
         } else if (operationType === "Update") {
           console.log("update", data);
@@ -183,6 +184,7 @@ export const Modal = () => {
             params: data.params,
             navigate_to_page: data.navigateTo,
             alt: data.alt,
+              tag: data.tag,
           }).unwrap();
         } else {
           return deleteAdvertisementList({ id: configData.id }).unwrap();
