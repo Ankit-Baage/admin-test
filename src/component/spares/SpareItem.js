@@ -10,7 +10,7 @@ import classes from "./spareItem.module.css";
 import { Card } from "../card/Card";
 // import { useQueryClient } from "@tanstack/react-query";
 
-export const SpareItem = ({ item, onClick }) => {
+export const SpareItem = ({ item, onClick, onHotSellClick }) => {
   const authToken = Cookies.get("authToken");
   // const { patchCart } = useCartListSparesMutation();
   // const { mutateAsync: deleteItem } = useCartListDeleteItemMutation();
@@ -18,8 +18,6 @@ export const SpareItem = ({ item, onClick }) => {
 
   // const [qty, setQty] = useState(item.cart_count);
   // const [prevQty, setPrevQty] = useState(item?.cart_count);
-
-
 
   // useEffect(() => {
   //   return () => debouncedUpdate.cancel();
@@ -80,6 +78,10 @@ export const SpareItem = ({ item, onClick }) => {
   //   setQty(item.cart_count);
   //   setPrevQty(item.cart_count);
   // }, [item.cart_count]);
+  const handleHotSellButtonClick = (e) => {
+    e.stopPropagation();
+    onHotSellClick(item); // pass the entire item to parent
+  };
 
   return (
     <Card className={classes.box} onClick={() => onClick(item.id)}>
@@ -105,29 +107,40 @@ export const SpareItem = ({ item, onClick }) => {
                   ? classes.box__info__fav__active
                   : classes.box__info__fav
               }
-              onClick={(e) => {
-                
-              }}
+              onClick={(e) => {}}
             />
           )}
+          <button
+            className={
+              item.is_hot_selling === 1
+                ? classes.box__info_price__hotSellBtn__marked
+                : classes.box__info_price__hotSellBtn__notMarked
+            }
+            onClick={handleHotSellButtonClick}
+          >
+            🔥 Hot Selling
+          </button>
         </div>
 
         <h1 className={classes.box__info__head__title}>{`(${item.color})`}</h1>
 
-        <div className={classes.box__discount}>
-          <h3 className={classes.box__discount__container__discountedPrice}>
-            Rs.{formatNumber(item.discounted_price)}
-          </h3>
-          {item.discount_percentage !== 0 && (
-            <>
-              <h3 className={classes.box__discount__container__price}>
-                Rs.{formatNumber(item.original_price)}
-              </h3>
-              <span className={classes.box__discount__img}>
-                {item.discount_percentage}% OFF
-              </span>
-            </>
-          )}
+        <div className={classes.box__info__price}>
+          <div className={classes.box__discount}>
+            <h3 className={classes.box__discount__container__discountedPrice}>
+              Rs.{formatNumber(item.discounted_price)}
+            </h3>
+
+            {item.discount_percentage !== 0 && (
+              <>
+                <h3 className={classes.box__discount__container__price}>
+                  Rs.{formatNumber(item.original_price)}
+                </h3>
+                <span className={classes.box__discount__img}>
+                  {item.discount_percentage}% OFF
+                </span>
+              </>
+            )}
+          </div>
         </div>
 
         {/* <div

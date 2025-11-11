@@ -233,7 +233,7 @@ export const formConfig = {
     },
     {
       id: "tag",
-      type: "text",
+      type: "textarea",
       defaultValue: formData.tag,
       label: "Tag",
       placeholder: "Tag",

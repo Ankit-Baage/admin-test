@@ -3,7 +3,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 12px 6px;
-  background-color: #FFFF;
+  background-color: #ffff;
 }
 
 @media screen and (min-width: 768px) {
@@ -84,7 +84,12 @@
 }
 
 /* =================== Discount =================== */
-
+.box__info__price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .box__discount {
   display: flex;
   align-items: center;
@@ -164,7 +169,37 @@
     padding: 6px 28px;
   }
 }
+.box__info_price__hotSellBtn__marked {
+  width: max-content;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  background-color: #2f3567;
+  color: #ffff;
+  transform: none;
+  box-shadow: none;
+  border-radius: 12px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  cursor: pointer;
+}
 
+/* Hover / Active state (for enabled button) */
+
+.box__info_price__hotSellBtn__notMarked {
+  width: max-content;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  background-color: #d8d8d8;
+  color: #2f3567;
+  transform: none;
+  box-shadow: none;
+  border-radius: 12px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  cursor: pointer;
+}
 /* =================== Quantity Controls =================== */
 
 .box__qty__wrapper {
