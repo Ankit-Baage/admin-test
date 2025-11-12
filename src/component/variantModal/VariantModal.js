@@ -21,6 +21,8 @@ import { FormFieldArray } from "../dynamicForm/formFieldArray/FormFieldArray";
 import { FormFieldSpecsArray } from "../dynamicForm/formFieldSpecsArray/FormFieldSpecsArray";
 import { FormUploadInput } from "../dynamicForm/formUploadInput/FormUploadInput";
 
+import { ImagePreview } from "../dynamicForm/imagePreview/ImagePreview";
+
 export const VariantModal = () => {
   const { isOpen, variantData } = useSelector(selectVariantModalState);
 
@@ -32,7 +34,7 @@ export const VariantModal = () => {
     formState: { isDirty, isValid },
     getValues,
     setValue,
-    watch
+    watch,
   } = useForm({
     defaultValues: {
       brand: "",
@@ -45,7 +47,7 @@ export const VariantModal = () => {
       original_price: "",
       product_details: [],
       specifications: [],
-      spare_image: ""
+      spare_image: "",
     },
   });
   console.log("product_details", variantData?.product_details);
@@ -81,7 +83,6 @@ export const VariantModal = () => {
       type: "specs-array",
       placeholder__head: "Heading",
       placeholder__value: "Value",
-
       label: "Specifications",
     },
   ];
@@ -120,6 +121,7 @@ export const VariantModal = () => {
   const renderInputComponent = (input) => {
     switch (input.type) {
       case "dynamic-list":
+        if (!Array.isArray(getValues("product_details"))) return null; // ✅ optional safeguard
         return (
           <FormFieldArray
             key={input.id}
@@ -131,6 +133,7 @@ export const VariantModal = () => {
         );
 
       case "specs-array":
+        if (!Array.isArray(getValues("specifications"))) return null; // ✅ optional safeguard
         return (
           <FormFieldSpecsArray
             key={input.id}
@@ -182,7 +185,7 @@ export const VariantModal = () => {
 
   const submitHandler = async (formData) => {
     if (variantData?.action === "Edit") {
-       console.log("Final Form Data ===>", formData);
+      console.log("Final Form Data ===>", formData);
       const advertisementData = {
         id: variantData.id,
         ...formData,
@@ -251,7 +254,7 @@ export const VariantModal = () => {
           </h3>
           <div className={classes.form__group__box}>
             {filteredInputs.map(renderInputComponent)}
-            <FormUploadInput
+            {/* <FormUploadInput
               id="spare_image"
               label="Spare variant Image"
               uploadType="test"
@@ -263,7 +266,25 @@ export const VariantModal = () => {
                 no: "1",
               }}
               url={spareImageUrl}
-              onChange={(id, imageUrl) => setValue(id, imageUrl, { shouldValidate: true })}
+              onChange={(id, imageUrl) =>
+                setValue(id, imageUrl, { shouldValidate: true })
+              }
+            /> */}
+            <ImagePreview
+              id="spare_image"
+              label="Spare variant Image"
+              uploadType="test"
+              extraParams={{
+                brand_name: getValues("brand"),
+                model_name: getValues("model"),
+                part_name: getValues("part_name"),
+                color_name: getValues("color"),
+                no: "1",
+              }}
+              url={spareImageUrl}
+              handleConfirm={(id, imageUrl) =>
+                setValue(id, imageUrl, { shouldValidate: true })
+              }
             />
           </div>
 
@@ -289,10 +310,10 @@ export const VariantModal = () => {
     }
     ${variantData?.action === "Add" && isValid ? classes.isAddActive : ""}
   `}
-              disabled={
-                (variantData?.action === "Edit" && (!isDirty || !isValid)) ||
-                (variantData?.action === "Add" && !isValid)
-              }
+              // disabled={
+              //   (variantData?.action === "Edit" && (!isDirty || !isValid)) ||
+              //   (variantData?.action === "Add" && !isValid)
+              // }
             >
               {variantData?.action}
             </button>
