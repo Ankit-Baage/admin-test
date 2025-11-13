@@ -298,18 +298,19 @@ export const VariantModal = () => {
             </button>
             <button
               type="submit"
-              className={`
-    ${classes.buttonGroup__submit}
-    ${variantData?.action === "Delete" ? classes.delete : ""}
-    ${variantData?.action === "Add" ? classes.add : ""}
-    ${variantData?.action === "Edit" ? classes.edit : ""}
-    ${
-      variantData?.action === "Edit" && isValid && isDirty
-        ? classes.isUpdateActive
-        : ""
-    }
-    ${variantData?.action === "Add" && isValid ? classes.isAddActive : ""}
-  `}
+              className={classes.buttonGroup__submit}
+  //             className={`
+  //   ${classes.buttonGroup__submit}
+  //   ${variantData?.action === "Delete" ? classes.delete : ""}
+  //   ${variantData?.action === "Add" ? classes.add : ""}
+  //   ${variantData?.action === "Edit" ? classes.edit : ""}
+  //   ${
+  //     variantData?.action === "Edit" && isValid && isDirty
+  //       ? classes.isUpdateActive
+  //       : ""
+  //   }
+  //   ${variantData?.action === "Add" && isValid ? classes.isAddActive : ""}
+  // `}
               // disabled={
               //   (variantData?.action === "Edit" && (!isDirty || !isValid)) ||
               //   (variantData?.action === "Add" && !isValid)
