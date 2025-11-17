@@ -1,38 +1,61 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Hardcoded backend page size
+const DEFAULT_PAGE_SIZE = 1;
+
+const initialState = {
+  category: null,
+  inventory_id: null,
+  status: null,
+  search: null,
+  cursor: 0,          // Tracks next cursor for infinite scroll
+  pagination: DEFAULT_PAGE_SIZE, // Always 1
+};
+
 const productListFilterSlice = createSlice({
   name: "productListFilter",
-  initialState: {
-    category: null,
-    inventory_id: null,
-    status: null,
-    search: null,
-    cursor: 0,         // NEW
-    pagination: 1,     // NEW (items per page)
-  },
+  initialState,
   reducers: {
+    /** Set or update filters. Reset cursor if main filter changes */
     setProductListFilter: (state, action) => {
-      state.category = action.payload.category ?? state.category;
-      state.inventory_id = action.payload.inventory_id ?? state.inventory_id;
-      state.status = action.payload.status ?? state.status;
-      state.search = action.payload.search ?? state.search;
-      state.cursor = action.payload.cursor ?? state.cursor;
-      state.pagination = action.payload.pagination ?? state.pagination;
+      const { category, inventory_id, status, search } = action.payload;
+      let resetCursor = false;
+
+      if (category !== undefined && state.category !== category) {
+        state.category = category;
+        resetCursor = true;
+      }
+      if (inventory_id !== undefined && state.inventory_id !== inventory_id) {
+        state.inventory_id = inventory_id;
+        resetCursor = true;
+      }
+      if (status !== undefined && state.status !== status) {
+        state.status = status;
+        resetCursor = true;
+      }
+      if (search !== undefined && state.search !== search) {
+        state.search = search;
+        resetCursor = true;
+      }
+
+      if (resetCursor) state.cursor = 0;
     },
 
-    clearProductListFilters: (state) => {
-      state.category = null;
-      state.inventory_id = null;
-      state.status = null;
-      state.search = null;
-      state.cursor = 0;
-      state.pagination = 1;
+    /** Only update cursor (infinite scroll) */
+    setProductListCursor: (state, action) => {
+      state.cursor = action.payload;
     },
+
+    /** Reset all filters */
+    clearProductListFilters: () => initialState,
   },
 });
 
-export const { setProductListFilter, clearProductListFilters } =
-  productListFilterSlice.actions;
+export const {
+  setProductListFilter,
+  setProductListCursor,
+  clearProductListFilters,
+} = productListFilterSlice.actions;
 
 export const selectProductListState = (state) => state.productListFilter;
 

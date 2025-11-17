@@ -1,101 +1,250 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+
+import { SpareItem } from "../../../component/spares/SpareItem";
+import { LoadingSpinner } from "../../../component/spinners/LoadingSpinner";
+import classes from "./productListPage.module.css";
+
 import {
-  selectProductList,
+  selectProductListState,
+  setProductListFilter,
+  setProductListCursor,
+} from "../../../store/productListFilterSlice";
+
+import {
+  selectAllProducts,
+  selectProductListPagination,
+  selectProductListStatus,
   useGetProductListQuery,
   useUpdateProductMutation,
 } from "../../../services/productListApiSice";
-import { SpareItem } from "../../../component/spares/SpareItem";
-import classes from "./productListPage.module.css";
-import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
 
 export const ProductListPage = () => {
   const { category, inventory_id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const [cursor, setCursor] = useState(0);
+  const filterState = useSelector(selectProductListState);
+  const products = useSelector(selectAllProducts);
+  const pagination = useSelector(selectProductListPagination);
+  const status = useSelector(selectProductListStatus);
 
-  // Fetch data for current cursor
-  const { data: productListAdapterState, isFetching, isError, error } = useGetProductListQuery({
-    category,
-    inventory_id,
-    cursor,
-    pagination: 1,
-    filters: { status: null, search: null },
-  });
+  const initializedRef = useRef(false);
+  const lastRouteRef = useRef({ category: null, inventory_id: null });
 
-  // Convert adapter state to array
-  const products = productListAdapterState?.ids?.map(
-    (id) => productListAdapterState.entities[id]
-  ) || [];
+  // Initialize Redux Filters on route change
+  useEffect(() => {
+    const routeChanged =
+      lastRouteRef.current.category !== category ||
+      lastRouteRef.current.inventory_id !== inventory_id;
 
-  const [updateProduct] = useUpdateProductMutation();
+    if (routeChanged) {
+      lastRouteRef.current = { category, inventory_id };
+      initializedRef.current = false;
+    }
 
-  const loaderRef = useRef(null);
+    if (!initializedRef.current && category && inventory_id) {
+      dispatch(
+        setProductListFilter({
+          category,
+          inventory_id,
+          cursor: 0,
+        })
+      );
+      initializedRef.current = true;
+    }
+  }, [category, inventory_id, dispatch]);
 
-  // Infinite scroll
-  const handleObserver = useCallback(
-    (entries) => {
-      const target = entries[0];
-      if (target.isIntersecting && !isFetching && products.length) {
-        setCursor((prev) => prev + 1);
-      }
+  // RTK Query
+  const shouldSkipQuery = !filterState.category || !filterState.inventory_id;
+  const { refetch, isFetching, isLoading } = useGetProductListQuery(
+    {
+      category: filterState.category,
+      inventory_id: filterState.inventory_id,
+      cursor: filterState.cursor,
+      pagination: filterState.pagination,
     },
-    [isFetching, products.length]
+    {
+      skip: shouldSkipQuery,
+      refetchOnMountOrArgChange: true,
+    }
   );
 
- const handleHotSellClick = async (item) => {
-  try {
-    const response = await updateProduct({
-      category,
-      data: { id: item.id },
-    }).unwrap();
+  // Mutation
+  const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
 
-    // Show toast
-    toast.success(response.message?.displayMessage || "Updated successfully!");
-  } catch (err) {
-    console.error("Failed to update:", err);
-    toast.error(
-      err?.data?.message?.displayMessage || "Failed to update product."
-    );
-  }
-};
+  // Infinite Scroll
+  const loaderRef = useRef(null);
+
+  const handleIntersection = useCallback(() => {
+    if (pagination.hasMore && !isFetching) {
+      dispatch(setProductListCursor(pagination.nextCursor));
+    }
+  }, [pagination.hasMore, pagination.nextCursor, isFetching, dispatch]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(handleObserver, {
-      root: null,
-      rootMargin: "20px",
-      threshold: 1.0,
-    });
-    if (loaderRef.current) observer.observe(loaderRef.current);
-    return () => observer.disconnect();
-  }, [handleObserver]);
+    if (!loaderRef.current) return;
 
-  const handleProductDetail = (id) => {
-    navigate(`${id}`);
-  };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting) handleIntersection();
+      },
+      { root: null, rootMargin: "200px", threshold: 0.1 }
+    );
+
+    observer.observe(loaderRef.current);
+
+    return () => observer.disconnect();
+  }, [handleIntersection]);
+
+  // Navigation
+  const handleProductDetail = useCallback(
+    (productId) => productId && navigate(`${productId}`),
+    [navigate]
+  );
+
+  // Hot Sell Toggle
+  const handleHotSellClick = useCallback(
+    async (item) => {
+      if (!item?.id) return toast.error("Invalid product");
+
+      try {
+        const response = await updateProduct({
+          category,
+          id: item.id,
+          inventory_id,
+          data: { is_hot_sell: !item.is_hot_sell },
+        }).unwrap();
+
+        toast.success(
+          response?.message?.displayMessage ||
+            response?.message ||
+            "Product updated successfully!"
+        );
+      } catch (err) {
+        toast.error(
+          err?.data?.message?.displayMessage ||
+            err?.data?.message ||
+            err?.message ||
+            "Failed to update product."
+        );
+      }
+    },
+    [updateProduct, category, inventory_id]
+  );
+
+  // Retry
+  const handleRetry = useCallback(() => {
+    dispatch(setProductListCursor(0));
+    refetch();
+  }, [dispatch, refetch]);
+
+  // Render Loading/Error/Empty States
+  if (status.isLoading && products.length === 0) return <LoadingState />;
+  if (status.isError && products.length === 0)
+    return <ErrorState error={status.error} onRetry={handleRetry} />;
+  if (!status.isLoading && products.length === 0)
+    return <EmptyState inventoryId={inventory_id} />;
 
   return (
     <div className={classes.box}>
-      <div className={classes.box__head}>
-        <h1 className={classes.box__head__title}>{`Inventory List : ${inventory_id}`}</h1>
-      </div>
+      <Header inventoryId={inventory_id} pagination={pagination} />
 
       <div className={classes.box__list}>
-        {products.map((spareItem) => (
+        {products.map((product) => (
           <SpareItem
-            key={spareItem.id}
-            item={spareItem}
+            key={product.id}
+            item={product}
             onClick={handleProductDetail}
             onHotSellClick={handleHotSellClick}
+            isUpdating={isUpdating}
           />
         ))}
       </div>
 
-      <div ref={loaderRef} style={{ height: "50px" }} />
-      {isFetching && <p>Loading more...</p>}
-      {isError && <p>Error: {error?.message}</p>}
+      <div
+        ref={loaderRef}
+        className={classes.box__wrapper}
+        aria-live="polite"
+        aria-busy={isFetching}
+      >
+        {isFetching && <LoadingSpinner />}
+      </div>
+
+      {!pagination.hasMore && products.length > 0 && (
+        <div className={classes.box__endMessage}>
+          <p>All products loaded</p>
+        </div>
+      )}
+
+      {status.isError && products.length > 0 && (
+        <ErrorToast onRetry={handleRetry} />
+      )}
     </div>
   );
 };
+
+/** Helper Components */
+const Header = ({ inventoryId, pagination }) => (
+  <div className={classes.box__head}>
+    <h1 className={classes.box__head__title}>Inventory List: {inventoryId}</h1>
+    <div className={classes.box__head__meta}>
+      <span className={classes.box__head__count}>
+        Total Items: {pagination.currentCount}
+      </span>
+    </div>
+  </div>
+);
+
+const LoadingState = () => (
+  <div className={classes.box__wrapper}>
+    <LoadingSpinner />
+    <p className={classes.loadingState__text}>Loading products...</p>
+  </div>
+);
+
+const ErrorState = ({ error, onRetry }) => (
+  <div className={classes.errorState}>
+    <div className={classes.errorState__icon}>⚠️</div>
+    <h2 className={classes.errorState__title}>Unable to Load Products</h2>
+    <p className={classes.errorState__message}>
+      {error?.data?.message || error?.message || "An error occurred."}
+    </p>
+    <button onClick={onRetry} className={classes.errorState__button}>
+      Try Again
+    </button>
+  </div>
+);
+
+const EmptyState = ({ inventoryId }) => (
+  <div className={classes.emptyState}>
+    <div className={classes.emptyState__icon}>📦</div>
+    <h2 className={classes.emptyState__title}>No Products Found</h2>
+    <p className={classes.emptyState__message}>
+      The inventory "{inventoryId}" doesn't contain any products yet.
+    </p>
+  </div>
+);
+
+const ErrorToast = ({ onRetry }) => (
+  <div className={classes.box__errorToast}>
+    <div className={classes.errorToast}>
+      <span className={classes.errorToast__icon}>⚠️</span>
+      <span className={classes.errorToast__message}>
+        Failed to load more products
+      </span>
+      <button
+        onClick={onRetry}
+        className={classes.errorToast__button}
+        type="button"
+      >
+        Retry
+      </button>
+    </div>
+  </div>
+);
+
+export default ProductListPage;
