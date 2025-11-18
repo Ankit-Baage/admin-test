@@ -18,6 +18,7 @@ import {
   selectProductListPagination,
   selectProductListStatus,
   useGetProductListQuery,
+  useUpdateProductHotSellingMutation,
   useUpdateProductMutation,
 } from "../../../services/productListApiSice";
 
@@ -73,7 +74,8 @@ export const ProductListPage = () => {
   );
 
   // Mutation
-  const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
+  const [updateHotSelling, { isLoading: isUpdating }] =
+    useUpdateProductHotSellingMutation();
 
   // Infinite Scroll
   const loaderRef = useRef(null);
@@ -111,8 +113,12 @@ export const ProductListPage = () => {
     async (itemId) => {
       if (!itemId) return toast.error("Invalid product");
 
+      // Find the product to get its current is_hot_selling status
+      const product = products.find((p) => p.id === itemId);
+      if (!product) return toast.error("Product not found");
+
       try {
-        const response = await updateProduct({
+        const response = await updateHotSelling({
           category,
           id: itemId,
         }).unwrap();
@@ -120,18 +126,18 @@ export const ProductListPage = () => {
         toast.success(
           response?.message?.displayMessage ||
             response?.message ||
-            "Product updated successfully!"
+            "Hot selling status updated!"
         );
       } catch (err) {
         toast.error(
           err?.data?.message?.displayMessage ||
             err?.data?.message ||
             err?.message ||
-            "Failed to update product."
+            "Failed to update hot selling status."
         );
       }
     },
-    [updateProduct, category]
+    [updateHotSelling, products]
   );
 
   // Retry

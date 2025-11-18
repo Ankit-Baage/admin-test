@@ -40,7 +40,10 @@ export const productListSlice = apiSlice.injectEndpoints({
 
       transformResponse: (response) => {
         const items = Array.isArray(response?.data) ? response.data : [];
-        const normalized = productListAdapter.setAll({ ...initialState }, items);
+        const normalized = productListAdapter.setAll(
+          { ...initialState },
+          items
+        );
         return {
           ...normalized,
           nextCursor: response?.nextCursor ?? null,
@@ -51,7 +54,9 @@ export const productListSlice = apiSlice.injectEndpoints({
 
       serializeQueryArgs: ({ endpointName, queryArgs }) => {
         const { inventory_id, filters = {} } = queryArgs;
-        return `${endpointName}(${inventory_id || "ALL"}):${JSON.stringify(filters)}`;
+        return `${endpointName}(${inventory_id || "ALL"}):${JSON.stringify(
+          filters
+        )}`;
       },
 
       merge: (currentCache, incoming) => {
@@ -60,7 +65,9 @@ export const productListSlice = apiSlice.injectEndpoints({
           currentCache.hasMore = Boolean(incoming?.hasMore);
           return;
         }
-        const incomingItems = incoming.ids.map((id) => incoming.entities[id]).filter(Boolean);
+        const incomingItems = incoming.ids
+          .map((id) => incoming.entities[id])
+          .filter(Boolean);
         productListAdapter.upsertMany(currentCache, incomingItems);
 
         currentCache.nextCursor = incoming.nextCursor;
@@ -95,12 +102,17 @@ export const productListSlice = apiSlice.injectEndpoints({
         method: "PATCH",
         body: data,
       }),
-      async onQueryStarted({ category, id, inventory_id, data }, { dispatch, queryFulfilled }) {
+      async onQueryStarted(
+        { category, id, inventory_id, data },
+        { dispatch, queryFulfilled }
+      ) {
         const detailPatch = dispatch(
           productListSlice.util.updateQueryData(
             "getProductById",
             { category, request_id: id },
-            (draft) => { if (draft) Object.assign(draft, data); }
+            (draft) => {
+              if (draft) Object.assign(draft, data);
+            }
           )
         );
 
@@ -136,7 +148,12 @@ export const productListSlice = apiSlice.injectEndpoints({
               dispatch(
                 productListSlice.util.updateQueryData(
                   "getProductList",
-                  { category, inventory_id: targetInventoryId, cursor: 0, filters: {} },
+                  {
+                    category,
+                    inventory_id: targetInventoryId,
+                    cursor: 0,
+                    filters: {},
+                  },
                   (draft) => {
                     if (!draft?.ids) Object.assign(draft, initialState);
                     productListAdapter.upsertOne(draft, serverResult);
@@ -160,6 +177,88 @@ export const productListSlice = apiSlice.injectEndpoints({
         ];
       },
     }),
+    // Add this mutation after updateProduct in your endpoints
+    updateProductHotSelling: builder.mutation({
+      query: ({ category, inventory_id, id, is_hot_selling }) => ({
+        url: `${category}/hot_selling`,
+        method: "PATCH",
+        body: {
+          id,
+        },
+      }),
+
+      async onQueryStarted(
+        { category, inventory_id, id, is_hot_selling },
+        { dispatch, queryFulfilled }
+      ) {
+        // Optimistic update for detail page
+        const detailPatch = dispatch(
+          productListSlice.util.updateQueryData(
+            "getProductById",
+            { category, request_id: id },
+            (draft) => {
+              if (draft) {
+                draft.is_hot_selling = is_hot_selling === 1 ? 0 : 1;
+              }
+            }
+          )
+        );
+
+        // Optimistic update for list page
+        const listPatch = dispatch(
+          productListSlice.util.updateQueryData(
+            "getProductList",
+            { category, inventory_id, cursor: 0, filters: {} },
+            (draft) => {
+              if (draft?.entities?.[id]) {
+                draft.entities[id].is_hot_selling =
+                  is_hot_selling === 1 ? 0 : 1;
+              }
+            }
+          )
+        );
+
+        try {
+          const { data: serverResult } = await queryFulfilled;
+
+          // Update with server response if different
+          if (serverResult?.data) {
+            dispatch(
+              productListSlice.util.updateQueryData(
+                "getProductById",
+                { category, request_id: id },
+                (draft) => {
+                  if (draft) {
+                    Object.assign(draft, serverResult.data);
+                  }
+                }
+              )
+            );
+
+            dispatch(
+              productListSlice.util.updateQueryData(
+                "getProductList",
+                { category, inventory_id, cursor: 0, filters: {} },
+                (draft) => {
+                  if (draft?.entities?.[id]) {
+                    Object.assign(draft.entities[id], serverResult.data);
+                  }
+                }
+              )
+            );
+          }
+        } catch {
+          // Rollback on error
+          detailPatch?.undo();
+          listPatch?.undo();
+        }
+      },
+
+      invalidatesTags: (result, error, { id, inventory_id }) => [
+        { type: "Product", id },
+        { type: "ProductList", id: inventory_id || "ALL" },
+      ],
+    }),
   }),
   overrideExisting: false,
 });
@@ -168,6 +267,7 @@ export const {
   useGetProductListQuery,
   useGetProductByIdQuery,
   useUpdateProductMutation,
+  useUpdateProductHotSellingMutation,
 } = productListSlice;
 
 // =====================
@@ -183,7 +283,9 @@ const selectProductListQueryResult = createSelector(
       filters: Object.fromEntries(
         Object.entries(filter).filter(
           ([key, value]) =>
-            !["category", "inventory_id", "cursor", "pagination"].includes(key) &&
+            !["category", "inventory_id", "cursor", "pagination"].includes(
+              key
+            ) &&
             value !== null &&
             value !== ""
         )

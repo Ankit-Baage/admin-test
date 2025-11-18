@@ -10,77 +10,12 @@ import classes from "./spareItem.module.css";
 import { Card } from "../card/Card";
 // import { useQueryClient } from "@tanstack/react-query";
 
-export const SpareItem = ({ item, onClick, onHotSellClick }) => {
+export const SpareItem = ({ item, onClick, onHotSellClick, isUpdating }) => {
   const authToken = Cookies.get("authToken");
-  // const { patchCart } = useCartListSparesMutation();
-  // const { mutateAsync: deleteItem } = useCartListDeleteItemMutation();
-  // const queryClient = useQueryClient();
 
-  // const [qty, setQty] = useState(item.cart_count);
-  // const [prevQty, setPrevQty] = useState(item?.cart_count);
-
-  // useEffect(() => {
-  //   return () => debouncedUpdate.cancel();
-  // }, [debouncedUpdate]);
-
-  // const handleQtyChange = useCallback(
-  //   (e) => {
-  //     e.stopPropagation();
-  //     const value = e.target.value;
-
-  //     if (value === "") return setQty("");
-
-  //     if (!/^\d+$/.test(value)) return;
-
-  //     const parsed = parseInt(value, 10);
-  //     setQty(parsed);
-
-  //     if (parsed > item.quantity) {
-  //       toast.warn(`Only ${item.quantity} in stock.`);
-  //     }
-
-  //     if (parsed !== prevQty) {
-  //       debouncedUpdate(parsed);
-  //     }
-  //   },
-  //   [item.quantity, prevQty, debouncedUpdate]
-  // );
-
-  // const changeQty = useCallback(
-  //   (diff) => {
-  //     const newQty = qty + diff;
-  //     if (newQty >= 0 && newQty <= item.quantity) {
-  //       setQty(newQty);
-  //       debouncedUpdate(newQty);
-  //     }
-  //   },
-  //   [qty, item.quantity, debouncedUpdate]
-  // );
-
-  // const handleRemove = useCallback(async () => {
-  //   const { category_id, master_product_id, request_id } = item;
-  //   const data = {
-  //     category_id,
-  //     ...(category_id === 5 ? { request_id } : { master_product_id }),
-  //   };
-
-  //   try {
-  //     const response = await deleteItem(data);
-  //     toast.success(response.message.displayMessage);
-  //   } catch (error) {
-  //     toast.error(
-  //       error.response?.data?.message?.displayMessage || "Delete failed."
-  //     );
-  //   }
-  // }, [item, deleteItem]);
-
-  // useEffect(() => {
-  //   setQty(item.cart_count);
-  //   setPrevQty(item.cart_count);
-  // }, [item.cart_count]);
   const handleHotSellButtonClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+    e.stopPropagation(); // Prevent card click
+    e.preventDefault(); // Add this too
     onHotSellClick(item.id);
   };
 
@@ -108,7 +43,9 @@ export const SpareItem = ({ item, onClick, onHotSellClick }) => {
                   ? classes.box__info__fav__active
                   : classes.box__info__fav
               }
-              onClick={(e) => {}}
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
             />
           )}
           <button
@@ -119,6 +56,7 @@ export const SpareItem = ({ item, onClick, onHotSellClick }) => {
                 : classes.box__info_price__hotSellBtn__notMarked
             }
             onClick={handleHotSellButtonClick}
+            disabled={isUpdating}
           >
             🔥 Hot Selling
           </button>
@@ -144,60 +82,6 @@ export const SpareItem = ({ item, onClick, onHotSellClick }) => {
             )}
           </div>
         </div>
-
-        {/* <div
-          className={classes.box__qty__wrapper}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className={classes.box__info__qty}>
-            <button
-              onClick={() => changeQty(-1)}
-              disabled={qty <= 0}
-              className={
-                qty <= 0
-                  ? classes.box__info__qty__btn
-                  : classes.box__info__qty__btn__enabled
-              }
-            >
-              –
-            </button>
-            <label
-              htmlFor={`qty-${item.id}`}
-              className={classes.box__info__qty__label}
-            >
-              <input
-                type="number"
-                id={`qty-${item.id}`}
-                className={classes.box__info__qty__input}
-                value={qty}
-                onChange={handleQtyChange}
-                onClick={(e) => e.stopPropagation()}
-                min={0}
-                max={item.quantity}
-                inputMode="numeric"
-                pattern="[0-9]*"
-              />
-            </label>
-            <button
-              onClick={() => changeQty(1)}
-              disabled={qty >= item.quantity}
-              className={
-                qty >= item.quantity
-                  ? classes.box__info__qty__btn
-                  : classes.box__info__qty__btn__enabled
-              }
-            >
-              +
-            </button>
-          </div>
-
-          {qty > 0 && (
-            <button
-              className={classes.box__qty__delete__btn}
-              onClick={handleRemove}
-            />
-          )}
-        </div> */}
       </div>
     </Card>
   );
