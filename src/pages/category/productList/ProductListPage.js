@@ -108,15 +108,13 @@ export const ProductListPage = () => {
 
   // Hot Sell Toggle
   const handleHotSellClick = useCallback(
-    async (item) => {
-      if (!item?.id) return toast.error("Invalid product");
+    async (itemId) => {
+      if (!itemId) return toast.error("Invalid product");
 
       try {
         const response = await updateProduct({
           category,
-          id: item.id,
-          inventory_id,
-          data: { is_hot_sell: !item.is_hot_sell },
+          id: itemId,
         }).unwrap();
 
         toast.success(
@@ -133,7 +131,7 @@ export const ProductListPage = () => {
         );
       }
     },
-    [updateProduct, category, inventory_id]
+    [updateProduct, category]
   );
 
   // Retry
@@ -191,11 +189,11 @@ export const ProductListPage = () => {
 const Header = ({ inventoryId, pagination }) => (
   <div className={classes.box__head}>
     <h1 className={classes.box__head__title}>Inventory List: {inventoryId}</h1>
-    <div className={classes.box__head__meta}>
+    {/* <div className={classes.box__head__meta}>
       <span className={classes.box__head__count}>
         Total Items: {pagination.currentCount}
       </span>
-    </div>
+    </div> */}
   </div>
 );
 

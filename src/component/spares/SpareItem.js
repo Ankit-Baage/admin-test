@@ -79,8 +79,9 @@ export const SpareItem = ({ item, onClick, onHotSellClick }) => {
   //   setPrevQty(item.cart_count);
   // }, [item.cart_count]);
   const handleHotSellButtonClick = (e) => {
+    e.preventDefault();
     e.stopPropagation();
-    onHotSellClick(item); // pass the entire item to parent
+    onHotSellClick(item.id);
   };
 
   return (
@@ -111,6 +112,7 @@ export const SpareItem = ({ item, onClick, onHotSellClick }) => {
             />
           )}
           <button
+            type="button"
             className={
               item.is_hot_selling === 1
                 ? classes.box__info_price__hotSellBtn__marked
