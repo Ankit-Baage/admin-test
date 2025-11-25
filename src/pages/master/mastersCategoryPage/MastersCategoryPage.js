@@ -2,9 +2,10 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 
-import { selectMastersList, useGetMastersListQuery } from "../../../services/mastersApiSlice";
-
-
+import {
+  selectMastersList,
+  useGetMastersListQuery,
+} from "../../../services/mastersApiSlice";
 
 import { MastersFiltersPage } from "../mastersFilter/MastersFilterPage";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
@@ -18,8 +19,7 @@ import { setVariantCategory } from "../../../store/mastersVariantFilterSlice";
 
 export const MastersCategoryPage = () => {
   const dispatch = useDispatch();
-  const params = useParams();
-  const category = params.category;
+  const { category } = useParams();
 
   const masterCategoryState = useSelector(selectMastersCategoryFilterState);
   const { isLoading, isSuccess, error } = useGetMastersListQuery(

@@ -22,6 +22,7 @@ import { CancellationPage } from "./pages/cancellation/CancellationPage";
 import { RefundPage } from "./pages/refund/RefundPage";
 import { ProductListPage } from "./pages/category/productList/ProductListPage";
 import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
+import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +54,10 @@ const router = createBrowserRouter([
             element: <MastersPage />,
             children: [
               { path: "vrp", element: <MasterVrpPage /> },
+              {
+                path: "spares",
+                element: <MasterSparesPage />,
+              },
               {
                 path: ":category",
                 element: <MastersCategoryPage />,

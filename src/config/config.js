@@ -25,3 +25,9 @@ export const ordersListUrl = `${baseUrl}${version}${mode}${role}${orders}`
 const coupons ='coupons/' 
 
 export const couponListUrl=`${baseUrl}${version}${mode}${coupons}`
+
+
+
+const filterEndPoint = (category) => `${baseUrl}${version}${mode}${category}/filter_v3`;
+
+export const filterUrl = (category) => filterEndPoint(category);
