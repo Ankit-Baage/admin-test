@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from "react";
 import classes from "./customSelect.module.css";
 
-
 export const CustomSelect = ({
+  id,
   options,
   onSelection,
   selectedId,
   label,
-  name,
 }) => {
-
   const [currentSelection, setCurrentSelection] = useState(selectedId);
 
   useEffect(() => {
@@ -19,7 +17,7 @@ export const CustomSelect = ({
   const handleChange = (event) => {
     const optionId = event.target.value;
     setCurrentSelection(optionId);
-    onSelection(name, optionId);
+    onSelection(id, optionId);
   };
 
   return (

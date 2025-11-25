@@ -21,9 +21,7 @@ import {
   selectPartNameList,
   useGetPartNameListQuery,
 } from "../../../services/partNameApiSlice";
-import {
-  onOpen,
-} from "../../../store/variantModalSlice";
+import { onOpen } from "../../../store/variantModalSlice";
 import { setVariantFilters } from "../../../store/mastersVariantFilterSlice";
 
 export const MastersFiltersPage = () => {
@@ -55,17 +53,13 @@ export const MastersFiltersPage = () => {
   );
   const partNameList = useSelector(selectPartNameList);
 
-  const handleSelection = (identifier, option) => {
-    const updatedFilters = {
-      ...appliedFilters,
-      [identifier === "brand"
-        ? "brand"
-        : identifier === "model"
-        ? "model"
-        : "part_name"]: option === "" ? null : option,
-    };
+  const handleSelection = (key, option) => {
+    if (!key) return;
 
-    setAppliedFilters(updatedFilters);
+    setAppliedFilters((prev) => ({
+      ...prev,
+      [key]: option === "" ? null : option,
+    }));
   };
   const handleAdd = () => {
     dispatch(setVariantFilters({ category: masterCategoryState.category }));
@@ -99,53 +93,54 @@ export const MastersFiltersPage = () => {
     }));
     dispatch(setFilters(newFilters));
   }, [dispatch, searchParams]);
+  console.log("filters", appliedFilters);
 
   const handleApply = () => {
+    const newSearchParams = new URLSearchParams(searchParams.toString()); // copy existing params
+
     const { brand, model, part_name } = appliedFilters;
 
-    if (brand) {
-      searchParams.set("brand", brand);
-    } else {
-      searchParams.delete("brand");
-    }
+    if (brand) newSearchParams.set("brand", brand);
+    else newSearchParams.delete("brand");
 
-    if (model) {
-      searchParams.set("model", model);
-    } else {
-      searchParams.delete("model");
-    }
-    if (part_name) {
-      searchParams.set("part_name", part_name);
-    } else {
-      searchParams.delete("part_name");
-    }
+    if (model) newSearchParams.set("model", model);
+    else newSearchParams.delete("model");
 
-    setSearchParams(searchParams);
+    if (part_name) newSearchParams.set("part_name", part_name);
+    else newSearchParams.delete("part_name");
+
+    setSearchParams(newSearchParams);
     dispatch(setFilters(appliedFilters));
   };
 
   const selects = [
     {
-      label: "brand",
+      id: "brand",
+      label: "Brand",
       optionData: brandList,
       selectedId: masterCategoryState.brand || "",
       onSelection: (identifier, option) => {
+        console.log("Brand select:", { identifier, option });
         handleSelection(identifier, option);
       },
     },
     {
-      label: "model",
+      id: "model",
+      label: "Model",
       selectedId: masterCategoryState.model || "",
       optionData: modelList,
       onSelection: (identifier, option) => {
+        console.log("Model select:", { identifier, option });
         handleSelection(identifier, option);
       },
     },
     {
-      label: "part name",
+      id: "part_name",
+      label: "Part name",
       selectedId: masterCategoryState.part_name || "",
       optionData: partNameList,
       onSelection: (identifier, option) => {
+        console.log("part select:", { identifier, option });
         handleSelection(identifier, option);
       },
     },
@@ -167,9 +162,10 @@ export const MastersFiltersPage = () => {
     <div className={classes.box}>
       {filteredInputs.map((input) => (
         <CustomSelect
-          key={input.label}
+          key={input.id}
           options={input.optionData}
           label={input.label}
+          id={input.id}
           onSelection={input.onSelection}
           selectedId={input.selectedId}
         />
