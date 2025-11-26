@@ -16,17 +16,17 @@ export const MasterSpareTablePage = ({ data }) => {
     (rowData) => {
       console.log(rowData);
 
-    //   dispatch(
-    //     setVariantFilters({
-    //       brand: rowData.brand,
-    //       model: rowData.model,
-    //     })
-    //   );
-    //   const queryParams = new URLSearchParams({
-    //     brand: rowData.brand,
-    //     model: rowData.model,
-    //   }).toString();
-    //   navigate(`variants?${queryParams}`);
+      dispatch(
+        setVariantFilters({
+          brand: rowData.brand,
+          model: rowData.model,
+        })
+      );
+      const queryParams = new URLSearchParams({
+        brand: rowData.brand,
+        model: rowData.model,
+      }).toString();
+      navigate(`variants?${queryParams}`);
     },
     [dispatch, navigate]
   );

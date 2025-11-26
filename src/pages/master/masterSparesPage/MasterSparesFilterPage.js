@@ -261,6 +261,7 @@ export const MasterSparesFilterPage = () => {
             animate="visible"
             exit="exit"
             transition={{ duration: 0.3 }}
+             onClick={() => setIsOpen(false)} 
           >
             <motion.section
               className={classes.box__filters__modal}
@@ -269,6 +270,7 @@ export const MasterSparesFilterPage = () => {
               animate="visible"
               exit="exit"
               transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
             >
               <div className={classes.box__filters__modal__head}>
                 <div className={classes.box__filters__modal__head__content}>
