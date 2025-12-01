@@ -6,13 +6,11 @@ import { toast } from "react-toastify";
 import { useGetRetailerByIdQuery } from "../../../services/retailersApiSlice";
 import { useUpdateRetailerListMutation } from "../../../services/updateRetailerApiSlice";
 
-
-
-
 import classes from "./retailerDetailPage.module.css";
 import { ImagePreview } from "../../../component/retailer/imagePreview/ImagePreview";
 import { FormSelect } from "../../../component/retailer/formSelect/FormSelect";
 import { FormInput } from "../../../component/retailer/formInput/FormInput";
+import { FormCheckboxChips } from "../../../component/retailer/formCheckBoxChip/FormCheckBoxChip";
 
 export const RetailerDetailPage = () => {
   const { retailerId } = useParams();
@@ -28,7 +26,7 @@ export const RetailerDetailPage = () => {
   const initialValuesRef = useRef(null);
 
   // React Hook Form
-  const { register, setValue, handleSubmit } = useForm({
+  const { register, setValue, handleSubmit, watch } = useForm({
     defaultValues: {
       name: "",
       email_address: "",
@@ -92,6 +90,7 @@ export const RetailerDetailPage = () => {
         pan_image_url: values.pan_image_url,
         aadhar_image_url: values.aadhar_image_url,
       }).unwrap();
+      console.log(values)
 
       toast.success("Retailer updated successfully!");
     } catch (e) {
@@ -102,11 +101,6 @@ export const RetailerDetailPage = () => {
 
   if (isLoading)
     return <div className={classes.loading}>Loading retailer details...</div>;
-
-  const statusOptions = [
-    { id: 3, label: "Verified" },
-    { id: 4, label: "Rejected" },
-  ];
 
   return (
     <div className={classes.wrapper}>
@@ -163,7 +157,6 @@ export const RetailerDetailPage = () => {
         </div>
 
         {/* --- STATUS --- */}
-       
 
         {/* --- DOCUMENTS --- */}
         <div className={classes.section}>
@@ -173,14 +166,19 @@ export const RetailerDetailPage = () => {
             <ImagePreview url={data?.aadhar_image_url} label="Aadhar Image" />
           </div>
         </div>
-         <div className={classes.section}>
+        <div className={classes.section}>
           <h3 className={classes.sectionTitle}>Verification Status</h3>
           <div className={classes.singleField}>
-            <FormSelect
+            <FormCheckboxChips
               id="p_status_id"
-              label="Choose Status"
-              options={statusOptions}
+              // label="Choose Status"
+              options={[
+                { id: 3, label: "Verified" },
+                { id: 4, label: "Rejected" },
+              ]}
               register={register}
+              watch={watch}
+              setValue={setValue}
             />
           </div>
         </div>
