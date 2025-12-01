@@ -14,8 +14,9 @@
 
 .chipsWrapper {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  
 }
 
 .chip {
