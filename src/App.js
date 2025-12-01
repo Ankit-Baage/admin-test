@@ -23,6 +23,8 @@ import { RefundPage } from "./pages/refund/RefundPage";
 import { ProductListPage } from "./pages/category/productList/ProductListPage";
 import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
 import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
+import { RetailerListPage } from "./pages/retailer/retailerList/RetailerListPage";
+import { RetailerDetailPage } from "./pages/retailer/retailerDetail/RetailerDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -37,14 +39,17 @@ const router = createBrowserRouter([
 
         children: [
           { index: true, element: <HomePage /> },
-         {
-        path: ":category",
-        children: [
-          { index: true, element: <CategoryPage /> },
-          { path: ":inventory_id", element: <ProductListPage /> },
-          { path: ":inventory_id/:productId", element: <ProductDetailPage /> },
-        ],
-      },
+          {
+            path: ":category",
+            children: [
+              { index: true, element: <CategoryPage /> },
+              { path: ":inventory_id", element: <ProductListPage /> },
+              {
+                path: ":inventory_id/:productId",
+                element: <ProductDetailPage />,
+              },
+            ],
+          },
           { path: "advertisement", element: <AdvertisementPage /> },
           { path: "coupon", element: <CouponPage /> },
           { path: "specs", element: <FormFieldArray /> },
@@ -66,7 +71,14 @@ const router = createBrowserRouter([
             ],
           },
 
-          { path: "retailers", element: <RetailerPage /> },
+          {
+            path: "retailers",
+            element: <RetailerPage />,
+            children: [
+              { index: true, element: <RetailerListPage /> },
+              { path: ":retailerId", element: <RetailerDetailPage /> },
+            ],
+          },
           { path: "orders", element: <OrderPage /> },
           { path: "cancellation", element: <CancellationPage /> },
           { path: "refund", element: <RefundPage /> },

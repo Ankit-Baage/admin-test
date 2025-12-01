@@ -1,0 +1,82 @@
+.wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.pageTitle {
+  font-family: "Poppins", sans;
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #2f3567;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sectionTitle {
+  font-family: "Poppins", sans;
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 600;
+  color: #2f3567;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.singleField {
+  max-width: 300px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submitBtn {
+  padding: 10px 22px;
+  cursor: pointer;
+
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+
+  background-color: #ff6f3f;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.submitBtn:hover {
+  background-color: #e65f32; /* Darker matching shade */
+}
+
+
+.loading {
+  padding: 30px;
+  text-align: center;
+  font-size: 18px;
+}

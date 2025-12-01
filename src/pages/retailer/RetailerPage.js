@@ -10,6 +10,7 @@ import { SearchInput } from "../../component/searchInput/SearchInput";
 import { RetailerTablePage } from "./retailerTable/RetailerTablePage";
 import { RetailersFilterPage } from "./retailerFilter/RetailerFilterPage";
 import { selectRetailerState } from "../../store/retailerFilterSlice";
+import { Outlet } from "react-router-dom";
 
 export const RetailerPage = () => {
   const appliedFilters = useSelector(selectRetailerState);
@@ -17,12 +18,5 @@ export const RetailerPage = () => {
 
   const tableData = useSelector(selectRetailers);
 
-  return isSuccess ? (
-    <div className={classes.box}>
-      <RetailersFilterPage filters={appliedFilters} />
-      <RetailerTablePage data={tableData} />
-    </div>
-  ) : (
-    <CategoryPageSkeleton />
-  );
+  return <Outlet />;
 };

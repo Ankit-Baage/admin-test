@@ -48,10 +48,7 @@ export const retailersListSlice = apiSlice.injectEndpoints({
         });
 
         // Use the adapter to set all items in the state
-        return retailersListAdapter.setAll(
-          initialState,
-          loadedRetailersList
-        );
+        return retailersListAdapter.setAll(initialState, loadedRetailersList);
       },
 
       providesTags: (result) => {
@@ -64,27 +61,54 @@ export const retailersListSlice = apiSlice.injectEndpoints({
         ];
       },
     }),
+    getRetailerById: builder.query({
+      query: (id) => `${retailersListUrl}${id}`,
+
+      transformResponse: (responseData) => {
+        const item = responseData.data;
+
+        const extractReadableLabel = (url) => {
+          if (url) {
+            const urlParts = url.split("/");
+            const fileNameWithExt = urlParts[urlParts.length - 1];
+            const shortFileName = fileNameWithExt.slice(0, 10);
+            const fileExtension = fileNameWithExt.split(".").pop();
+            return `${shortFileName}...${fileExtension}`;
+          }
+          return "";
+        };
+
+        return {
+          ...item,
+          panUrlLabel: extractReadableLabel(item.pan_image_url),
+          aadharUrlLabel: extractReadableLabel(item.aadhar_image_url),
+        };
+      },
+
+      providesTags: (result, error, id) => [{ type: "retailers", id }],
+    }),
   }),
 });
 
 // Export the hook
-export const { useGetRetailersListQuery } = retailersListSlice;
+export const { useGetRetailersListQuery, useGetRetailerByIdQuery } =
+  retailersListSlice;
 
 // Select the retailer filter state
 const retailerFilter = (state) => state.retailerFilter;
 
 // Select the retailers from the state (with applied filter)
 
-const selectRetailerListResult =createSelector(
-  [retailerFilter,(state)=>state],
-  (filter,state)=>{
+const selectRetailerListResult = createSelector(
+  [retailerFilter, (state) => state],
+  (filter, state) => {
     const result = retailersListSlice.endpoints.getRetailersList.select({
       status: filter.status,
-      search:filter.search
+      search: filter.search,
     })(state);
     return result;
   }
-)
+);
 const selectRetailersListData = createSelector(
   [selectRetailerListResult],
   (retailerListResult) => retailerListResult?.data ?? initialState
