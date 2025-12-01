@@ -62,31 +62,35 @@ export const retailersListSlice = apiSlice.injectEndpoints({
       },
     }),
     getRetailerById: builder.query({
-      query: (id) => `${retailersListUrl}${id}`,
+  query: (id) => `${retailersListUrl}${id}`,
 
-      transformResponse: (responseData) => {
-        const item = responseData.data;
+  transformResponse: (responseData) => {
+    const item = responseData.data;
 
-        const extractReadableLabel = (url) => {
-          if (url) {
-            const urlParts = url.split("/");
-            const fileNameWithExt = urlParts[urlParts.length - 1];
-            const shortFileName = fileNameWithExt.slice(0, 10);
-            const fileExtension = fileNameWithExt.split(".").pop();
-            return `${shortFileName}...${fileExtension}`;
-          }
-          return "";
-        };
+    const extractReadableLabel = (fileObj) => {
+      const url = fileObj?.fileUrl;
+      if (!url) return "";
 
-        return {
-          ...item,
-          panUrlLabel: extractReadableLabel(item.pan_image_url),
-          aadharUrlLabel: extractReadableLabel(item.aadhar_image_url),
-        };
-      },
+      const urlParts = url.split("/");
+      const fileNameWithExt = urlParts[urlParts.length - 1];
+      const shortFileName = fileNameWithExt.slice(0, 10);
+      const fileExtension = fileNameWithExt.split(".").pop();
 
-      providesTags: (result, error, id) => [{ type: "retailers", id }],
-    }),
+      return `${shortFileName}...${fileExtension}`;
+    };
+
+    return {
+      ...item,
+      pan_image_url: item.pan_image_url?.fileUrl ?? "",
+      aadhar_image_url: item.aadhar_image_url?.fileUrl ?? "",
+      panUrlLabel: extractReadableLabel(item.pan_image_url),
+      aadharUrlLabel: extractReadableLabel(item.aadhar_image_url),
+    };
+  },
+
+  providesTags: (result, error, id) => [{ type: "retailers", id }],
+})
+
   }),
 });
 

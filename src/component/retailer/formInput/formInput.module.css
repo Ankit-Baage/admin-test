@@ -1,0 +1,89 @@
+.wrapper {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+.inputBox {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 12px 10px;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  font-size: 14px;         /* Fixed font size */
+  line-height: 20px;       /* Fixed line-height */
+  font-weight: 400;        /* Normal weight */
+  outline: none;
+  background: #ffffff;
+  color: #2f3567;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input:placeholder-shown {
+  border-color: #ff6f3f; /* orange */
+}
+
+.input:focus {
+  border-color: #ff6f3f;
+  box-shadow: 0 0 0 2px rgba(255, 111, 63, 0.2);
+}
+
+.input:disabled {
+  background: #ffffff;
+  cursor: not-allowed;
+  color: #9b9b9b;
+}
+
+/* Floating Label */
+.floatingLabel {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  font-size: 14px;        /* Fixed font size for inactive label */
+  line-height: 20px;      /* Fixed line-height */
+  font-weight: 600;       /* Bold for label */
+  color: #9b9b9b;
+  pointer-events: none;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+/* When input has value OR focus */
+.input:focus + .floatingLabel,
+.input:not(:placeholder-shown) + .floatingLabel {
+  top: 0px;
+  font-size: 11px;        /* Slightly smaller when floating */
+  line-height: 16px;
+  font-weight: 600;
+  color: #ff6f3f;
+}
+
+/* Disabled label */
+.input:disabled + .floatingLabel {
+  color: #9b9b9b;
+  background: #ffffff;
+}
+
+/* Optional: responsive tweaks for very small screens */
+@media (max-width: 480px) {
+  .input {
+    padding: 12px 10px 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .floatingLabel {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .input:focus + .floatingLabel,
+  .input:not(:placeholder-shown) + .floatingLabel {
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

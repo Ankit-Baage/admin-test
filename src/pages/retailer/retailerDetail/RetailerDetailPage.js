@@ -6,11 +6,13 @@ import { toast } from "react-toastify";
 import { useGetRetailerByIdQuery } from "../../../services/retailersApiSlice";
 import { useUpdateRetailerListMutation } from "../../../services/updateRetailerApiSlice";
 
-import { FormInput } from "../../../component/dynamicForm/formInput/FormInput";
-import { FormSelect } from "../../../component/dynamicForm/formSelect/FormSelect";
-import { FormUploadInput } from "../../../component/dynamicForm/formUploadInput/FormUploadInput";
+
+
 
 import classes from "./retailerDetailPage.module.css";
+import { ImagePreview } from "../../../component/retailer/imagePreview/ImagePreview";
+import { FormSelect } from "../../../component/retailer/formSelect/FormSelect";
+import { FormInput } from "../../../component/retailer/formInput/FormInput";
 
 export const RetailerDetailPage = () => {
   const { retailerId } = useParams();
@@ -19,7 +21,8 @@ export const RetailerDetailPage = () => {
   const { data, isLoading } = useGetRetailerByIdQuery(retailerId);
 
   // Mutation for updating retailer
-  const [updateRetailer, { isLoading: isUpdating }] = useUpdateRetailerListMutation();
+  const [updateRetailer, { isLoading: isUpdating }] =
+    useUpdateRetailerListMutation();
 
   // Store initial values to compare changes
   const initialValuesRef = useRef(null);
@@ -45,8 +48,8 @@ export const RetailerDetailPage = () => {
 
     const formFields = [
       "name",
-      "email_address",
-      "phone_number",
+      "email",
+      "mobile_no",
       "gst_number",
       "pan_number",
       "aadhar_number",
@@ -54,7 +57,9 @@ export const RetailerDetailPage = () => {
 
     formFields.forEach((field) => setValue(field, data[field] || ""));
 
-    const statusValue = [0, 1, 2].includes(data.p_status_id) ? "" : data.p_status_id;
+    const statusValue = [0, 1, 2].includes(data.p_status_id)
+      ? ""
+      : data.p_status_id;
     setValue("p_status_id", statusValue);
 
     setValue("pan_image_url", data.pan_image_url || "");
@@ -95,7 +100,8 @@ export const RetailerDetailPage = () => {
     }
   };
 
-  if (isLoading) return <div className={classes.loading}>Loading retailer details...</div>;
+  if (isLoading)
+    return <div className={classes.loading}>Loading retailer details...</div>;
 
   const statusOptions = [
     { id: 3, label: "Verified" },
@@ -111,17 +117,63 @@ export const RetailerDetailPage = () => {
         <div className={classes.section}>
           <h3 className={classes.sectionTitle}>Basic Information</h3>
           <div className={classes.grid}>
-            <FormInput id="name" label="Name" type="text" disabled register={register} />
-            <FormInput id="email_address" label="Email Address" type="email" disabled register={register} />
-            <FormInput id="phone_number" label="Phone Number" type="number" disabled register={register} />
-            <FormInput id="gst_number" label="GST Number" type="text" disabled register={register} />
-            <FormInput id="pan_number" label="PAN Number" type="text" disabled register={register} />
-            <FormInput id="aadhar_number" label="Aadhar Number" type="text" disabled register={register} />
+            <FormInput
+              id="name"
+              label="Name"
+              type="text"
+              disabled
+              register={register}
+            />
+            <FormInput
+              id="email"
+              label="Email Address"
+              type="email"
+              disabled
+              register={register}
+            />
+            <FormInput
+              id="mobile_no"
+              label="Phone Number"
+              type="number"
+              disabled
+              register={register}
+            />
+            <FormInput
+              id="gst_number"
+              label="GST Number"
+              type="text"
+              disabled
+              register={register}
+            />
+            <FormInput
+              id="pan_number"
+              label="PAN Number"
+              type="text"
+              disabled
+              register={register}
+            />
+            <FormInput
+              id="aadhar_number"
+              label="Aadhar Number"
+              type="text"
+              disabled
+              register={register}
+            />
           </div>
         </div>
 
         {/* --- STATUS --- */}
+       
+
+        {/* --- DOCUMENTS --- */}
         <div className={classes.section}>
+          <h3 className={classes.sectionTitle}>Documents</h3>
+          <div className={classes.documentsGrid}>
+            <ImagePreview url={data?.pan_image_url} label="PAN Image" />
+            <ImagePreview url={data?.aadhar_image_url} label="Aadhar Image" />
+          </div>
+        </div>
+         <div className={classes.section}>
           <h3 className={classes.sectionTitle}>Verification Status</h3>
           <div className={classes.singleField}>
             <FormSelect
@@ -129,35 +181,17 @@ export const RetailerDetailPage = () => {
               label="Choose Status"
               options={statusOptions}
               register={register}
-              disabled={false} // Only active field
-            />
-          </div>
-        </div>
-
-        {/* --- DOCUMENTS --- */}
-        <div className={classes.section}>
-          <h3 className={classes.sectionTitle}>Documents</h3>
-          <div className={classes.grid}>
-            <FormUploadInput
-              id="pan_image_url"
-              label="PAN Image"
-              url={data?.pan_image_url}
-              onChange={(id, url) => setValue("pan_image_url", url)}
-              disabled={false} // allow re-upload
-            />
-            <FormUploadInput
-              id="aadhar_image_url"
-              label="Aadhar Image"
-              url={data?.aadhar_image_url}
-              onChange={(id, url) => setValue("aadhar_image_url", url)}
-              disabled={false}
             />
           </div>
         </div>
 
         {/* --- SUBMIT BUTTON --- */}
         <div className={classes.actions}>
-          <button className={classes.submitBtn} type="submit" disabled={isUpdating}>
+          <button
+            className={classes.submitBtn}
+            type="submit"
+            disabled={isUpdating}
+          >
             {isUpdating ? "Updating..." : "Update Status"}
           </button>
         </div>
