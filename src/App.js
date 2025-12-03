@@ -25,6 +25,9 @@ import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailP
 import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
 import { RetailerListPage } from "./pages/retailer/retailerList/RetailerListPage";
 import { RetailerDetailPage } from "./pages/retailer/retailerDetail/RetailerDetailPage";
+import { MasterSparesListPage } from "./pages/master/masterSparesPage/masterSparesListPage/MasterSparesListPage";
+import { MasterSparesVariantPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/MasterSparesVariantPage";
+import { MasterSparesVariantDetailPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/masterSparesVariantDetailPage/MasterSparesVariantDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -62,6 +65,18 @@ const router = createBrowserRouter([
               {
                 path: "spares",
                 element: <MasterSparesPage />,
+                children: [
+                  { index: true, element: <MasterSparesListPage /> },
+                  { path: "variants", element: <MasterSparesVariantPage /> },
+                  {
+                    path: "variants/:id",
+                    element: <MasterSparesVariantDetailPage />,
+                  },
+                  {
+                    path: "variants/add",
+                    element: <MasterSparesVariantDetailPage />,
+                  },
+                ],
               },
               {
                 path: ":category",

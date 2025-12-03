@@ -20,6 +20,7 @@ export const ImagePreview = ({
   const [isUploading, setIsUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDummy, setIsDummy] = useState(true);
+  console.log("spareImage", url)
 
   useEffect(() => {
     if (url) {

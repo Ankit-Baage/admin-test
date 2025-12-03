@@ -85,6 +85,8 @@ export const VariantModal = () => {
       placeholder__value: "Value",
       label: "Specifications",
     },
+    
+    
   ];
 
   const dispatch = useDispatch();

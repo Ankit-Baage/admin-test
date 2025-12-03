@@ -62,35 +62,31 @@ export const retailersListSlice = apiSlice.injectEndpoints({
       },
     }),
     getRetailerById: builder.query({
-  query: (id) => `${retailersListUrl}${id}`,
+      query: (id) => `${retailersListUrl}${id}`,
 
-  transformResponse: (responseData) => {
-    const item = responseData.data;
+      transformResponse: (responseData) => {
+        const item = responseData.data;
 
-    const extractReadableLabel = (fileObj) => {
-      const url = fileObj?.fileUrl;
-      if (!url) return "";
+        const extractReadableLabel = (url) => {
+          if (url) {
+            const urlParts = url.split("/");
+            const fileNameWithExt = urlParts[urlParts.length - 1]; // Get the last part of the URL
+            const shortFileName = fileNameWithExt.slice(0, 10); // Take first 10 characters
+            const fileExtension = fileNameWithExt.split(".").pop(); // Get file extension (e.g., png)
+            return `${shortFileName}...${fileExtension}`; // Add "..." and the extension at the end
+          }
+          return ""; // Return an empty string if URL is null
+        };
 
-      const urlParts = url.split("/");
-      const fileNameWithExt = urlParts[urlParts.length - 1];
-      const shortFileName = fileNameWithExt.slice(0, 10);
-      const fileExtension = fileNameWithExt.split(".").pop();
+        return {
+          ...item,
+          panUrlLabel: extractReadableLabel(item.pan_image_url),
+          aadharUrlLabel: extractReadableLabel(item.aadhar_image_url),
+        };
+      },
 
-      return `${shortFileName}...${fileExtension}`;
-    };
-
-    return {
-      ...item,
-      pan_image_url: item.pan_image_url?.fileUrl ?? "",
-      aadhar_image_url: item.aadhar_image_url?.fileUrl ?? "",
-      panUrlLabel: extractReadableLabel(item.pan_image_url),
-      aadharUrlLabel: extractReadableLabel(item.aadhar_image_url),
-    };
-  },
-
-  providesTags: (result, error, id) => [{ type: "retailers", id }],
-})
-
+      providesTags: (result, error, id) => [{ type: "retailers", id }],
+    }),
   }),
 });
 
