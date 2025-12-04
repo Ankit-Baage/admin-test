@@ -17,7 +17,6 @@
   line-height: 28px;
   font-weight: 600;
   color: #2f3567;
- 
 }
 
 /* ---------- FORM ---------- */
@@ -45,7 +44,6 @@
   line-height: 22px;
   font-weight: 600;
   color: #2f3567;
-  
 }
 
 /* ---------- GRID LAYOUT ---------- */
@@ -63,28 +61,20 @@
   width: 100%;
 }
 
-/* ---------- SINGLE FIELD ---------- */
-.singleField {
-  max-width: 50%;
-}
-
 /* ---------- ACTION BUTTON AREA ---------- */
 .actions {
   display: flex;
-  gap: 20px;
-  justify-content: space-between;
-  align-items: center;
-  
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* ---------- SUBMIT BUTTON ---------- */
+/* ---------- BUTTONS ---------- */
 .submitBtn {
   width: 100%;
   padding: 8px 16px;
   cursor: pointer;
   color: #ffffff;
   font-size: 14px;
-  line-height: 20px;
   font-weight: 500;
   font-family: "Poppins", sans-serif;
   background-color: #2f3567;
@@ -95,7 +85,7 @@
 }
 
 .submitBtn:hover {
-  background-color: #e85f32;
+  background-color: #434a8a;
   transform: translateY(-1px);
 }
 
@@ -110,7 +100,6 @@
   cursor: pointer;
   color: #ffffff;
   font-size: 14px;
-  line-height: 20px;
   font-weight: 500;
   font-family: "Poppins", sans-serif;
   background-color: #e85f32;
@@ -118,21 +107,31 @@
   border: none;
   outline: none;
   transition: background-color 0.25s ease, transform 0.15s ease;
-
 }
 
-/* ---------- LOADING TEXT ---------- */
+.deleteBtn:hover:not(:disabled) {
+  background-color: #ff6f3f;
+  transform: translateY(-1px);
+}
+
+/* ---------- DYNAMIC SECTIONS CONTAINERS ---------- */
+.stringSections,
+.keyValueSections {
+  display: flex;
+  flex-direction: column; /* stacked on mobile */
+  gap: 12px;
+}
+
+/* ---------- LOADING ---------- */
 .loading {
   padding: 20px;
   text-align: center;
   font-size: 16px;
   line-height: 22px;
-  font-weight: 400;
   color: #2f3567;
 }
 
-
-/* ---------- TABLET: 601px to 1024px ---------- */
+/* ---------- TABLET: 601px and above ---------- */
 @media (min-width: 601px) {
   .wrapper {
     max-width: 720px;
@@ -151,7 +150,7 @@
   }
 
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; 
     gap: 16px;
   }
 
@@ -160,13 +159,28 @@
     gap: 16px;
   }
 
-  /* .actions {
-    justify-content: flex-end;
-  } */
+  .actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
 
   .submitBtn {
     width: auto;
     padding: 10px 22px;
+  }
+
+  /* two columns for dynamic sections */
+  .stringSections,
+  .keyValueSections {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .stringSections .section,
+  .keyValueSections .section {
+    flex: 1; /* equal width */
   }
 }
 
