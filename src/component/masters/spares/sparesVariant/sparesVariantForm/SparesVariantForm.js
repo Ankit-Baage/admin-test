@@ -5,6 +5,7 @@ import { FormInput } from "../formInput/FormInput";
 import { ImagePreviewAndUpload } from "../imagePreviewAndUpload/ImagePreviewAndUpload";
 import { DynamicStringList } from "../dynamicStringList/DynamicStringList";
 import { DynamicKeyValueList } from "../dynamicKeyValueList/DynamicKeyValueList";
+import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 
 export const SparesVariantForm = ({
   initialValues,
@@ -67,6 +68,7 @@ export const SparesVariantForm = ({
             no: "1", // or some other variable
           }}
         />
+       
       </div>
 
       {/* -------------------- STRING LISTS -------------------- */}
