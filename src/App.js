@@ -28,6 +28,7 @@ import { RetailerDetailPage } from "./pages/retailer/retailerDetail/RetailerDeta
 import { MasterSparesListPage } from "./pages/master/masterSparesPage/masterSparesListPage/MasterSparesListPage";
 import { MasterSparesVariantPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/MasterSparesVariantPage";
 import { MasterSparesVariantDetailPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/masterSparesVariantDetailPage/MasterSparesVariantDetailPage";
+import { MasterSpareform } from "./pages/master/masterSparesPage/masterSpareForm/MasterSpareForm";
 
 const router = createBrowserRouter([
   {
@@ -67,6 +68,10 @@ const router = createBrowserRouter([
                 element: <MasterSparesPage />,
                 children: [
                   { index: true, element: <MasterSparesListPage /> },
+                  {
+                    path: "add",
+                    element: <MasterSpareform />,
+                  },
                   { path: "variants", element: <MasterSparesVariantPage /> },
                   {
                     path: "variants/:id",

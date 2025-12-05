@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useMemo } from "react";
 import { useFieldArray } from "react-hook-form";
 import deleteIcon from "../../../../../assets/delete__variant.svg";
 import classes from "./dynamicKeyValueList.module.css";
@@ -9,22 +9,32 @@ export const DynamicKeyValueList = ({
   watch,
   setValue,
   fieldName,
+  customClass,
 }) => {
   const { fields, append, remove } = useFieldArray({
     control,
     name: fieldName,
   });
 
-  const values = watch(fieldName);
+  const values = useMemo(() => watch(fieldName) || [], [fieldName, watch]);
+
+  // 🔥 ALWAYS ensure at least 1 row exists
+  useEffect(() => {
+    if (!values || values.length === 0) {
+      setValue(fieldName, [{ name: "", value: "" }]);
+    }
+  }, [values, fieldName, setValue]);
 
   const handleAdd = () => {
     const last = values[values.length - 1];
-    if (!last.name.trim() || !last.value.trim()) return; // prevent adding if last row is empty
+
+    if (!last?.name?.trim() || !last?.value?.trim()) return;
+
     append({ name: "", value: "" });
   };
 
   const handleRemove = (index) => {
-    if (fields.length === 1) return; // always keep at least one row
+    if (fields.length === 1) return;
     remove(index);
   };
 
@@ -32,7 +42,10 @@ export const DynamicKeyValueList = ({
     <div className={classes.wrapper}>
       <div className={classes.box}>
         {fields.map((item, index) => (
-          <div className={classes.row} key={item.id}>
+          <div
+            className={`${classes.row} ${customClass || ""}`}
+            key={item.id}
+          >
             <div className={classes.inputBox}>
               <input
                 type="text"

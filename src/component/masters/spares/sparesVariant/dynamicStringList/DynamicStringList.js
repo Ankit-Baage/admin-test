@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect } from "react";
 import { useFieldArray } from "react-hook-form";
 import deleteIcon from "../../../../../assets/delete__variant.svg";
 import classes from "./dynamicStringList.module.css";
@@ -6,7 +6,7 @@ import classes from "./dynamicStringList.module.css";
 export const DynamicStringList = ({
   control,
   register,
-  setValue,
+  watch,
   fieldName,
 }) => {
   const { fields, append, remove } = useFieldArray({
@@ -14,21 +14,25 @@ export const DynamicStringList = ({
     name: fieldName,
   });
 
-  // Add new item
+  const values = watch(fieldName) || [];
+
+  // Always ensure one input exists
+  useEffect(() => {
+    if (fields.length === 0) {
+      append(""); // Append is required to create actual field entries
+    }
+  }, [fields, append]);
+
   const handleAdd = () => {
-    // Get current values from control
-    const currentValues = fields.map((_, index) => {
-      return control._formValues[fieldName]?.[index] ?? "";
-    });
+    const lastValue = values[values.length - 1];
 
-    const lastValue = currentValues[currentValues.length - 1];
-    if (!lastValue || lastValue.trim() === "") return; // prevent adding if last is empty
+    if (!lastValue || lastValue.trim() === "") return; // Prevent adding empty blank input
 
-    append(""); // add new empty input
+    append(""); // Add new blank row
   };
 
   const handleRemove = (index) => {
-    if (fields.length === 1) return; // always keep at least 1
+    if (fields.length === 1) return; // Always keep at least one
     remove(index);
   };
 

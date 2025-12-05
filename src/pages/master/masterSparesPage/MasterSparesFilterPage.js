@@ -16,6 +16,7 @@ import classes from "./masterSparesFilter.module.css";
 import { setVariantFilters } from "../../../store/mastersVariantFilterSlice";
 import { useDispatch } from "react-redux";
 import { onOpen } from "../../../store/variantModalSlice";
+import { useNavigate } from "react-router-dom";
 
 const overlayVariants = {
   hidden: { opacity: 0 },
@@ -47,6 +48,7 @@ export const MasterSparesFilterPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedFilterKey, setSelectedFilterKey] = useState(null);
   const [modalFilters, setModalFilters] = useState({});
+  const navigate = useNavigate();
 
   const {
     data: filters,
@@ -142,20 +144,21 @@ export const MasterSparesFilterPage = () => {
   };
   const dispatch = useDispatch();
   const handleAdd = () => {
-    dispatch(setVariantFilters({ category:"spares" }));
-    dispatch(
-      onOpen({
-        action: "Add",
-        brand: null,
-        model: null,
-        ram: null,
-        rom: null,
-        color: null,
-        part_name: null,
-        price: null,
-        original_price: null,
-      })
-    );
+    // dispatch(setVariantFilters({ category:"spares" }));
+    // dispatch(
+    //   onOpen({
+    //     action: "Add",
+    //     brand: null,
+    //     model: null,
+    //     ram: null,
+    //     rom: null,
+    //     color: null,
+    //     part_name: null,
+    //     price: null,
+    //     original_price: null,
+    //   })
+    // );
+    navigate("/masters/spares/add")
   };
 
   const handleClearAll = () => {

@@ -93,3 +93,14 @@
   background-color: #999;
   cursor: not-allowed;
 }
+.warn {
+  color: orange;
+  font-weight: 600;
+}
+
+.errorMessage {
+  color: #ff4d4f;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}

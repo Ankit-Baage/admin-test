@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import dummyImage from "../../../../../assets/dummyPreview.png";
 
-
 import classes from "./imagePreviewAndUpload.module.css";
 import { testUploadImageRequest } from "../../../../../http-request/testUploadRequest";
 import { uploadImageRequest } from "../../../../../http-request/uploadImageRequest";
+
 export const ImagePreviewAndUpload = ({
   id,
   url,
@@ -12,7 +12,7 @@ export const ImagePreviewAndUpload = ({
   uploadType = "default",
   extraParams = {},
   disabled,
-  handleConfirm, // callback to parent
+  handleConfirm,
 }) => {
   const [imageSrc, setImageSrc] = useState(dummyImage);
   const [fileName, setFileName] = useState("");
@@ -21,6 +21,12 @@ export const ImagePreviewAndUpload = ({
   const [isUploading, setIsUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDummy, setIsDummy] = useState(true);
+
+  const MIN_SIZE = 500; // 👈 requirement
+
+  const isTooSmall =
+    !isDummy &&
+    (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
 
   useEffect(() => {
     if (url) {
@@ -45,14 +51,17 @@ export const ImagePreviewAndUpload = ({
 
     const img = new Image();
     img.src = previewUrl;
-    img.onload = () => setDimensions({ width: img.width, height: img.height });
+    img.onload = () =>
+      setDimensions({ width: img.width, height: img.height });
   };
 
   const handleUpload = async () => {
-    if (!selectedFile) return;
+    if (!selectedFile || isTooSmall) return;
+
     try {
       setIsUploading(true);
       let response;
+
       if (uploadType === "test") {
         response = await testUploadImageRequest(selectedFile, extraParams);
       } else {
@@ -69,6 +78,7 @@ export const ImagePreviewAndUpload = ({
         setImageSrc(uploadedUrl);
         setFileName(uploadedUrl.split("/").pop());
         setIsChanged(false);
+
         if (handleConfirm) handleConfirm(id, uploadedUrl);
       } else {
         console.error("Upload failed:", response);
@@ -82,10 +92,7 @@ export const ImagePreviewAndUpload = ({
 
   return (
     <div className={classes.wrapper}>
-      {/* {label && <label className={classes.label}>{label}</label>} */}
-
       <div className={classes.uploadArea}>
-        {/* Browse / File Selection */}
         <label htmlFor={`upload-${id}`} className={classes.browseButton}>
           {fileName || "📂 Browse File"}
           <input
@@ -95,22 +102,62 @@ export const ImagePreviewAndUpload = ({
             disabled={disabled}
             className={classes.fileInput}
           />
-          
         </label>
 
-        {/* Preview + File Info */}
         <div className={classes.preview}>
-          <img src={imageSrc} alt="Preview" className={classes.previewImg} />
+          <img
+            src={imageSrc}
+            alt="Preview"
+            className={classes.previewImg}
+            onLoad={(e) => {
+              if (!isDummy) {
+                setDimensions({
+                  width: e.target.naturalWidth,
+                  height: e.target.naturalHeight,
+                });
+              }
+            }}
+            onError={() => {
+              if (!isDummy) {
+                setImageSrc(dummyImage);
+                setIsDummy(true);
+                setDimensions({ width: 0, height: 0 });
+              }
+            }}
+          />
+
           {!isDummy && (
             <div className={classes.fileDetails}>
-              <span className={classes.fileName}>{fileName}</span>
-              <span className={classes.fileDimensions}>
-                {dimensions.width}px × {dimensions.height}px
+              <span
+                className={`${classes.fileName} ${
+                  dimensions.width < MIN_SIZE ? classes.warn : ""
+                }`}
+              >
+                Width: {dimensions.width}px
+              </span>
+
+              <span
+                className={`${classes.fileDimensions} ${
+                  dimensions.height < MIN_SIZE ? classes.warn : ""
+                }`}
+              >
+                Height: {dimensions.height}px
               </span>
             </div>
           )}
 
-          {isChanged && (
+          {/* validation message */}
+          {isTooSmall && (
+            <div className={classes.errorMessage}>
+              {dimensions.width < MIN_SIZE &&
+                `Width should be at least ${MIN_SIZE}px. `}
+              {dimensions.height < MIN_SIZE &&
+                `Height should be at least ${MIN_SIZE}px.`}
+            </div>
+          )}
+
+          {/* show confirm button only if not small */}
+          {isChanged && !isTooSmall && (
             <button
               className={classes.confirmBtn}
               onClick={handleUpload}

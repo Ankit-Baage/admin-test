@@ -131,6 +131,10 @@
   color: #2f3567;
 }
 
+.column {
+  flex-direction: column;
+}
+
 /* ---------- TABLET: 601px and above ---------- */
 @media (min-width: 601px) {
   .wrapper {
@@ -150,7 +154,7 @@
   }
 
   .grid {
-    grid-template-columns: 1fr 1fr; 
+    grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
 
@@ -171,16 +175,8 @@
     padding: 10px 22px;
   }
 
-  /* two columns for dynamic sections */
-  .stringSections,
-  .keyValueSections {
+  .column {
     flex-direction: row;
-    gap: 16px;
-  }
-
-  .stringSections .section,
-  .keyValueSections .section {
-    flex: 1; /* equal width */
   }
 }
 
