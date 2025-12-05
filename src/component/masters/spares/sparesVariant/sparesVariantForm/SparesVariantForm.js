@@ -58,6 +58,14 @@ export const SparesVariantForm = ({
           id="spare_image"
           url={spareImageUrl}
           handleConfirm={setValue}
+          uploadType="test"
+          extraParams={{
+            brand_name: initialValues.brand,
+            model_name: initialValues.model,
+            part_name: initialValues.part_name,
+            color_name: initialValues.color,
+            no: "1", // or some other variable
+          }}
         />
       </div>
 

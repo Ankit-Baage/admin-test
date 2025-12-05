@@ -1,12 +1,11 @@
-import React, { useEffect, useMemo } from "react";
-import { useFieldArray } from "react-hook-form";
+import React, { useEffect } from "react";
+import { useFieldArray, useWatch } from "react-hook-form";
 import deleteIcon from "../../../../../assets/delete__variant.svg";
 import classes from "./dynamicKeyValueList.module.css";
 
 export const DynamicKeyValueList = ({
   control,
   register,
-  watch,
   setValue,
   fieldName,
   customClass,
@@ -16,25 +15,30 @@ export const DynamicKeyValueList = ({
     name: fieldName,
   });
 
-  const values = useMemo(() => watch(fieldName) || [], [fieldName, watch]);
+  // ❗ useWatch is correct — avoids re-renders and avoids stale values
+  const values = useWatch({
+    control,
+    name: fieldName,
+  }) || [];
 
-  // 🔥 ALWAYS ensure at least 1 row exists
+  // 🔥 Ensure at least one row exists
   useEffect(() => {
     if (!values || values.length === 0) {
-      setValue(fieldName, [{ name: "", value: "" }]);
+      setValue(fieldName, [{ name: "", value: "" }], { shouldValidate: false });
     }
   }, [values, fieldName, setValue]);
 
   const handleAdd = () => {
     const last = values[values.length - 1];
 
+    // Prevent adding empty rows
     if (!last?.name?.trim() || !last?.value?.trim()) return;
 
     append({ name: "", value: "" });
   };
 
   const handleRemove = (index) => {
-    if (fields.length === 1) return;
+    if (fields.length === 1) return; // prevent removing last row
     remove(index);
   };
 
@@ -42,10 +46,7 @@ export const DynamicKeyValueList = ({
     <div className={classes.wrapper}>
       <div className={classes.box}>
         {fields.map((item, index) => (
-          <div
-            className={`${classes.row} ${customClass || ""}`}
-            key={item.id}
-          >
+          <div className={`${classes.row} ${customClass || ""}`} key={item.id}>
             <div className={classes.inputBox}>
               <input
                 type="text"
@@ -72,11 +73,7 @@ export const DynamicKeyValueList = ({
               onClick={() => handleRemove(index)}
               disabled={fields.length === 1}
             >
-              <img
-                src={deleteIcon}
-                alt="delete "
-                className={classes.deleteBtn__img}
-              />
+              <img src={deleteIcon} alt="delete" className={classes.deleteBtn__img} />
             </button>
           </div>
         ))}

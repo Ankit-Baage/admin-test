@@ -9,7 +9,7 @@ export const ImagePreviewAndUpload = ({
   id,
   url,
   label,
-  uploadType = "default",
+  uploadType,
   extraParams = {},
   disabled,
   handleConfirm,
@@ -25,8 +25,7 @@ export const ImagePreviewAndUpload = ({
   const MIN_SIZE = 500; // 👈 requirement
 
   const isTooSmall =
-    !isDummy &&
-    (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
+    !isDummy && (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
 
   useEffect(() => {
     if (url) {
@@ -51,8 +50,7 @@ export const ImagePreviewAndUpload = ({
 
     const img = new Image();
     img.src = previewUrl;
-    img.onload = () =>
-      setDimensions({ width: img.width, height: img.height });
+    img.onload = () => setDimensions({ width: img.width, height: img.height });
   };
 
   const handleUpload = async () => {
@@ -105,26 +103,28 @@ export const ImagePreviewAndUpload = ({
         </label>
 
         <div className={classes.preview}>
-          <img
-            src={imageSrc}
-            alt="Preview"
-            className={classes.previewImg}
-            onLoad={(e) => {
-              if (!isDummy) {
-                setDimensions({
-                  width: e.target.naturalWidth,
-                  height: e.target.naturalHeight,
-                });
-              }
-            }}
-            onError={() => {
-              if (!isDummy) {
-                setImageSrc(dummyImage);
-                setIsDummy(true);
-                setDimensions({ width: 0, height: 0 });
-              }
-            }}
-          />
+          <div className={classes.preview__box}>
+            <img
+              src={imageSrc}
+              alt="Preview"
+              className={classes.previewImg}
+              onLoad={(e) => {
+                if (!isDummy) {
+                  setDimensions({
+                    width: e.target.naturalWidth,
+                    height: e.target.naturalHeight,
+                  });
+                }
+              }}
+              onError={() => {
+                if (!isDummy) {
+                  setImageSrc(dummyImage);
+                  setIsDummy(true);
+                  setDimensions({ width: 0, height: 0 });
+                }
+              }}
+            />
+          </div>
 
           {!isDummy && (
             <div className={classes.fileDetails}>
@@ -137,7 +137,7 @@ export const ImagePreviewAndUpload = ({
               </span>
 
               <span
-                className={`${classes.fileDimensions} ${
+                className={`${classes.fileName} ${
                   dimensions.height < MIN_SIZE ? classes.warn : ""
                 }`}
               >

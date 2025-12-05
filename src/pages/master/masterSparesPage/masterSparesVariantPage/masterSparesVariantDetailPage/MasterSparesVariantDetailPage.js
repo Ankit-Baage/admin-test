@@ -1,10 +1,5 @@
-import React, { useEffect } from "react";
-import {
-  useParams,
-  useNavigate,
-  useSearchParams,
-  useLocation,
-} from "react-router-dom";
+import React from "react";
+
 import { toast } from "react-toastify";
 import classes from "./masterSparesVariantDetailPage.module.css";
 
@@ -16,14 +11,12 @@ import {
 } from "../../../../../services/master/masterSparesVariantApiSlice";
 
 import { SparesVariantForm } from "../../../../../component/masters/spares/sparesVariant/sparesVariantForm/SparesVariantForm";
+import { useNavigate, useParams } from "react-router-dom";
 
 export const MasterSparesVariantDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const segment = pathname.split("/").includes("variants");
-
-  console.log("segment", segment);
+ 
 
   const isEditMode = Boolean(id);
 
@@ -35,19 +28,20 @@ export const MasterSparesVariantDetailPage = () => {
   const [updateVariant, updateState] = useUpdateMasterSparesVariantMutation();
   const [deleteVariant, deleteState] = useDeleteMasterSparesVariantMutation();
 
-  const initialValues = data || {
-    brand: "",
-    model: "",
-    color: "",
-    part_name: "",
-    price: "",
-    original_price: "",
-    spare_image: "",
-    about_this_item: [""],
-    product_details: [""],
-    specifications: [{ name: "", value: "" }],
-    FAQs: [{ name: "", value: "" }],
-  };
+  const initialValues =
+    data || {
+      brand: "",
+      model: "",
+      color: "",
+      part_name: "",
+      price: "",
+      original_price: "",
+      spare_image: "",
+      about_this_item: [],
+      product_details: [],
+      specifications: [{ name: "", value: "" }],
+      FAQs: [{ name: "", value: "" }],
+    };
 
   const handleSubmit = async (formData) => {
     try {
@@ -66,7 +60,6 @@ export const MasterSparesVariantDetailPage = () => {
 
   const handleDelete = async () => {
     if (!window.confirm("Delete this variant?")) return;
-
     try {
       await deleteVariant(id).unwrap();
       toast.success("Deleted!");
@@ -76,15 +69,16 @@ export const MasterSparesVariantDetailPage = () => {
     }
   };
 
-  if (isEditMode && isLoading) return <div>Loading…</div>;
+  if (isEditMode && isLoading) {
+    return <div>Loading…</div>;
+  }
 
   return (
     <div className={classes.wrapper}>
-      {" "}
       <h2 className={classes.pageTitle}>
-        {" "}
-        {isEditMode ? "Edit Variant" : "Add Variant"}{" "}
+        {isEditMode ? "Edit Variant" : "Add Variant"}
       </h2>
+
       <SparesVariantForm
         initialValues={initialValues}
         isEditMode={isEditMode}
