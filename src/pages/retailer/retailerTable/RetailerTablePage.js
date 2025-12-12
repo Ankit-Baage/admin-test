@@ -12,42 +12,19 @@ export const RetailerTablePage = ({ data }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // const handleOpenModal = useCallback(
-  //   (rowData, action) => {
-  //     dispatch(onOpen(rowData));
-  //     console.log("orderData ", rowData);
-  //   },
-  //   [dispatch]
-  // );
-
-  const handleOpenModal = useCallback(
+  const handleNavigateToDetail = useCallback(
     (rowData) => {
       console.log(rowData);
-      // dispatch(
-      //   openModal({
-      //     component: "DynamicForm",
-      //     uiData: {
-      //       heading: "View And Verify",
-      //       primaryButtonLabel: "Verify",
-      //       isGridRequired: true
-      //     },
-      //     configData: {
-      //       ...rowData,
-      //       disabled: rowData.p_status === "Incomplete"
-      //     },
-      //     operationType: "primary",
-      //     module: "retailer"
-      //   })
-      // );
+
       navigate(`${rowData.id}`);
     },
 
-    [dispatch]
+    [navigate]
   );
 
   useEffect(() => {
-    setColumnDefs(retailerTableColumnsConfig["retailer"](handleOpenModal));
-  }, [handleOpenModal]);
+    setColumnDefs(retailerTableColumnsConfig["retailer"](handleNavigateToDetail));
+  }, [handleNavigateToDetail]);
 
   return <Table data={data} columns={columnDefs} />;
 };

@@ -68,7 +68,20 @@ export const SparesVariantForm = ({
             no: "1", // or some other variable
           }}
         />
-       
+        {/* <SmartImageUploader
+          fieldName="spare_images"
+          control={control}
+          setValue={setValue}
+          minSize={600}
+          uploadType="default"
+          extraParams={{
+            brand_name: "Apple",
+            model_name: "iPhone 14",
+            part_name: "Display",
+            color_name: "Black",
+            no: "123",
+          }}
+        /> */}
       </div>
 
       {/* -------------------- STRING LISTS -------------------- */}

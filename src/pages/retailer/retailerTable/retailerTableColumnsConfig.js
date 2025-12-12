@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 const columnHelper = createColumnHelper();
 
 export const retailerTableColumnsConfig = {
-  retailer: (handleOpenModal, handleOpenView) => [
+  retailer: (handleNavigateToDetail) => [
     columnHelper.accessor("name", {
       header: "Name",
       cell: (info) => info.getValue(),
@@ -18,41 +18,13 @@ export const retailerTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
-    // columnHelper.accessor("gst_number", {
-    //   header: "GST No.",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
+
     columnHelper.accessor("p_status", {
       header: "Profile Status",
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
-    // columnHelper.accessor("gst_number", {
-    //   header: "Gst No.",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
-    // columnHelper.accessor("pan_number", {
-    //   header: "Pan No.",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
-    // columnHelper.accessor("pan_image_url", {
-    //   header: "Pan Img",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
-    // columnHelper.accessor("aadhar_number", {
-    //   header: "Aadhar No.",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
-    // columnHelper.accessor("aadhar_image_url", {
-    //   header: "Aadhar Img",
-    //   cell: (info) => info.getValue(),
-    //   footer: (props) => props.column.id,
-    // }),
+
     columnHelper.display({
       id: "actions",
       header: <div style={{ textAlign: "center" }}>Action</div>,
@@ -82,7 +54,7 @@ export const retailerTableColumnsConfig = {
                 "linear-gradient(135deg, #2F3567 0%, #5561A0 100%)";
               e.currentTarget.style.boxShadow = "0 2px 6px rgba(47,53,103,0.3)";
             }}
-            onClick={() => handleOpenModal(props.row.original)}
+            onClick={() => handleNavigateToDetail(props.row.original)}
           >
             View Details
           </button>

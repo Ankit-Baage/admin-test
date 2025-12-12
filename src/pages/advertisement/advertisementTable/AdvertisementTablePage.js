@@ -3,58 +3,33 @@ import { useDispatch } from "react-redux";
 
 import { advertisementTableColumnsConfig } from "./advertisementTableColumnDef";
 import { Table } from "../../../component/table/Table";
-import {  onOpen, setIsOpen } from "../../../store/advertisementActionModalSlice";
+import {
+  onOpen,
+  setIsOpen,
+} from "../../../store/advertisementActionModalSlice";
 import { openMedia } from "../../../store/mediaPreviewSlice";
 import { openModal } from "../../../store/modalSlice";
+import { useNavigate } from "react-router-dom";
 
 export const AdvertisementTablePage = ({ data, moduleList, pageList }) => {
   const [columnDefs, setColumnDefs] = useState([]);
+  const navigate = useNavigate();
 
   const dispatch = useDispatch();
 
-  const handleOpenModal = useCallback(
-    (rowData, identifier) => {
-      console.log(identifier)
-      dispatch(
-        openModal({
-          component: "DynamicForm",
-          uiData: {
-            heading: `${identifier} Advertisement`,
-            primaryButtonLabel: identifier,
-            isGridRequired: true
-          },
-          configData: {
-            ...rowData,
-            moduleList,
-            pageList,
-            identifier
-          },
-          operationType: identifier,
-          module: "advertisement"
-        })
-      );
+  const handleNavigateToDetail = useCallback(
+    (rowData) => {
+      navigate(`${rowData.id}`);
     },
-    [dispatch, moduleList, pageList]
-  );
-  
-  const handleOpenView = useCallback(
-    (rowData, imgType) => {
-      console.log(rowData, imgType);
-      dispatch(
-        openMedia({
-          url: imgType === "lg" ? rowData.url_2 : rowData.url,
-          media_type: rowData.media_type
-        })
-      );
-    },
-    [dispatch]
+
+    [navigate]
   );
 
   useEffect(() => {
     setColumnDefs(
-      advertisementTableColumnsConfig["advertisement"](handleOpenModal,handleOpenView)
+      advertisementTableColumnsConfig["advertisement"](handleNavigateToDetail)
     );
-  }, [handleOpenModal, handleOpenView]);
+  }, [handleNavigateToDetail]);
 
   return <Table data={data} columns={columnDefs} />;
 };

@@ -48,10 +48,25 @@ export const advertisementListSlice = apiSlice.injectEndpoints({
         ];
       },
     }),
+    getAdvertisementById: builder.query({
+      query: (id) => `advertisement/${id}`,
+      transformResponse: (responseData) => {
+        const item = responseData.data;
+
+        return {
+          ...item,
+          categoryLabel: categoryLabels[item.category] || "UNKNOWN",
+          urlLabel: extractReadableLabel(item.url),
+          urlLabel_2: extractReadableLabel(item.url_2),
+        };
+      },
+      providesTags: (result, error, id) => [{ type: "advertisement", id }],
+    }),
   }),
 });
 
-export const { useGetAdvertisementListQuery } = advertisementListSlice;
+export const { useGetAdvertisementListQuery, useGetAdvertisementByIdQuery } =
+  advertisementListSlice;
 
 const advertisementFilter = (state) => state.advertisementFilter;
 

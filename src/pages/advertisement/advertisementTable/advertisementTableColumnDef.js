@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 const columnHelper = createColumnHelper();
 
 export const advertisementTableColumnsConfig = {
-  advertisement: (handleOpenModal, handleOpenView) => [
+  advertisement: (handleNavigateToDetail) => [
     columnHelper.accessor("id", {
       header: "Id",
       cell: (info) => info.getValue(),
@@ -18,132 +18,39 @@ export const advertisementTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
-    columnHelper.accessor("urlLabel", {
-      header: "File Name",
-      cell: (info) => info.getValue(),
-      footer: (props) => props.column.id,
-    }),
+
     columnHelper.display({
-      id: "viewImage",
-      header: <div style={{ textAlign: "center" }}>View Image</div>,
-      cell: (props) => (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
-          <button
-            style={{
-              color: "#46CD80",
-              fontSize: "12px",
-              lineHeight: "12px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onClick={() => handleOpenView(props.row.original, "md")}
-          >
-            View Image
-          </button>
-          |
-          <button
-            style={{
-              color: "#46CD80",
-              fontSize: "12px",
-              lineHeight: "12px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onClick={() => handleOpenView(props.row.original, "lg")}
-          >
-            View Large Image
-          </button>
-          {/* |
-          <button
-            style={{
-              color: "#FF6F3F",
-              fontSize: "12px",
-              lineHeight: "12px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onClick={() => handleOpenModal(props.row.original, "Update")}
-          >
-            Update
-          </button>
-          |
-          <button
-            style={{
-              color: "#FE0000",
-              fontSize: "14px",
-              lineHeight: "14px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onClick={() => handleOpenModal(props.row.original, "Delete")}
-          >
-            Delete
-          </button> */}
-        </div>
-      ),
-    }),
-     columnHelper.display({
       id: "actions",
-      header: <div style={{ textAlign: "center" }}>Actions</div>,
+      header: <div style={{ textAlign: "center" }}>Action</div>,
       cell: (props) => (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
-         
+        <div style={{ display: "flex", justifyContent: "center" }}>
           <button
             style={{
-              color: "#FF6F3F",
-              fontSize: "12px",
-              lineHeight: "12px",
+              padding: "6px 12px",
+              background: "linear-gradient(135deg, #2F3567 0%, #5561A0 100%)",
+              color: "#FFFFFF",
               fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
+              fontSize: "13px",
               border: "none",
+              borderRadius: "6px",
               cursor: "pointer",
+              transition: "all 0.3s ease",
+              boxShadow: "0 2px 6px rgba(47,53,103,0.3)",
             }}
-            onClick={() => handleOpenModal(props.row.original, "Update")}
-          >
-            Update
-          </button>
-          |
-          <button
-            style={{
-              color: "#FE0000",
-              fontSize: "14px",
-              lineHeight: "14px",
-              fontWeight: 500,
-              fontFamily: "Poppins, sans",
-              padding: "8px",
-              border: "none",
-              cursor: "pointer",
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background =
+                "linear-gradient(135deg, #5561A0 0%, #7B82C0 100%)";
+              e.currentTarget.style.boxShadow =
+                "0 4px 12px rgba(47,53,103,0.35)";
             }}
-            onClick={() => handleOpenModal(props.row.original, "Delete")}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background =
+                "linear-gradient(135deg, #2F3567 0%, #5561A0 100%)";
+              e.currentTarget.style.boxShadow = "0 2px 6px rgba(47,53,103,0.3)";
+            }}
+            onClick={() => handleNavigateToDetail(props.row.original)}
           >
-            Delete
+            View Details
           </button>
         </div>
       ),

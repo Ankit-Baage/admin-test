@@ -29,6 +29,8 @@ import { MasterSparesListPage } from "./pages/master/masterSparesPage/masterSpar
 import { MasterSparesVariantPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/MasterSparesVariantPage";
 import { MasterSparesVariantDetailPage } from "./pages/master/masterSparesPage/masterSparesVariantPage/masterSparesVariantDetailPage/MasterSparesVariantDetailPage";
 import { MasterSpareform } from "./pages/master/masterSparesPage/masterSpareForm/MasterSpareForm";
+import { AdvertisementDetailPage } from "./pages/advertisement/advertisementDetail/AdvertisementDetailPage";
+import { AdvertisementListPage } from "./pages/advertisement/AdvertisementListPage";
 
 const router = createBrowserRouter([
   {
@@ -54,7 +56,16 @@ const router = createBrowserRouter([
               },
             ],
           },
-          { path: "advertisement", element: <AdvertisementPage /> },
+          {
+            path: "advertisement",
+            element: <AdvertisementPage />,
+            children: [
+              { index: true, element: <AdvertisementListPage /> },
+              { path: ":advertisementId", element: <AdvertisementDetailPage /> },
+              { path: "add", element: <AdvertisementDetailPage /> },
+            ],
+          },
+
           { path: "coupon", element: <CouponPage /> },
           { path: "specs", element: <FormFieldArray /> },
 
