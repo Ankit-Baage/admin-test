@@ -3,13 +3,11 @@ import { useDispatch } from "react-redux";
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { openModal } from "../../../store/modalSlice";
+
 
 import { setAdvertisementFilters } from "../../../store/advertisementFilterSlice";
 
-import { onOpen } from "../../../store/advertisementActionModalSlice";
 
-import { CustomSelect } from "../../../component/customSelect/CustomSelect";
 import classes from "./advertisementFilterPage.module.css";
 import { CustomDropdown } from "../../../component/advertisemnt/customdropdown/CustomDropdown";
 
@@ -64,14 +62,7 @@ export const AdvertisementFilterPage = ({ filters, moduleList, pageList }) => {
   return (
     <div className={classes.box}>
       <div className={classes.box__content}>
-        {/* <CustomSelect
-          name="category"
-          id="category"
-          label="Select Module"
-          options={moduleList}
-          onSelection={handleSelection}
-          selectedId={filters.category || ""}
-        /> */}
+        
         <CustomDropdown
           id="category"
           label="Select Module"

@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setRetailerFilter } from "../../../store/retailerFilterSlice";
 import { CustomSelect } from "../../../component/customSelect/CustomSelect";
+import { CustomDropdown } from "../../../component/advertisemnt/customdropdown/CustomDropdown";
 
 const optionData = [
   { id: 1, label: "Incomplete" },
@@ -75,12 +76,19 @@ export const RetailersFilterPage = ({ filters }) => {
 
       {/* Custom Select Dropdown */}
       <div className={classes.box__content}>
-        <CustomSelect
+        {/* <CustomSelect
           name="status"
           label="Select All"
           options={optionData}
           onSelection={handleSelection}
           selectedId={filters.status || ""}
+        /> */}
+        <CustomDropdown
+          id="status"
+          label="Select Module"
+          options={optionData}
+          selectedId={filters.status || ""}
+          onSelection={handleSelection}
         />
       </div>
     </div>

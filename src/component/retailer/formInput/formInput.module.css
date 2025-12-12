@@ -13,9 +13,9 @@
   padding: 14px 12px 10px;
   border: 1px solid #9b9b9b;
   border-radius: 6px;
-  font-size: 14px;         /* Fixed font size */
-  line-height: 20px;       /* Fixed line-height */
-  font-weight: 400;        /* Normal weight */
+  font-size: 14px; /* Fixed font size */
+  line-height: 20px; /* Fixed line-height */
+  font-weight: 400; /* Normal weight */
   outline: none;
   background: #ffffff;
   color: #2f3567;
@@ -43,9 +43,9 @@
   top: 50%;
   transform: translateY(-50%);
   padding: 0 4px;
-  font-size: 14px;        /* Fixed font size for inactive label */
-  line-height: 20px;      /* Fixed line-height */
-  font-weight: 600;       /* Bold for label */
+  font-size: 14px; /* Fixed font size for inactive label */
+  line-height: 20px; /* Fixed line-height */
+  font-weight: 600; /* Bold for label */
   color: #9b9b9b;
   pointer-events: none;
   background: #ffffff;
@@ -56,7 +56,7 @@
 .input:focus + .floatingLabel,
 .input:not(:placeholder-shown) + .floatingLabel {
   top: 0px;
-  font-size: 11px;        /* Slightly smaller when floating */
+  font-size: 11px; /* Slightly smaller when floating */
   line-height: 16px;
   font-weight: 600;
   color: #ff6f3f;
