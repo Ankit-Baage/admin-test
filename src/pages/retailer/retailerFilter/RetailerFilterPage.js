@@ -8,11 +8,12 @@ import { setRetailerFilter } from "../../../store/retailerFilterSlice";
 import { CustomSelect } from "../../../component/customSelect/CustomSelect";
 import { CustomDropdown } from "../../../component/advertisemnt/customdropdown/CustomDropdown";
 
-const optionData = [
-  { id: 1, label: "Incomplete" },
-  { id: 2, label: "Pending for verification" },
-  { id: 3, label: "Verified" },
-  { id: 4, label: "Rejected" },
+const statusData = [
+  { id: "", label: "Select Module" },
+  { id: "1", label: "Incomplete" },
+  { id: "2", label: "Pending for verification" },
+  { id: "3", label: "Verified" },
+  { id: "4", label: "Rejected" },
 ];
 
 export const RetailersFilterPage = ({ filters }) => {
@@ -86,7 +87,7 @@ export const RetailersFilterPage = ({ filters }) => {
         <CustomDropdown
           id="status"
           label="Select Module"
-          options={optionData}
+          options={statusData}
           selectedId={filters.status || ""}
           onSelection={handleSelection}
         />
