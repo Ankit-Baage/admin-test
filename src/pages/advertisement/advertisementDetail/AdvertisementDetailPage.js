@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import classes from "./advertisementDetailPage.module.css";
+import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetAdvertisementByIdQuery } from "../../../services/advertisementApiSlice";
 import {
@@ -7,9 +7,9 @@ import {
   useDeleteAdvertisementListMutation,
   useUpdateAdvertisementListMutation,
 } from "../../../services/updateAdvertisementSlice";
-import { useForm } from "react-hook-form";
+
 import { AdvertisementForm } from "../../../component/advertisemnt/advertisementForm/AdvertisementForm";
-import { toast } from "react-toastify";
+import classes from "./advertisementDetailPage.module.css";
 
 export const AdvertisementDetailPage = () => {
   const { advertisementId } = useParams();
@@ -60,9 +60,9 @@ export const AdvertisementDetailPage = () => {
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("Delete this variant?")) return;
+    if (!window.confirm("Delete this advertisement?")) return;
     try {
-      await deleteAdvertisementList(advertisementId).unwrap();
+      await deleteAdvertisementList({ id: advertisementId }).unwrap();
       toast.success("Deleted!");
       navigate(-1);
     } catch (err) {
