@@ -1,15 +1,22 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import classes from "./dropDown.module.css";
 
-
-
-
 const Dropdown = ({ title, options, id, isLast }) => {
+  const location = useLocation();
+
+  const isDropdownActive = location.pathname.startsWith(`/masters`);
+  console.log(id,isDropdownActive);
+
   return (
     <div className={classes.dropDown__wrapper}>
       <div className={classes.dropdown}>
-        <label htmlFor={id} className={classes.dropdown__label}>
+        <label
+          htmlFor={id}
+          className={`${classes.dropdown__label} ${
+            isDropdownActive ? classes.dropdown__label__active : ""
+          }`}
+        >
           {title}
         </label>
         <input
@@ -32,22 +39,15 @@ const Dropdown = ({ title, options, id, isLast }) => {
               }
               end
             >
-              <img
-                src={option.image}
-                alt={option.name}
-              />
-              <h5
-                className={
-                  classes.dropDown__menu__item__name
-                }
-              >
+              <img src={option.image} alt={option.name} />
+              <h5 className={classes.dropDown__menu__item__name}>
                 {option.name}
               </h5>
             </NavLink>
           ))}
         </div>
       </div>
-      <hr className={classes.dropDown__sep}/>
+      <hr className={classes.dropDown__sep} />
     </div>
   );
 };

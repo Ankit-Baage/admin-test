@@ -1,0 +1,93 @@
+.wrapper {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+.inputBox {
+  position: relative;
+  width: 100%;
+}
+
+/* Textarea base */
+.textarea {
+  width: 100%;
+  padding: 14px 12px 10px;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  outline: none;
+  background: #ffffff;
+  color: #2f3567;
+  resize: none; /* 🔑 disable column & row resize */
+  min-height: 96px; /* nice default height */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder state */
+.textarea:placeholder-shown {
+  border-color: #ff6f3f;
+}
+
+/* Focus */
+.textarea:focus {
+  border-color: #ff6f3f;
+}
+
+/* Disabled */
+.textarea:disabled {
+  background: #ffffff;
+  cursor: not-allowed;
+  color: #9b9b9b;
+}
+
+/* Floating label */
+.floatingLabel {
+  position: absolute;
+  left: 12px;
+  top: 16px; /* adjusted for textarea */
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #9b9b9b;
+  pointer-events: none;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+/* When textarea has value OR focus */
+.textarea:focus + .floatingLabel,
+.textarea:not(:placeholder-shown) + .floatingLabel {
+  top: -6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #9b9b9b;
+}
+
+/* Disabled label */
+.textarea:disabled + .floatingLabel {
+  color: #9b9b9b;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .textarea {
+    padding: 12px 10px 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .floatingLabel {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .textarea:focus + .floatingLabel,
+  .textarea:not(:placeholder-shown) + .floatingLabel {
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

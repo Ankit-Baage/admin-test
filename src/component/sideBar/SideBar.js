@@ -18,28 +18,11 @@ const contacts = [
 ];
 
 export const SideBar = () => {
-  // const [profile, setProfile] = useState({
-  //   userImg: null,
-  //   userName: null,
-  //   userId: null,
-  // });
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { data } = useUserProfileQuery();
-  console.log(data);
-  // const name = data?.data?.name || "A"; 
-  // const id = data?.data?.id;
-  // const img = name.slice(0, 1).toUpperCase(); // First letter capitalized
-  // const userName = img + name.slice(1); 
-  // useEffect(() => {
-  //   if (isSuccess) {
-  //     setProfile({
-  //       userImg: img,
-  //       userName,
-  //       userId: id,
-  //     });
-  //   }
-  // }, [id, img, isSuccess, userName]);
+ 
 
   const handleLogOut = () => {
     Cookies.remove("token");

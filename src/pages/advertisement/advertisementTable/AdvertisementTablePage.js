@@ -11,7 +11,7 @@ import { openMedia } from "../../../store/mediaPreviewSlice";
 import { openModal } from "../../../store/modalSlice";
 import { useNavigate } from "react-router-dom";
 
-export const AdvertisementTablePage = ({ data, moduleList, pageList }) => {
+export const AdvertisementTablePage = ({ data}) => {
   const [columnDefs, setColumnDefs] = useState([]);
   const navigate = useNavigate();
 

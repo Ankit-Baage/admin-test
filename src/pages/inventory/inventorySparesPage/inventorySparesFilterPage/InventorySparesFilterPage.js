@@ -1,0 +1,227 @@
+import React, { useEffect, useMemo, useState } from "react";
+import classes from "./inventorySparesFilterPage.module.css";
+
+import { CustomDropdown } from "../../../../component/inventory/spares/customdropdown/CustomDropdown";
+import { useDispatch, useSelector } from "react-redux";
+import { useSearchParams } from "react-router-dom";
+import { setInventorySparesFilter } from "../../../../store/inventory/inventorySparesSlice";
+
+import {
+  selectAllSellers,
+  useGetInventorySpareSellerListQuery,
+} from "../../../../services/inventory/spares/inventorySpareSellerApiSlice";
+
+import {
+  makeSelectLotSelectors,
+  useGetInventorySpareLotListQuery,
+} from "../../../../services/inventory/spares/invetorySpareLotApiSlice";
+
+import { Modal } from "../../../../component/inventory/spares/modal/Modal";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useUpdatePriorityMutation } from "../../../../services/inventory/spares/inventorySparePriorityMutationSlice";
+import { toast } from "react-toastify";
+
+/* ---------- Constants ---------- */
+const statuses = [
+  { id: "", label: "Select Status" },
+  { id: "pending", label: "Pending" },
+  { id: "approved", label: "Approved" },
+  { id: "rejected", label: "Rejected" },
+];
+
+export const InventorySparesFilterPage = ({ filters }) => {
+  const dispatch = useDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  /* ---------- Modal State ---------- */
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedSellerId, setSelectedSellerId] = useState(null);
+  const [selectedLotId, setSelectedLotId] = useState(null);
+
+  /* ---------- API ---------- */
+  useGetInventorySpareSellerListQuery();
+  const sellerList = useSelector(selectAllSellers);
+
+  // 1️⃣ Fetch lots ONLY when seller is selected
+  useGetInventorySpareLotListQuery(
+    selectedSellerId ? { seller_id: selectedSellerId } : skipToken
+  );
+
+  // 2️⃣ Create selector ONCE per seller
+  const lotSelectors = useMemo(() => {
+    if (!selectedSellerId) return null;
+    return makeSelectLotSelectors(selectedSellerId);
+  }, [selectedSellerId]);
+
+  // 3️⃣ useSelector with a STABLE selector
+  const EMPTY_ARRAY = [];
+
+  const lotList = useSelector(
+    lotSelectors ? lotSelectors.selectAll : () => EMPTY_ARRAY
+  );
+
+  const [updatePriority, { isLoading }] = useUpdatePriorityMutation();
+
+  /* ---------- Sync URL → Redux ---------- */
+  useEffect(() => {
+    dispatch(
+      setInventorySparesFilter({
+        seller_id: searchParams.get("seller_id") || "",
+        status: searchParams.get("status") || "",
+      })
+    );
+  }, [searchParams, dispatch]);
+
+  /* ---------- Helpers ---------- */
+  const updateFilterParams = (key, value) => {
+    const params = new URLSearchParams(searchParams);
+    value ? params.set(key, value) : params.delete(key);
+    setSearchParams(params);
+  };
+
+  const handleSelection = (key, value) => {
+    updateFilterParams(key, value);
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+    setSelectedSellerId(null);
+    setSelectedLotId(null);
+  };
+
+  const handleConfirm = async () => {
+    if (!selectedSellerId || !selectedLotId) return;
+
+    const toastId = toast.loading("Please wait...");
+
+    try {
+      await updatePriority({
+        seller_id: selectedSellerId,
+        lot_id: selectedLotId,
+      }).unwrap();
+
+      toast.update(toastId, {
+        render: "Priority set successfully",
+        type: "success",
+        isLoading: false,
+        autoClose: 3000,
+      });
+
+      // Close modal after success
+      setIsModalOpen(false);
+      setSelectedSellerId(null);
+      setSelectedLotId(null);
+    } catch (error) {
+      toast.update(toastId, {
+        render: error?.data?.detail || "Failed to update priority",
+        type: "error",
+        isLoading: false,
+        autoClose: 3000,
+      });
+    }
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
+  /* ---------- Render ---------- */
+  return (
+    <>
+      {/* Filters */}
+      <div className={classes.box}>
+        <div className={classes.box__content}>
+          <CustomDropdown
+            id="seller_id"
+            label="Select Seller"
+            options={sellerList}
+            selectedId={Number(filters.seller_id) || ""}
+            onSelection={handleSelection}
+          />
+        </div>
+
+        <div className={classes.box__content}>
+          <CustomDropdown
+            id="status"
+            label="Select Status"
+            options={statuses}
+            selectedId={filters.status || ""}
+            onSelection={handleSelection}
+          />
+        </div>
+
+        <button className={classes.box__btn} onClick={handleOpenModal}>
+          Set Priority
+        </button>
+      </div>
+
+      <Modal
+        isOpen={isModalOpen}
+        title="Prioritize Seller and their lots"
+        onClose={handleCloseModal}
+      >
+        <div className={classes.modalContainer}>
+          {/* LEFT: Sellers */}
+          <div className={classes.sellerList}>
+            <div className={classes.listHeader}>Select Seller</div>
+
+            {sellerList.map((seller) => (
+              <div
+                key={seller.id}
+                className={`${classes.chip} ${
+                  seller.id === selectedSellerId ? classes.active : ""
+                }`}
+                onClick={() => {
+                  setSelectedSellerId(seller.id);
+                  setSelectedLotId(null);
+                }}
+              >
+                {seller.label}
+              </div>
+            ))}
+          </div>
+
+          {/* RIGHT: Lots */}
+          <div className={classes.lotList}>
+            <div className={classes.listHeader}>
+              {selectedSellerId ? "Select Lot" : "Select seller to see lots"}
+            </div>
+
+            {!selectedSellerId && (
+              <div className={classes.emptyState}>
+                Please select a seller to view lots
+              </div>
+            )}
+
+            {selectedSellerId && lotList.length === 0 && (
+              <div className={classes.emptyState}>
+                No lots available for this seller
+              </div>
+            )}
+
+            {lotList.map((lot) => (
+              <div
+                key={lot.id}
+                className={`${classes.chip} ${
+                  lot.id === selectedLotId ? classes.active : ""
+                }`}
+                onClick={() => setSelectedLotId(lot.id)}
+              >
+                {lot.label}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={classes.modalFooter}>
+          <button
+            disabled={!selectedLotId || isLoading}
+            onClick={handleConfirm}
+          >
+            {isLoading ? "Saving..." : "Confirm"}
+          </button>
+        </div>
+      </Modal>
+    </>
+  );
+};

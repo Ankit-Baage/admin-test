@@ -3,10 +3,7 @@ import { useDispatch } from "react-redux";
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-
-
 import { setAdvertisementFilters } from "../../../store/advertisementFilterSlice";
-
 
 import classes from "./advertisementFilterPage.module.css";
 import { CustomDropdown } from "../../../component/advertisemnt/customdropdown/CustomDropdown";
@@ -21,13 +18,13 @@ export const moduleArray = [
 ];
 
 export const pageArray = [
-   { id: "", label: "Select Page" },
+  { id: "", label: "Select Page" },
   { id: "landing", label: "Landing" },
   { id: "listing", label: "Listing" },
   { id: "detail", label: "Detail" },
 ];
 
-export const AdvertisementFilterPage = ({ filters, moduleList, pageList }) => {
+export const AdvertisementFilterPage = ({ filters }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -56,13 +53,12 @@ export const AdvertisementFilterPage = ({ filters, moduleList, pageList }) => {
   };
   const handleAddAdvertisement = useCallback(() => {
     // console.log(rowData)
-    navigate("/advertisement/add")
+    navigate("/advertisement/add");
   }, [navigate]);
 
   return (
     <div className={classes.box}>
       <div className={classes.box__content}>
-        
         <CustomDropdown
           id="category"
           label="Select Module"

@@ -107,3 +107,10 @@
   background-color: #E9E9E9;
 
 }
+
+
+.dropdown__labelActive {
+  color: var(--primary-color);
+  font-weight: 600;
+  background-color: #3e62f0;
+}

@@ -6,23 +6,28 @@ import spare from "../../assets/spare.svg";
 import new_phone from "../../assets/new_phone.svg";
 import payment from "../../assets/payment.svg";
 import profile from "../../assets/profile.svg";
-import advertisement from "../../assets/advertisement__sidebar.svg"
-import coupon from "../../assets/coupon.svg"
+import advertisement from "../../assets/advertisement__sidebar.svg";
+import coupon from "../../assets/coupon.svg";
 
 export const dropdowns = [
   {
-    id: "category",
+    id: "inventory",
     title: "Manage Inventory",
     options: [
-      { id: "spares", image: spare, name: "Spares", path: "spares" },
-      { id: "vrp", image: vrp, name: "VRP", path: "vrp" },
+      { id: "spares", image: spare, name: "Spares", path: "inventory/spares" },
+      { id: "vrp", image: vrp, name: "VRP", path: "inventory/vrp" },
       {
         id: "new_phones",
         image: new_phone,
         name: "New Phones",
-        path: "new_phones",
+        path: "inventory/new_phones",
       },
-      { id: "openBox", image: openBox, name: "Open Box", path: "open_box" },
+      {
+        id: "openBox",
+        image: openBox,
+        name: "Open Box",
+        path: "inventory/open_box",
+      },
       // { id: "prexo", image: prexo, name: "Prexo", path: "prexo" },
     ],
   },
@@ -38,11 +43,15 @@ export const dropdowns = [
         name: "New Phones",
         path: "masters/new_phones",
       },
-      { id: "openBox", image: openBox, name: "Open Box", path: "masters/open_box" },
+      {
+        id: "openBox",
+        image: openBox,
+        name: "Open Box",
+        path: "masters/open_box",
+      },
       // { id: "prexo", image: prexo, name: "Prexo", path: "masters/prexo" },
     ],
   },
- 
 ];
 
 export const withoutDropdowns = [
@@ -83,5 +92,4 @@ export const withoutDropdowns = [
     name: "Manage Coupons",
     path: "coupon",
   },
-  
 ];

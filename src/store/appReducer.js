@@ -24,12 +24,14 @@ import modalReducer from "./modalSlice";
 import orderIdReducer from "./orderIdSlice";
 import couponFilterReducer from "./couponFilterSlice";
 import productListReducer from "./productListFilterSlice"
-import masterSpareFilterreducer from "./master/masterSpareSlice"
+import masterSpareFilterreducer from "./master/masterSpareSlice";
+import inventorySpareFilterreducer from "./inventory/inventorySparesSlice"
 
 const appReducer = combineReducers({
   auth: authReducer,
   categoryFilter: categoryFilterReducer,
-  masterSpareFilter:masterSpareFilterreducer,
+  masterSpareFilter: masterSpareFilterreducer,
+  inventorySpareFilter: inventorySpareFilterreducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
   refundFilter: refundFilterReducer,

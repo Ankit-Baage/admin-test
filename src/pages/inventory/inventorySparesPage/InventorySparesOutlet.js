@@ -1,6 +1,5 @@
-import React from "react";
 import { Outlet } from "react-router-dom";
 
-export const MastersPage = () => {
+export const InventorySparesOutlet = () => {
   return <Outlet />;
 };

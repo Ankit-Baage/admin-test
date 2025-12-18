@@ -14,6 +14,7 @@ export const newPhones = "new_phones/";
 export const login = "login/";
 export const retailers = "retailers/"
 export const orders = "orders/"
+export const inventory = "inventory/"
 
 const uploadImageEndPoint = "upload?file_name=hmmm.zip";
 

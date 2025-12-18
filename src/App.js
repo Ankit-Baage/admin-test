@@ -10,7 +10,7 @@ import { CategoryPage } from "./pages/category/CategoryPage";
 import { ErrorPage } from "./pages/error/ErrorPage";
 import { RootLayout } from "./pages/RootLayout";
 import { AdvertisementPage } from "./pages/advertisement/AdvertisementPage";
-import { MastersPage } from "./pages/master/MastersPage";
+import { MastersOutlet, MastersPage } from "./pages/master/MastersOutlet";
 import { MasterVrpPage } from "./pages/master/masterVrp/MasterVrpPage";
 import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantPage";
 import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
@@ -31,6 +31,10 @@ import { MasterSparesVariantDetailPage } from "./pages/master/masterSparesPage/m
 import { MasterSpareform } from "./pages/master/masterSparesPage/masterSpareForm/MasterSpareForm";
 import { AdvertisementDetailPage } from "./pages/advertisement/advertisementDetail/AdvertisementDetailPage";
 import { AdvertisementListPage } from "./pages/advertisement/AdvertisementListPage";
+import { InventoryOutlet } from "./pages/inventory/InventoryOutlet";
+import { InventorySparesListingPage } from "./pages/inventory/inventorySparesPage/inventorySparesListingPage/InventorySparesListingPage";
+import { InventorySparesOutlet } from "./pages/inventory/inventorySparesPage/InventorySparesOutlet";
+import { InventorySparesLotListPage } from "./pages/inventory/inventorySparesLotListPage/InventorySparesLotListPage";
 
 const router = createBrowserRouter([
   {
@@ -61,7 +65,10 @@ const router = createBrowserRouter([
             element: <AdvertisementPage />,
             children: [
               { index: true, element: <AdvertisementListPage /> },
-              { path: ":advertisementId", element: <AdvertisementDetailPage /> },
+              {
+                path: ":advertisementId",
+                element: <AdvertisementDetailPage />,
+              },
               { path: "add", element: <AdvertisementDetailPage /> },
             ],
           },
@@ -71,7 +78,7 @@ const router = createBrowserRouter([
 
           {
             path: "masters",
-            element: <MastersPage />,
+            element: <MastersOutlet />,
             children: [
               { path: "vrp", element: <MasterVrpPage /> },
               {
@@ -99,6 +106,21 @@ const router = createBrowserRouter([
                 element: <MastersCategoryPage />,
               },
               { path: ":category/variants", element: <MastersVariantPage /> },
+            ],
+          },
+
+          {
+            path: "inventory",
+            element: <InventoryOutlet />,
+            children: [
+              {
+                path: "spares",
+                element: <InventorySparesOutlet />,
+                children: [
+                  { index: true, element: <InventorySparesListingPage /> },
+                  {path:":spareId", element:<InventorySparesLotListPage/>}
+                ],
+              },
             ],
           },
 

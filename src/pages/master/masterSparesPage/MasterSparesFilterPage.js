@@ -13,9 +13,8 @@ import { SparePartOptions } from "../../../component/mastersFilters/mastersSpare
 
 import mobile_filter from "../../../assets/mobile_filter.svg";
 import classes from "./masterSparesFilter.module.css";
-import { setVariantFilters } from "../../../store/mastersVariantFilterSlice";
-import { useDispatch } from "react-redux";
-import { onOpen } from "../../../store/variantModalSlice";
+
+
 import { useNavigate } from "react-router-dom";
 
 const overlayVariants = {
@@ -142,22 +141,8 @@ export const MasterSparesFilterPage = () => {
         break;
     }
   };
-  const dispatch = useDispatch();
+  
   const handleAdd = () => {
-    // dispatch(setVariantFilters({ category:"spares" }));
-    // dispatch(
-    //   onOpen({
-    //     action: "Add",
-    //     brand: null,
-    //     model: null,
-    //     ram: null,
-    //     rom: null,
-    //     color: null,
-    //     part_name: null,
-    //     price: null,
-    //     original_price: null,
-    //   })
-    // );
     navigate("/masters/spares/add")
   };
 
