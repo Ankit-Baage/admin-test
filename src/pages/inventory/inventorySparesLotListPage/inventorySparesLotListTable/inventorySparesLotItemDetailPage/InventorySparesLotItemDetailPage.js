@@ -9,6 +9,59 @@ import { LotDetailForm } from "../../../../../component/inventory/spares/lot/lot
 import { SunIcon, FireIcon } from "@heroicons/react/24/solid";
 import { toast } from "react-toastify";
 
+import {
+  XCircleIcon,
+  CheckCircleIcon,
+  ClockIcon,
+} from "@heroicons/react/24/solid";
+
+const statusConfig = {
+  0: {
+    label: "No Image",
+    bg: "#FDECEC",
+    color: "#E53935",
+    Icon: XCircleIcon,
+  },
+  1: {
+    label: "Image Exists",
+    bg: "#E6F7EF",
+    color: "#00A167",
+    Icon: CheckCircleIcon,
+  },
+  2: {
+    label: "Scanning",
+    bg: "#FFF4E5",
+    color: "#FAAD14",
+    Icon: ClockIcon,
+  },
+};
+
+const ImageStatusBadge = ({ status }) => {
+  const config = statusConfig[status] || statusConfig[0];
+  const { label, bg, color, Icon } = config;
+
+  return (
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "8px",
+        padding: "8px 14px",
+        borderRadius: "999px",
+        fontSize: "14px",
+        fontWeight: 500,
+        fontFamily: "Poppins, system-ui, -apple-system, BlinkMacSystemFont",
+        backgroundColor: bg,
+        color: color,
+        whiteSpace: "nowrap",
+      }}
+    >
+      <Icon style={{ width: 14, height: 14 }} />
+      {label}
+    </div>
+  );
+};
+
 export const InventorySparesLotItemDetailPage = () => {
   const { inventoryId, lotItemId } = useParams();
 
@@ -58,11 +111,15 @@ export const InventorySparesLotItemDetailPage = () => {
       <div className={classes.box__head}>
         <div className={classes.box__head__content}>
           <h1 className={classes.box__head__content__title}>
-            {`Inventory Id: ${inventoryId}`}
+            {`Seller ID: ${lotItemData?.seller_id}`}
           </h1>
           <h1 className={classes.box__head__content__title}>
-            {`Product Id: ${lotItemId}`}
+            {`Inventory ID: ${inventoryId}`}
           </h1>
+          <h1 className={classes.box__head__content__title}>
+            {`Product ID: ${lotItemId}`}
+          </h1>
+          <ImageStatusBadge status={lotItemData?.image_exist} />
         </div>
 
         {/* Hot Selling Toggle */}
@@ -71,8 +128,16 @@ export const InventorySparesLotItemDetailPage = () => {
           onClick={toggleHotSelling}
           title={isHotSelling ? "Hot Selling" : "Normal"}
         >
-          <div className={`${classes.toggleTrack} ${isHotSelling ? classes.hot : classes.normal}`}>
-            <div className={`${classes.toggleThumb} ${isHotSelling ? classes.right : classes.left}`}>
+          <div
+            className={`${classes.toggleTrack} ${
+              isHotSelling ? classes.hot : classes.normal
+            }`}
+          >
+            <div
+              className={`${classes.toggleThumb} ${
+                isHotSelling ? classes.right : classes.left
+              }`}
+            >
               {isHotSelling ? <FireIcon /> : <SunIcon />}
             </div>
           </div>

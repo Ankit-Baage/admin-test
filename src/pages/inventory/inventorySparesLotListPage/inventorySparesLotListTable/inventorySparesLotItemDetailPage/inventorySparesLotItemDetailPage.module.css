@@ -13,14 +13,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap:32px;
   border-bottom: 1px solid #e0e0e0;
   padding-bottom: 1rem;
 }
 
 .box__head__content {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  gap: 1rem;
+  flex-grow: 1;
+  align-items:center ;
+  justify-content: space-between;
 }
 
 .box__head__content__title {

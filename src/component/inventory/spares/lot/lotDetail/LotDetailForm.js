@@ -4,9 +4,9 @@ import { useForm } from "react-hook-form";
 import { FormInput } from "./formInput/FormInput";
 import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 
-import classes from "./lotDetailForm.module.css";
 import { DynamicStringList } from "./dynamicStringList/DynamicStringList";
 import { DynamicKeyValueList } from "./dynamicKeyValueList/DynamicKeyValueList";
+import classes from "./lotDetailForm.module.css";
 
 export const LotDetailForm = ({
   initialValues,
@@ -66,41 +66,6 @@ export const LotDetailForm = ({
       {/* =====================
           SELLER INFO
       ===================== */}
-      <div className={classes.section}>
-        <h3 className={classes.sectionTitle}>Product Identities</h3>
-        <div className={classes.grid}>
-          <FormInput
-            id="request_id"
-            label="Request ID"
-            register={register}
-            disabled
-            validation={{ required: true }}
-          />
-          <FormInput
-            id="id"
-            label="Product ID"
-            register={register}
-            disabled
-            validation={{ required: true }}
-          />
-        </div>
-        <div className={classes.grid}>
-          <FormInput
-            id="seller_id"
-            label="Seller ID"
-            register={register}
-            disabled
-            validation={{ required: true }}
-          />
-          <FormInput
-            id="color"
-            label="Color"
-            register={register}
-            disabled
-            validation={{ required: true }}
-          />
-        </div>
-      </div>
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Product Information</h3>
@@ -132,6 +97,13 @@ export const LotDetailForm = ({
           <FormInput
             id="part"
             label="Part"
+            register={register}
+            disabled
+            validation={{ required: true }}
+          />
+          <FormInput
+            id="color"
+            label="Color"
             register={register}
             disabled
             validation={{ required: true }}
