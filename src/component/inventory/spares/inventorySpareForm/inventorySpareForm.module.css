@@ -14,7 +14,7 @@
   padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
   box-shadow: 0px 3px 12px rgba(47, 53, 103, 0.1);
 }
 
@@ -31,16 +31,9 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 16px;
 }
 
-/* ---------- DOCUMENTS GRID ---------- */
-.documentsGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  width: 100%;
-}
 
 /* ---------- ACTION BUTTON AREA ---------- */
 .actions {
@@ -76,7 +69,7 @@
   transform: none;
 }
 
-.deleteBtn {
+.approveBtn {
   padding: 8px 16px;
   cursor: pointer;
   color: #ffffff;
@@ -90,18 +83,13 @@
   transition: background-color 0.25s ease, transform 0.15s ease;
 }
 
-.deleteBtn:hover:not(:disabled) {
+.approveBtn:hover:not(:disabled) {
   background-color: #ff6f3f;
   transform: translateY(-1px);
 }
 
 /* ---------- DYNAMIC SECTIONS CONTAINERS ---------- */
-.stringSections,
-.keyValueSections {
-  display: flex;
-  flex-direction: column; /* stacked on mobile */
-  gap: 12px;
-}
+
 
 /* ---------- LOADING ---------- */
 .loading {
@@ -131,7 +119,7 @@
 
   .section {
     padding: 18px;
-    gap: 12px;
+    gap: 16px;
   }
 
   .grid {

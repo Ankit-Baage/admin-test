@@ -1,0 +1,44 @@
+.box {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box__content {
+  width: 100%;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box__btn {
+  display: flex;
+  align-items: center;
+  column-gap: 6px;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #2f3567 0%, #5561a0 100%);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.3);
+}
+
+/* Optional hover effect */
+.box__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(47, 53, 103, 0.4);
+}
+
+
+
+
+.icon {
+  width: 24px;
+  cursor: pointer;
+}

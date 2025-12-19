@@ -1,0 +1,145 @@
+.box {
+  max-width: 1200px;
+  padding: 1.5rem 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.box__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 1rem;
+}
+
+.box__head__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.box__head__content__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  color: #2f3567;
+}
+
+/* Hot Selling Toggle */
+.hotSellingToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggleTrack {
+  width: 70px;
+  height: 32px;
+  border-radius: 16px;
+  background-color: #e0e0e0;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.toggleTrack.hot {
+  background-color: #FF6F3F;
+}
+
+.toggleTrack.normal {
+  background-color: #2f3567;;
+}
+
+.toggleThumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  
+  top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.3s;
+}
+
+.toggleThumb.left {
+  left: 2px;
+}
+
+.toggleThumb.right {
+  left: 40px;
+}
+
+.toggleThumb svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toggleLabel {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .box {
+    padding: 1rem;
+  }
+
+  .box__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+.toggleTrack {
+  width: 70px;
+  height: 32px;
+  border-radius: 16px;
+  background-color: #e0e0e0;
+  position: relative;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.toggleTrack.hot {
+  background-color: #FF6F3F;
+}
+
+.toggleTrack.normal {
+  background-color: #2f3567;
+}
+
+.toggleThumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  top: 2px;
+  transition: left 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggleThumb.left {
+  left: 2px;
+}
+
+.toggleThumb.right {
+  left: 40px;
+}
+
+.toggleThumb svg {
+  width: 16px;
+  height: 16px;
+}

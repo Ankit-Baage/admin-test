@@ -23,15 +23,17 @@ import retailerActionModalReducer from "./retailerActionModalSlice";
 import modalReducer from "./modalSlice";
 import orderIdReducer from "./orderIdSlice";
 import couponFilterReducer from "./couponFilterSlice";
-import productListReducer from "./productListFilterSlice"
+import productListReducer from "./productListFilterSlice";
 import masterSpareFilterreducer from "./master/masterSpareSlice";
-import inventorySpareFilterreducer from "./inventory/inventorySparesSlice"
+import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
+import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
 
 const appReducer = combineReducers({
   auth: authReducer,
   categoryFilter: categoryFilterReducer,
   masterSpareFilter: masterSpareFilterreducer,
   inventorySpareFilter: inventorySpareFilterreducer,
+  inventorySpareLotListFilter: inventorySpareLotListFilterReducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
   refundFilter: refundFilterReducer,

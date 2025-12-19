@@ -31,8 +31,7 @@ export const productListSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProductList: builder.query({
       query: ({ category, inventory_id, cursor = 0, filters = {} }) =>
-        buildQueryString(`${category}/inventory`, {
-          inventory_id,
+        buildQueryString(`/inventory/${category}/${inventory_id}`, {
           cursor,
           pagination: DEFAULT_PAGE_SIZE,
           ...filters,
@@ -89,8 +88,8 @@ export const productListSlice = apiSlice.injectEndpoints({
     }),
 
     getProductById: builder.query({
-      query: ({ category, request_id }) =>
-        `${category}/inventory/details?request_id=${request_id}`,
+      query: ({ category, inventory_id, request_id }) =>
+        `inventory/${category}/${inventory_id}/${request_id}`,
       transformResponse: (response) => response?.data ?? null,
       providesTags: (result, error, { request_id }) =>
         result ? [{ type: "Product", id: request_id }] : [],

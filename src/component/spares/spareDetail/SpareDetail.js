@@ -170,7 +170,7 @@ const validateImages = useCallback(async (images) => {
       <div className={classes.box__info__wrapper}>
         <div className={classes.box__productDetails}>
           <h2 className={classes.box__productDetails__head}>Product details</h2>
-          {spareData?.product_details.length > 0 ? (
+          {spareData?.product_details?.length > 0 ? (
             <div className={classes.box__productDetails__points}>
               {spareData?.product_details.map((detail, index) => (
                 <div className={classes.box__productDetails__point} key={index}>

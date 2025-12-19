@@ -35,6 +35,7 @@ import { InventoryOutlet } from "./pages/inventory/InventoryOutlet";
 import { InventorySparesListingPage } from "./pages/inventory/inventorySparesPage/inventorySparesListingPage/InventorySparesListingPage";
 import { InventorySparesOutlet } from "./pages/inventory/inventorySparesPage/InventorySparesOutlet";
 import { InventorySparesLotListPage } from "./pages/inventory/inventorySparesLotListPage/InventorySparesLotListPage";
+import { InventorySparesLotItemDetailPage } from "./pages/inventory/inventorySparesLotListPage/inventorySparesLotListTable/inventorySparesLotItemDetailPage/InventorySparesLotItemDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -118,7 +119,8 @@ const router = createBrowserRouter([
                 element: <InventorySparesOutlet />,
                 children: [
                   { index: true, element: <InventorySparesListingPage /> },
-                  {path:":spareId", element:<InventorySparesLotListPage/>}
+                  {path:":inventoryId", element:<InventorySparesLotListPage/>},
+                  {path:":inventoryId/:lotItemId", element:<InventorySparesLotItemDetailPage/>}
                 ],
               },
             ],

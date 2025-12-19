@@ -33,3 +33,35 @@ export const inventorySparesDownloadRequest = async ({ category, requestId }) =>
     throw error;
   }
 };
+
+
+export const inventorySparesDownloadFailedRequest = async ({ category, requestId }) => {
+  try {
+    const downloadUrl = `${URL}${category}/download_failed_images?request_id=${requestId}`;
+    console.log("URL:", downloadUrl);
+    const fileData = await inventorySparesDownloadFile(downloadUrl);
+
+    console.log("Downloaded file data:", fileData);
+
+    return fileData;
+  } catch (error) {
+    console.error("Error during download request:", error);
+    throw error;
+  }
+};
+
+
+export const inventorySparesRescanRequest = async ({ category, requestId }) => {
+  try {
+    const downloadUrl = `${URL}${category}/rescan?request_id=${requestId}`;
+    console.log("URL:", downloadUrl);
+    const fileData = await inventorySparesDownloadFile(downloadUrl);
+
+    console.log("Downloaded file data:", fileData);
+
+    return fileData;
+  } catch (error) {
+    console.error("Error during download request:", error);
+    throw error;
+  }
+};

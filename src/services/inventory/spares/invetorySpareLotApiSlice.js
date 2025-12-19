@@ -1,3 +1,4 @@
+// lotListApiSlice.js
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
 import { apiSlice } from "../../apiSlice";
 
@@ -6,31 +7,34 @@ const lotAdapter = createEntityAdapter({
   selectId: (lot) => lot.id,
 });
 
-/* ---------- Initial State Factory ---------- */
-const createInitialState = () => lotAdapter.getInitialState();
+const initialState = lotAdapter.getInitialState();
 
 /* ---------- API ---------- */
-export const lotListSlice = apiSlice.injectEndpoints({
+export const lotSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    getInventorySpareLotList: builder.query({
+    getInventorySpareLot: builder.query({
       query: ({ seller_id }) =>
         `inventory/spares/lots?seller_id=${seller_id}`,
+
       transformResponse: (response) =>
-        lotAdapter.setAll(createInitialState(), response.data || []),
+        lotAdapter.setAll(
+          { ...initialState }, // ✅ SAFE
+          response?.data ?? []
+        ),
     }),
   }),
 });
 
-export const { useGetInventorySpareLotListQuery } = lotListSlice;
+export const { useGetInventorySpareLotQuery } = lotSlice;
 
 /* ---------- Selector factory ---------- */
 export const makeSelectLotSelectors = (seller_id) => {
   const selectLotQueryResult =
-    lotListSlice.endpoints.getInventorySpareLotList.select({ seller_id });
+    lotSlice.endpoints.getInventorySpareLot.select({ seller_id });
 
   const selectLotData = createSelector(
-    selectLotQueryResult,
-    (result) => result?.data ?? createInitialState()
+    [selectLotQueryResult],
+    (result) => result?.data ?? initialState
   );
 
   return lotAdapter.getSelectors((state) => selectLotData(state));

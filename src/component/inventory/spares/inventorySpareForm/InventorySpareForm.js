@@ -63,7 +63,7 @@ export const InventorySpareForm = ({
         {/* APPROVE */}
         <button
           type="button"
-          className={classes.deleteBtn}
+          className={classes.approveBtn}
           disabled={isSubmitting}
           onClick={onApprove}
         >

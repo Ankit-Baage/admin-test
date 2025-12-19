@@ -14,6 +14,7 @@ import {
 import {
   makeSelectLotSelectors,
   useGetInventorySpareLotListQuery,
+  useGetInventorySpareLotQuery,
 } from "../../../../services/inventory/spares/invetorySpareLotApiSlice";
 
 import { Modal } from "../../../../component/inventory/spares/modal/Modal";
@@ -43,7 +44,7 @@ export const InventorySparesFilterPage = ({ filters }) => {
   const sellerList = useSelector(selectAllSellers);
 
   // 1️⃣ Fetch lots ONLY when seller is selected
-  useGetInventorySpareLotListQuery(
+  useGetInventorySpareLotQuery(
     selectedSellerId ? { seller_id: selectedSellerId } : skipToken
   );
 
@@ -165,20 +166,22 @@ export const InventorySparesFilterPage = ({ filters }) => {
           <div className={classes.sellerList}>
             <div className={classes.listHeader}>Select Seller</div>
 
-            {sellerList.map((seller) => (
-              <div
-                key={seller.id}
-                className={`${classes.chip} ${
-                  seller.id === selectedSellerId ? classes.active : ""
-                }`}
-                onClick={() => {
-                  setSelectedSellerId(seller.id);
-                  setSelectedLotId(null);
-                }}
-              >
-                {seller.label}
-              </div>
-            ))}
+            {sellerList
+              .filter((seller) => seller.id) // keeps only truthy ids (non-empty, non-null)
+              .map((seller) => (
+                <div
+                  key={seller.id}
+                  className={`${classes.chip} ${
+                    seller.id === selectedSellerId ? classes.active : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedSellerId(seller.id);
+                    setSelectedLotId(null);
+                  }}
+                >
+                  {seller.label}
+                </div>
+              ))}
           </div>
 
           {/* RIGHT: Lots */}
