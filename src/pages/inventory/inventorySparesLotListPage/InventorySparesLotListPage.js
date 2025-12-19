@@ -60,16 +60,7 @@ export const InventorySparesLotListPage = () => {
     dispatch(setInventorySpareLotListCursor(pagination.nextCursor));
   }, [dispatch, pagination]);
 
-  /* =====================
-     HANDLERS
-  ===================== */
-  const handleNavigateToLotDetail = useCallback(
-    (requestId) => {
-      navigate(`/inventory/spares/${requestId}`);
-    },
-    [navigate]
-  );
-
+const firstImageExist = tableData.length > 0 ? tableData[0].image_exist : null;
   /* =====================
      RENDER
   ===================== */
@@ -78,7 +69,7 @@ export const InventorySparesLotListPage = () => {
 
   return (
     <div className={classes.box}>
-      <InventorySparesLotListFilterPage inventoryId={inventoryId} />
+      <InventorySparesLotListFilterPage inventoryId={inventoryId} firstImageExist={firstImageExist}/>
 
       <InventorySparesLotListTablePage
         data={tableData}

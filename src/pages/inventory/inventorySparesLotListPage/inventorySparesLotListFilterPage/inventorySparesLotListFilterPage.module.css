@@ -40,5 +40,35 @@
 
 .icon {
   width: 24px;
-  cursor: pointer;
+  
+}
+
+/* ===========================
+   DISABLED STATE (FINAL)
+=========================== */
+
+.box__btn:disabled {
+  background: #e1e3ec; /* flat neutral gray */
+  color: #9da0b3;      /* muted text */
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+
+  /* CRITICAL */
+  transition: none;
+}
+
+/* Kill hover & active completely */
+.box__btn:disabled:hover,
+.box__btn:disabled:active {
+  background: #e1e3ec;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Icon should also look disabled */
+.box__btn:disabled .icon {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
