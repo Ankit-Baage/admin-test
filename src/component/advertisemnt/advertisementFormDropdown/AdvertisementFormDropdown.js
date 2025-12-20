@@ -10,6 +10,7 @@ export const AdvertisementFormDropdown = ({
   setValue,
   watch,
   disabled = false,
+  validation={}
 }) => {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -36,7 +37,7 @@ export const AdvertisementFormDropdown = ({
         onClick={() => !disabled && setOpen((p) => !p)}
       >
         {/* Hidden input used by RHF */}
-        <input type="hidden" {...register(id)} />
+        <input type="hidden" {...register(id, validation)} />
 
         <div className={classes.displayText}>
           {value ? options.find((o) => o.id === value)?.label : ""}

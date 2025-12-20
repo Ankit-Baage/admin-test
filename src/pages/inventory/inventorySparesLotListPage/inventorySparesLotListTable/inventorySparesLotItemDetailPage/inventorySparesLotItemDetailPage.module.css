@@ -1,3 +1,6 @@
+/* ========================
+   Container
+======================== */
 .box {
   max-width: 1200px;
   padding: 1.5rem 2rem;
@@ -13,7 +16,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap:32px;
+  gap: 32px;
   border-bottom: 1px solid #e0e0e0;
   padding-bottom: 1rem;
 }
@@ -22,7 +25,7 @@
   display: flex;
   gap: 1rem;
   flex-grow: 1;
-  align-items:center ;
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -33,65 +36,77 @@
   color: #2f3567;
 }
 
-/* Hot Selling Toggle */
+/* ========================
+   Hot Selling Toggle
+======================== */
 .hotSellingToggle {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   cursor: pointer;
   user-select: none;
 }
 
+/* Track */
 .toggleTrack {
   width: 70px;
   height: 32px;
   border-radius: 16px;
-  background-color: #e0e0e0;
   position: relative;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s ease;
 }
 
+/* HOT → Orange track */
 .toggleTrack.hot {
-  background-color: #FF6F3F;
+  background-color: #2f3567;
 }
 
+/* NORMAL → Grey track */
 .toggleTrack.normal {
-  background-color: #2f3567;;
+  background-color: #d1d5db;
 }
 
+/* Thumb base */
 .toggleThumb {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: #ffffff;
   position: absolute;
-  
   top: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: left 0.3s;
+  font-size: 15px;
+  transition: left 0.3s ease, background-color 0.3s ease, filter 0.3s ease;
 }
 
-.toggleThumb.left {
+/* Thumb positions */
+.left {
   left: 2px;
 }
 
-.toggleThumb.right {
+.right {
   left: 40px;
 }
 
-.toggleThumb svg {
-  width: 16px;
-  height: 16px;
+/* HOT → Blue thumb */
+.thumbHot {
+  background-color: #40478f; /* even lighter */
+  color: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(47, 53, 103, 0.35),
+    0 0 8px rgba(47, 53, 103, 0.25);
 }
 
-.toggleLabel {
-  font-weight: 500;
-  color: #333;
+/* NORMAL → Dark grey thumb + grey fire */
+.thumbNormal {
+  background-color: #9ca3af;
+  color: #6b7280;
+  filter: grayscale(100%) brightness(0.85);
 }
 
-/* Responsive */
+/* ========================
+   Responsive
+======================== */
 @media (max-width: 768px) {
   .box {
     padding: 1rem;
@@ -102,47 +117,4 @@
     align-items: flex-start;
     gap: 0.5rem;
   }
-}
-.toggleTrack {
-  width: 70px;
-  height: 32px;
-  border-radius: 16px;
-  background-color: #e0e0e0;
-  position: relative;
-  transition: background-color 0.3s;
-  cursor: pointer;
-}
-
-.toggleTrack.hot {
-  background-color: #FF6F3F;
-}
-
-.toggleTrack.normal {
-  background-color: #2f3567;
-}
-
-.toggleThumb {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  position: absolute;
-  top: 2px;
-  transition: left 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.toggleThumb.left {
-  left: 2px;
-}
-
-.toggleThumb.right {
-  left: 40px;
-}
-
-.toggleThumb svg {
-  width: 16px;
-  height: 16px;
 }

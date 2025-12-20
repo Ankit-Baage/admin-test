@@ -80,9 +80,9 @@ export const DynamicKeyValueList = ({
         ))}
       </div>
 
-      <button type="button" className={classes.addBtn} onClick={handleAdd}>
+      {/* <button type="button" className={classes.addBtn} onClick={handleAdd}>
         Add More
-      </button>
+      </button> */}
     </div>
   );
 };

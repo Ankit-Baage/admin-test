@@ -209,7 +209,7 @@ export const LotDetailForm = ({
       {/* =====================
           ACTIONS
       ===================== */}
-      <div className={classes.actions}>
+      {/* <div className={classes.actions}>
         <button
           type="button"
           className={classes.approveBtn}
@@ -226,7 +226,7 @@ export const LotDetailForm = ({
         >
           {isSubmitting ? "Rejecting..." : "Reject"}
         </button>
-      </div>
+      </div> */}
     </form>
   );
 };

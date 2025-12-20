@@ -17,7 +17,7 @@ export const FormInput = ({
           type={type}
           disabled={disabled}
           className={`${classes.input} ${disabled ? classes.disabled : ""}`}
-          {...(register ? register(id, validation) : {})}
+          {...register(id, validation)} // ✅ ALWAYS function
           placeholder=" "
         />
         <label htmlFor={id} className={classes.floatingLabel}>

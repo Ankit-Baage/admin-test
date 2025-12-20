@@ -134,11 +134,12 @@ export const InventorySparesLotItemDetailPage = () => {
             }`}
           >
             <div
-              className={`${classes.toggleThumb} ${
-                isHotSelling ? classes.right : classes.left
-              }`}
+              className={`${classes.toggleThumb}
+    ${isHotSelling ? classes.right : classes.left}
+    ${isHotSelling ? classes.thumbHot : classes.thumbNormal}
+  `}
             >
-              {isHotSelling ? <FireIcon /> : <SunIcon />}
+              🔥
             </div>
           </div>
         </div>

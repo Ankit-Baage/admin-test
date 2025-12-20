@@ -172,12 +172,12 @@ export default function SmartImageUploader({ fieldName, control, setValue, disab
           );
         })}
 
-        {!disabled && (
+        {/* {!disabled && (
           <div className={styles.addCard} onClick={() => openFilePicker()}>
             <PlusIcon />
             <span>Add Image</span>
           </div>
-        )}
+        )} */}
       </div>
 
       <div className={styles.footer}>

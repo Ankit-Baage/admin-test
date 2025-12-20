@@ -1,5 +1,5 @@
 import React from "react";
-import classes from "./formCheckBoxChip.module.css"
+import classes from "./formCheckBoxChip.module.css";
 
 export const FormCheckboxChips = ({
   id,
@@ -9,25 +9,27 @@ export const FormCheckboxChips = ({
   watch,
   setValue,
   disabled,
+  validation = {},
 }) => {
-  // Get the current value from React Hook Form
-  const value = watch(id); // <-- use watch
+  const value = watch(id);
 
   const handleClick = (opt) => {
     if (disabled) return;
-    // toggle value
-    setValue(id, value === opt.id ? "" : opt.id);
+    setValue(id, value === opt.id ? "" : opt.id, {
+      shouldValidate: true,
+    });
   };
 
   return (
     <div className={classes.container}>
-      {label && <span className={classes.label}>{label}:</span>}
+      {label && <span className={classes.label}>{label}</span>}
+
       <div className={classes.chipsWrapper}>
         {options.map((opt) => (
           <span
             key={opt.id}
-            className={`${classes.chip} ${value === opt.id ? classes.active : ""} ${
-              disabled ? classes.disabled : ""
+            className={`${classes.chip} ${
+              value === opt.id ? classes.active : ""
             }`}
             onClick={() => handleClick(opt)}
           >
@@ -35,7 +37,10 @@ export const FormCheckboxChips = ({
           </span>
         ))}
       </div>
-      <input type="hidden" {...register(id)} /> {/* still needed */}
+
+      {/* ✅ RHF validation lives here */}
+      <input type="hidden" {...register(id, validation)} />
     </div>
   );
 };
+

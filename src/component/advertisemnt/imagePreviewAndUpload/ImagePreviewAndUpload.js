@@ -14,6 +14,9 @@ export const ImagePreviewAndUpload = ({
   extraParams = {},
   disabled,
   handleConfirm,
+  register,
+  setValue,
+  validation = {}, // validation rules from RHF
 }) => {
   const [imageSrc, setImageSrc] = useState(dummyImage);
   const [fileName, setFileName] = useState("");
@@ -23,8 +26,7 @@ export const ImagePreviewAndUpload = ({
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDummy, setIsDummy] = useState(true);
 
-  const MIN_SIZE = 500; // 👈 requirement
-
+  const MIN_SIZE = 500; // requirement
   const isTooSmall =
     !isDummy && (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
 
@@ -78,6 +80,8 @@ export const ImagePreviewAndUpload = ({
         setFileName(uploadedUrl.split("/").pop());
         setIsChanged(false);
 
+        // Update RHF value
+        if (setValue) setValue(id, uploadedUrl, { shouldValidate: true });
         if (handleConfirm) handleConfirm(id, uploadedUrl);
       } else {
         console.error("Upload failed:", response);
@@ -91,84 +95,85 @@ export const ImagePreviewAndUpload = ({
 
   return (
     <div className={classes.wrapper}>
-      <div className={classes.uploadArea}>
-        <label htmlFor={`upload-${id}`} className={classes.browseButton}>
-          {fileName || "📂 Browse File"}
-          <input
-            type="file"
-            id={`upload-${id}`}
-            onChange={handleFileSelect}
-            disabled={disabled}
-            className={classes.fileInput}
-          />
-        </label>
+  <div className={classes.uploadArea}>
+    <label htmlFor={`upload-${id}`} className={classes.browseButton}>
+      {fileName || label || "📂 Browse File"}
+      <input
+        type="file"
+        id={`upload-${id}`}
+        onChange={handleFileSelect}
+        disabled={disabled}
+        className={classes.fileInput}
+      />
+    </label>
 
-        <div className={classes.preview}>
-          <div className={classes.preview__box}>
-            <img
-              src={imageSrc}
-              alt="Preview"
-              className={classes.previewImg}
-              onLoad={(e) => {
-                if (!isDummy) {
-                  setDimensions({
-                    width: e.target.naturalWidth,
-                    height: e.target.naturalHeight,
-                  });
-                }
-              }}
-              onError={() => {
-                if (!isDummy) {
-                  setImageSrc(dummyImage);
-                  setIsDummy(true);
-                  setDimensions({ width: 0, height: 0 });
-                }
-              }}
-            />
-          </div>
+    {/* Hidden input for RHF validation */}
+    {register && (
+      <input
+        type="hidden"
+        {...register(id, {
+          ...validation,
+          validate: (val) => {
+            if (!val || val === dummyImage) return "Image is required";
+            if (isTooSmall) return "Image dimensions are too small";
+            return true;
+          },
+        })}
+      />
+    )}
 
-          {!isDummy && (
-            <div className={classes.fileDetails}>
-              <span
-                className={`${classes.fileName} ${
-                  dimensions.width < MIN_SIZE ? classes.warn : ""
-                }`}
-              >
-                Width: {dimensions.width}px
-              </span>
-
-              <span
-                className={`${classes.fileName} ${
-                  dimensions.height < MIN_SIZE ? classes.warn : ""
-                }`}
-              >
-                Height: {dimensions.height}px
-              </span>
-            </div>
-          )}
-
-          {/* validation message */}
-          {isTooSmall && (
-            <div className={classes.errorMessage}>
-              {dimensions.width < MIN_SIZE &&
-                `Width should be at least ${MIN_SIZE}px. `}
-              {dimensions.height < MIN_SIZE &&
-                `Height should be at least ${MIN_SIZE}px.`}
-            </div>
-          )}
-
-          {/* show confirm button only if not small */}
-          {isChanged && !isTooSmall && (
-            <button
-              className={classes.confirmBtn}
-              onClick={handleUpload}
-              disabled={isUploading}
-            >
-              {isUploading ? "Uploading..." : "Confirm & Upload"}
-            </button>
-          )}
-        </div>
+    <div
+      className={`${classes.preview} ${
+        (isTooSmall || (!selectedFile && imageSrc === dummyImage)) ? classes.warnBorder : ""
+      }`}
+    >
+      <div className={classes.preview__box}>
+        <img
+          src={imageSrc}
+          alt="Preview"
+          className={classes.previewImg}
+          onLoad={(e) => {
+            setDimensions({
+              width: e.target.naturalWidth,
+              height: e.target.naturalHeight,
+            });
+          }}
+          onError={() => {
+            // Image corrupted → show dummy and mark as invalid
+            setImageSrc(dummyImage);
+            setIsDummy(true);
+            setDimensions({ width: 0, height: 0 });
+          }}
+        />
       </div>
+
+      {/* Validation / error messages */}
+      {imageSrc === dummyImage && selectedFile && (
+        <div className={classes.errorMessage}>Image is not valid</div>
+      )}
+
+      {isTooSmall && (
+        <div className={classes.errorMessage}>
+          {dimensions.width < MIN_SIZE &&
+            `Width should be at least ${MIN_SIZE}px. `}
+          {dimensions.height < MIN_SIZE &&
+            `Height should be at least ${MIN_SIZE}px.`}
+        </div>
+      )}
+
+      {/* Show confirm button only if image is selected and valid */}
+      {isChanged && !isTooSmall && imageSrc !== dummyImage && (
+        <button
+          className={classes.confirmBtn}
+          onClick={handleUpload}
+          disabled={isUploading}
+        >
+          {isUploading ? "Uploading..." : "Confirm & Upload"}
+        </button>
+      )}
     </div>
+  </div>
+</div>
+
   );
 };
