@@ -1,15 +1,16 @@
+/* ===================== Wrapper ===================== */
 .wrapper {
   width: 100%;
   font-family: "Poppins", sans-serif;
   position: relative;
 }
 
-/* MAIN BOX */
+/* ===================== Dropdown Box ===================== */
 .dropdownBox {
   position: relative;
   width: 100%;
-  padding: 14px 12px 10px;
-  border: 1px solid #9b9b9b;
+  padding: 14px 28px 10px 10px;
+  border: 1px solid #9b9b9b; /* default gray */
   border-radius: 6px;
   font-size: 14px;
   background: #ffffff;
@@ -19,21 +20,33 @@
 }
 
 .dropdownBox:hover {
-  border-color: #2f3567; /* soft admin blue */
+  border-color: #2f3567;
 }
 
-/* DISABLED */
-.disabled {
+/* Selected (value present) */
+.dropdownBox.selected {
+  border-color: #2f3567;
+}
+
+/* Error */
+.dropdownBox.error {
+  border-color: #ff6f3f;
+}
+
+/* Disabled */
+.dropdownBox.disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
 
+/* ===================== Display Text ===================== */
 .displayText {
   height: 20px;
   line-height: 20px;
+  color: #2f3567;
 }
 
-/* FLOATING LABEL */
+/* ===================== Floating Label ===================== */
 .floatingLabel {
   position: absolute;
   left: 12px;
@@ -41,34 +54,78 @@
   transform: translateY(-50%);
   padding: 0 4px;
   font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
-  color: #9b9b9b;
+  color: #9b9b9b; /* default */
   background: #ffffff;
- 
   pointer-events: none;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
+/* Active (value or open) */
 .labelActive {
   top: 0px;
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 600;
-  color: #7a7a7a;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2f3567;
 }
 
-/* DROPDOWN ARROW */
+/* Error label */
+.labelError {
+  color: #ff6f3f;
+}
+
+/* Required asterisk */
+.asterisk {
+  margin-left: 2px;
+  color: inherit; /* follows label color */
+}
+
+/* ===================== Arrow ===================== */
 .arrow {
   position: absolute;
-  right: 12px;
+  right: 32px;
   top: 50%;
   transform: translateY(-50%);
- 
   font-size: 12px;
   pointer-events: none;
 }
 
-/* OPTIONS LIST */
+/* ===================== Error Icon ===================== */
+.errorIcon {
+  position: absolute;
+  right: 10px; /* before arrow */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff6f3f;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Tooltip */
+.errorIcon:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -28px;
+  right: 0;
+  background: #ff6f3f;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ===================== Options List ===================== */
 .optionsList {
   margin-top: 4px;
   border: 1px solid #c5c5c5;
@@ -83,7 +140,7 @@
   z-index: 10;
 }
 
-/* OPTION ITEM */
+/* Option */
 .option {
   padding: 10px 14px;
   font-size: 14px;
@@ -92,18 +149,16 @@
   transition: background 0.15s ease;
 }
 
-/* HOVER → #F5F6FA */
 .option:hover {
-  background-color: #F5F6FA;
+  background-color: #f5f6fa;
 }
 
-/* SELECTED OPTION → slightly darker for contrast */
 .selectedOption {
-  background-color: #E8ECF3;
+  background-color: #e8ecf3;
   font-weight: 600;
 }
 
-/* OPEN ANIMATION */
+/* ===================== Animation ===================== */
 @keyframes fadeIn {
   from {
     opacity: 0;

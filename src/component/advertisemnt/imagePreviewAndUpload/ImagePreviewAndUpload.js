@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import dummyImage from "../../../assets/dummyPreview.png";
 
 import { testUploadImageRequest } from "../../../http-request/testUploadRequest";
@@ -9,65 +9,97 @@ import classes from "./imagePreviewAndUpload.module.css";
 export const ImagePreviewAndUpload = ({
   id,
   url,
-  label,
+  label = "📂 Browse Image",
   uploadType,
   extraParams = {},
   disabled,
   handleConfirm,
   register,
   setValue,
-  validation = {}, // validation rules from RHF
+  validation = {},
 }) => {
   const [imageSrc, setImageSrc] = useState(dummyImage);
   const [fileName, setFileName] = useState("");
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [isChanged, setIsChanged] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
-  const [isDummy, setIsDummy] = useState(true);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isChanged, setIsChanged] = useState(false);
+  const [isLoadError, setIsLoadError] = useState(false);
 
-  const MIN_SIZE = 500; // requirement
+  const objectUrlRef = useRef(null);
+  const MIN_SIZE = 500;
+
+  const hasImage = Boolean(url); // Only uploaded URL counts
   const isTooSmall =
-    !isDummy && (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
+    dimensions.width > 0 &&
+    (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
+  const isValidImage = hasImage && !isTooSmall && !isLoadError;
 
+  const displaySrc = isLoadError ? dummyImage : imageSrc;
+
+  /* ---------- Sync external URL (edit mode) ---------- */
   useEffect(() => {
-    if (url) {
+    if (url && typeof url === "string") {
       setImageSrc(url);
-      setIsDummy(false);
+      setFileName(url.split("/").pop());
+      setSelectedFile(null);
+      setIsChanged(false);
+      setIsLoadError(false);
+      setDimensions({ width: 0, height: 0 });
     } else {
       setImageSrc(dummyImage);
-      setIsDummy(true);
+      setFileName("");
     }
   }, [url]);
 
-  const handleFileSelect = (event) => {
-    const file = event.target.files[0];
+  /* ---------- Cleanup object URL ---------- */
+  useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    };
+  }, []);
+
+  /* ---------- File Select ---------- */
+  const handleFileSelect = (e) => {
+    const file = e.target.files?.[0];
     if (!file) return;
 
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+
     const previewUrl = URL.createObjectURL(file);
+    objectUrlRef.current = previewUrl;
+
     setImageSrc(previewUrl);
     setFileName(file.name);
     setSelectedFile(file);
     setIsChanged(true);
-    setIsDummy(false);
+    setIsLoadError(false);
+    setDimensions({ width: 0, height: 0 });
+
+    // ❌ Do NOT set RHF value yet — only after upload
 
     const img = new Image();
     img.src = previewUrl;
+
     img.onload = () => setDimensions({ width: img.width, height: img.height });
+    img.onerror = () => {
+      setIsLoadError(true);
+      setDimensions({ width: 0, height: 0 });
+      setImageSrc(dummyImage);
+    };
   };
 
+  /* ---------- Upload ---------- */
   const handleUpload = async () => {
-    if (!selectedFile || isTooSmall) return;
+    if (!selectedFile || isTooSmall || isLoadError) return;
 
     try {
       setIsUploading(true);
-      let response;
 
-      if (uploadType === "test") {
-        response = await testUploadImageRequest(selectedFile, extraParams);
-      } else {
-        response = await uploadImageRequest(selectedFile);
-      }
+      const response =
+        uploadType === "test"
+          ? await testUploadImageRequest(selectedFile, extraParams)
+          : await uploadImageRequest(selectedFile);
 
       const uploadedUrl =
         response?.fileUrl ||
@@ -75,19 +107,17 @@ export const ImagePreviewAndUpload = ({
         response?.data?.url ||
         response?.url;
 
-      if (uploadedUrl) {
+      if (uploadedUrl && typeof uploadedUrl === "string") {
         setImageSrc(uploadedUrl);
         setFileName(uploadedUrl.split("/").pop());
         setIsChanged(false);
+        setSelectedFile(null);
+        setIsLoadError(false);
 
-        // Update RHF value
-        if (setValue) setValue(id, uploadedUrl, { shouldValidate: true });
-        if (handleConfirm) handleConfirm(id, uploadedUrl);
-      } else {
-        console.error("Upload failed:", response);
+        // ✅ Only now set RHF value to uploaded URL
+        setValue?.(id, uploadedUrl, { shouldValidate: true });
+        handleConfirm?.(id, uploadedUrl);
       }
-    } catch (err) {
-      console.error("Upload error:", err);
     } finally {
       setIsUploading(false);
     }
@@ -95,75 +125,87 @@ export const ImagePreviewAndUpload = ({
 
   return (
     <div className={classes.wrapper}>
-  <div className={classes.uploadArea}>
-    <label htmlFor={`upload-${id}`} className={classes.browseButton}>
-      {fileName || label || "📂 Browse File"}
-      <input
-        type="file"
-        id={`upload-${id}`}
-        onChange={handleFileSelect}
-        disabled={disabled}
-        className={classes.fileInput}
-      />
-    </label>
+      {/* Browse */}
+      <label
+        htmlFor={`upload-${id}`}
+        className={`${classes.browseButton} ${
+          isValidImage ? classes.browseValid : ""
+        } ${isTooSmall || isLoadError ? classes.browseError : ""}`}
+      >
+        {fileName || label}
+        <input
+          id={`upload-${id}`}
+          type="file"
+          disabled={disabled}
+          onChange={handleFileSelect}
+          className={classes.fileInput}
+        />
+      </label>
 
-    {/* Hidden input for RHF validation */}
-    {register && (
-      <input
-        type="hidden"
-        {...register(id, {
-          ...validation,
-          validate: (val) => {
-            if (!val || val === dummyImage) return "Image is required";
-            if (isTooSmall) return "Image dimensions are too small";
-            return true;
-          },
-        })}
-      />
-    )}
+      {/* RHF hidden input */}
+      {register && (
+        <input
+          type="hidden"
+          {...register(id, {
+            ...validation,
+            validate: () => {
+              if (!url || typeof url !== "string") return "Image is required";
+              if (isLoadError) return "Image is corrupt or not supported";
+              if (isTooSmall)
+                return `Minimum size: ${MIN_SIZE}px × ${MIN_SIZE}px`;
+              return true;
+            },
+          })}
+        />
+      )}
 
-    <div
-      className={`${classes.preview} ${
-        (isTooSmall || (!selectedFile && imageSrc === dummyImage)) ? classes.warnBorder : ""
-      }`}
-    >
-      <div className={classes.preview__box}>
+      {/* Preview */}
+      <div
+        className={`${classes.preview} ${
+          isTooSmall || isLoadError ? classes.warnBorder : ""
+        }`}
+      >
         <img
-          src={imageSrc}
+          src={displaySrc}
           alt="Preview"
           className={classes.previewImg}
-          onLoad={(e) => {
-            setDimensions({
-              width: e.target.naturalWidth,
-              height: e.target.naturalHeight,
-            });
-          }}
           onError={() => {
-            // Image corrupted → show dummy and mark as invalid
+            setIsLoadError(true);
             setImageSrc(dummyImage);
-            setIsDummy(true);
-            setDimensions({ width: 0, height: 0 });
           }}
         />
       </div>
 
-      {/* Validation / error messages */}
-      {imageSrc === dummyImage && selectedFile && (
-        <div className={classes.errorMessage}>Image is not valid</div>
-      )}
-
-      {isTooSmall && (
-        <div className={classes.errorMessage}>
-          {dimensions.width < MIN_SIZE &&
-            `Width should be at least ${MIN_SIZE}px. `}
-          {dimensions.height < MIN_SIZE &&
-            `Height should be at least ${MIN_SIZE}px.`}
+      {/* Dimensions */}
+      {dimensions.width > 0 && (
+        <div
+          className={`${classes.dimensionText} ${
+            isTooSmall ? classes.dimensionError : classes.dimensionValid
+          }`}
+        >
+          Dimensions: {dimensions.width}px × {dimensions.height}px
         </div>
       )}
 
-      {/* Show confirm button only if image is selected and valid */}
-      {isChanged && !isTooSmall && imageSrc !== dummyImage && (
+      {/* Messages */}
+      {!hasImage && (
+        <div className={classes.helperText}>No image selected</div>
+      )}
+      {isLoadError && (
+        <div className={classes.errorMessage}>
+          Image is corrupt or not supported
+        </div>
+      )}
+      {hasImage && isTooSmall && (
+        <div className={classes.errorMessage}>
+          Minimum size: {MIN_SIZE}px × {MIN_SIZE}px
+        </div>
+      )}
+
+      {/* Confirm */}
+      {isChanged && !isLoadError && !isTooSmall && (
         <button
+          type="button"
           className={classes.confirmBtn}
           onClick={handleUpload}
           disabled={isUploading}
@@ -172,8 +214,5 @@ export const ImagePreviewAndUpload = ({
         </button>
       )}
     </div>
-  </div>
-</div>
-
   );
 };

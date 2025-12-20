@@ -26,9 +26,8 @@ export const AdvertisementForm = ({
     handleSubmit,
     reset,
     watch,
-    control,
     setValue,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm({
     defaultValues: initialValues,
     mode: "onChange",
@@ -46,20 +45,20 @@ export const AdvertisementForm = ({
       {/* -------------------- BASIC INFO -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Advertisement Information</h3>
+
         <div className={classes.grid}>
           <FormInput id="sequence" label="Sequence" register={register} />
-          <FormInput
-            id="navigate_to_page"
-            label="Navigate To Page"
-            register={register}
-          />
+          <FormInput id="navigate_to_page" label="Navigate To Page" register={register} />
           <FormInput id="tag" label="Tag" register={register} />
           <FormInput id="params" label="Params" register={register} />
+
           <FormInput
             id="alt"
             label="Alt Text"
             register={register}
             validation={{ required: "Alt Text is required" }}
+            error={errors.alt?.message}
+            required
           />
 
           <FormCheckboxChips
@@ -71,11 +70,9 @@ export const AdvertisementForm = ({
             ]}
             watch={watch}
             setValue={setValue}
-             register={register}
-          />
-          <input
-            type="hidden"
-            {...register("media_type", { required: "Media type is required" })}
+            register={register}
+            validation={{ required: "Media type is required" }}
+            error={errors.media_type?.message}
           />
 
           <AdvertisementFormDropdown
@@ -85,10 +82,9 @@ export const AdvertisementForm = ({
             watch={watch}
             setValue={setValue}
             register={register}
-          />
-          <input
-            type="hidden"
-            {...register("category", { required: "Category is required" })}
+            validation={{ required: "Category is required" }}
+            error={errors.category?.message}
+            required
           />
 
           <AdvertisementFormDropdown
@@ -98,10 +94,9 @@ export const AdvertisementForm = ({
             watch={watch}
             setValue={setValue}
             register={register}
-          />
-          <input
-            type="hidden"
-            {...register("page", { required: "Page is required" })}
+            validation={{ required: "Page is required" }}
+            error={errors.page?.message}
+            required
           />
         </div>
       </div>
@@ -109,27 +104,27 @@ export const AdvertisementForm = ({
       {/* -------------------- IMAGES -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Small Screen Image</h3>
+
         <ImagePreviewAndUpload
           id="url"
           url={smallScreenUrl}
           register={register}
-          handleConfirm={(id, value) =>
-            setValue(id, value, { shouldValidate: true })
-          }
-           validation={{ required: "Small screen image is required" }}
+          setValue={setValue}
+          validation={{ required: "Small screen image is required" }}
+          error={errors.url?.message}
         />
       </div>
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Large Screen Image</h3>
+
         <ImagePreviewAndUpload
           id="url_2"
           url={largeScreenUrl}
           register={register}
-          handleConfirm={(id, value) =>
-            setValue(id, value, { shouldValidate: true })
-          }
-           validation={{ required: "Large screen image is required" }}
+          setValue={setValue}
+          validation={{ required: "Large screen image is required" }}
+          error={errors.url_2?.message}
         />
       </div>
 

@@ -1,123 +1,99 @@
 .wrapper {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   font-family: "Poppins", sans-serif;
 }
 
-.label {
-  font-family: "Poppins", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  color: #2f3567;
-}
-
-.uploadArea {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
+/* ---------- Browse ---------- */
 .browseButton {
   display: inline-block;
-  padding: 10px 16px;
-  background-color: #ff6f3f;
-  color: #fff;
-  font-weight: 500;
+  width: 100%;
+  padding: 14px;
   border-radius: 6px;
   cursor: pointer;
   text-align: center;
-  transition: background-color 0.2s ease;
+  font-weight: 500;
+  background: #f1f1f1;
+  color: #7a7a7a;
+  transition: all 0.25s ease;
 }
 
-.browseButton:hover {
-  background-color: #e85f32;
+/* ✅ VALID → Bluish background */
+.browseValid {
+  background: #2f3567;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ❌ ERROR → Orangish background */
+.browseError {
+  background: #ff6f3f;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .fileInput {
   display: none;
 }
 
+/* ---------- Preview ---------- */
 .preview {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border: 1px solid #2f3567;
-  border-radius: 8px;
-  padding: 12px;
-  align-items: center;
-}
-
-.preview__box {
-  width: 100%;
-  aspect-ratio: 3 / 1;      /* FIX */
-  background-color: #f5f5f5;
+  margin-top: 10px;
+  border: 1px solid #dcdcdc;
   border-radius: 6px;
-  overflow: hidden;
-  padding: 12px
+  padding: 6px;
 }
-
-/* @media (min-width: 1024px) {
-  .preview__box {
-    aspect-ratio: 3 / 2;
-  }
-} */
-
 
 .previewImg {
   width: 100%;
-  height: 100%;
-  object-fit: contain;      /* FIX */
+  max-height: 200px;
+  object-fit: contain;
 }
 
-
-.fileDetails {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-  color: #555;
-}
-
-.fileName {
+/* ---------- Dimensions ---------- */
+.dimensionText {
+  margin-top: 6px;
+  font-size: 13px;
   font-weight: 500;
 }
 
-.fileDimensions {
-  font-size: 11px;
-  color: #888;
+.dimensionValid {
+  color: #2f3567;
 }
 
-.confirmBtn {
-  padding: 8px 16px;
-  font-size: 14px;
-  color: #fff;
-  background-color: #2f3567;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+.dimensionError {
+  color: #ff6f3f;
 }
 
-.confirmBtn:hover {
-  background-color: #444a90;
-}
-
-.confirmBtn:disabled {
-  background-color: #999;
-  cursor: not-allowed;
-}
-.warn {
-  color: orange;
-  font-weight: 600;
+/* ---------- Errors ---------- */
+.warnBorder {
+  border-color: #ff6f3f;
 }
 
 .errorMessage {
-  color: #ff4d4f;
   margin-top: 6px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  color: #ff6f3f;
 }
 
+.helperText {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #9b9b9b;
+}
 
+/* ---------- Confirm ---------- */
+.confirmBtn {
+  margin-top: 10px;
+  background: #2f3567;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.confirmBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
