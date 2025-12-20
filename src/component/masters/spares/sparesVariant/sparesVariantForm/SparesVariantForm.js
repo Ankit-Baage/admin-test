@@ -2,10 +2,12 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import classes from "./sparesVariantForm.module.css";
 import { FormInput } from "../formInput/FormInput";
-import { ImagePreviewAndUpload } from "../imagePreviewAndUpload/ImagePreviewAndUpload";
+
+
+import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 import { DynamicStringList } from "../dynamicStringList/DynamicStringList";
 import { DynamicKeyValueList } from "../dynamicKeyValueList/DynamicKeyValueList";
-import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
+import { ImagePreviewAndUpload } from "../imagePreviewAndUpload/ImagePreviewAndUpload";
 
 export const SparesVariantForm = ({
   initialValues,
@@ -15,8 +17,17 @@ export const SparesVariantForm = ({
   isSubmitting,
   isDeleting,
 }) => {
-  const { register, handleSubmit, reset, watch, control, setValue } = useForm({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    control,
+    setValue,
+    formState: { isValid, errors },
+  } = useForm({
     defaultValues: initialValues,
+    mode: "onChange",
   });
 
   useEffect(() => {
@@ -30,23 +41,54 @@ export const SparesVariantForm = ({
       {/* -------------------- VARIANT BASIC INFO -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Variant Information</h3>
-
         <div className={classes.grid}>
-          <FormInput id="brand" label="Brand" type="text" register={register} />
-          <FormInput id="model" label="Model" type="text" register={register} />
-          <FormInput id="color" label="Color" type="text" register={register} />
+          <FormInput
+            id="brand"
+            label="Brand"
+            register={register}
+            required={true}
+            validation={{ required: "Brand is required" }}
+            error={errors.brand?.message}
+          />
+          <FormInput
+            id="model"
+            label="Model"
+            register={register}
+            required={true}
+            validation={{ required: "Model is required" }}
+            error={errors.model?.message}
+          />
+          <FormInput
+            id="color"
+            label="Color"
+            register={register}
+            required={true}
+            validation={{ required: "Color is required" }}
+            error={errors.color?.message}
+          />
           <FormInput
             id="part_name"
             label="Part Name"
-            type="text"
             register={register}
+            required={true}
+            validation={{ required: "Part Name is required" }}
+            error={errors.part_name?.message}
           />
-          <FormInput id="price" label="Price" type="text" register={register} />
+          <FormInput
+            id="price"
+            label="Price"
+            register={register}
+            required={true}
+            validation={{ required: "Price is required" }}
+            error={errors.price?.message}
+          />
           <FormInput
             id="original_price"
             label="Original Price"
-            type="text"
             register={register}
+            required={true}
+            validation={{ required: "Original Price is required" }}
+            error={errors.original_price?.message}
           />
         </div>
       </div>
@@ -54,34 +96,22 @@ export const SparesVariantForm = ({
       {/* -------------------- SPARE IMAGE -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Spare Image</h3>
-
         <ImagePreviewAndUpload
           id="spare_image"
           url={spareImageUrl}
-          handleConfirm={setValue}
+          register={register}
+          setValue={setValue}
           uploadType="test"
           extraParams={{
             brand_name: initialValues.brand,
             model_name: initialValues.model,
             part_name: initialValues.part_name,
             color_name: initialValues.color,
-            no: "1", // or some other variable
+            no: "1",
           }}
+          validation={{ required: "Image is required" }}
+          error={errors.spare_image?.message}
         />
-        {/* <SmartImageUploader
-          fieldName="spare_images"
-          control={control}
-          setValue={setValue}
-          minSize={600}
-          uploadType="default"
-          extraParams={{
-            brand_name: "Apple",
-            model_name: "iPhone 14",
-            part_name: "Display",
-            color_name: "Black",
-            no: "123",
-          }}
-        /> */}
       </div>
 
       {/* -------------------- STRING LISTS -------------------- */}
@@ -93,6 +123,8 @@ export const SparesVariantForm = ({
           setValue={setValue}
           fieldName="about_this_item"
           control={control}
+          required={true}
+          errors={errors.about_this_item}
         />
       </div>
 
@@ -104,6 +136,8 @@ export const SparesVariantForm = ({
           setValue={setValue}
           fieldName="product_details"
           control={control}
+          required={true}
+          errors={errors.product_details}
         />
       </div>
 
@@ -116,6 +150,8 @@ export const SparesVariantForm = ({
           setValue={setValue}
           fieldName="specifications"
           control={control}
+          required={true}
+          errors={errors.specifications}
         />
       </div>
 
@@ -127,6 +163,8 @@ export const SparesVariantForm = ({
           setValue={setValue}
           fieldName="FAQs"
           control={control}
+          required={true}
+          errors={errors.FAQs}
         />
       </div>
 
@@ -146,7 +184,7 @@ export const SparesVariantForm = ({
         <button
           className={classes.submitBtn}
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || !isValid}
         >
           {isSubmitting
             ? isEditMode

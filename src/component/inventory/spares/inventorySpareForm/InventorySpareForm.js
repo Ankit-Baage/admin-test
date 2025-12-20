@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { FormInput } from "../formInput/FormInput";
-import { FormTextArea } from "../../../dynamicForm/formTextArea/FormTextArea";
+
 import classes from "./inventorySpareForm.module.css";
+import { FormInput } from "../formInput/FormInput";
+import { FormTextarea } from "../formTextarea/FormTextarea";
 
 export const InventorySpareForm = ({
   initialValues,
@@ -50,7 +51,7 @@ export const InventorySpareForm = ({
           />
         </div>
 
-        <FormTextArea
+        <FormTextarea
           id="remarks"
           label="Remarks"
           // placeholder="Remarks"

@@ -1,3 +1,4 @@
+/* ===================== Wrapper & Base ===================== */
 .wrapper {
   width: 100%;
   font-family: "Poppins", sans-serif;
@@ -8,57 +9,76 @@
   width: 100%;
 }
 
+/* ===================== Input ===================== */
 .input {
   width: 100%;
-  padding: 14px 12px 10px;
-  border: 1px solid #9b9b9b;
+  padding: 14px 28px 10px 10px;
+  border: 1px solid #9b9b9b; /* default border */
   border-radius: 6px;
-  font-size: 14px;         /* Fixed font size */
-  line-height: 20px;       /* Fixed line-height */
-  font-weight: 400;        /* Normal weight */
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
   outline: none;
   background: #ffffff;
-  color: #2f3567;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: #2f3567; /* text always bluish */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
+
 .input:placeholder-shown {
-  border-color: #ff6f3f; /* orange */
+  border-color: #9b9b9b;
 }
 
+/* Focused input */
 .input:focus {
-  border-color: #ff6f3f;
+  border-color: #2f3567;
+  color: #2f3567;
 }
 
+/* Disabled input */
 .input:disabled {
   background: #ffffff;
   cursor: not-allowed;
   color: #9b9b9b;
 }
 
-/* Floating Label */
+/* Error state */
+.input.error {
+  border-color: #ff6f3f; /* only border orange */
+  color: #2f3567; /* text stays bluish */
+}
+
+/* ===================== Floating Label ===================== */
 .floatingLabel {
   position: absolute;
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
   padding: 0 4px;
-  font-size: 14px;        /* Fixed font size for inactive label */
-  line-height: 20px;      /* Fixed line-height */
-  font-weight: 600;       /* Bold for label */
-  color: #9b9b9b;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #9b9b9b; /* default label color */
   pointer-events: none;
   background: #ffffff;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* When input has value OR focus */
+/* Required asterisk */
+.asterisk {
+  margin-left: 2px;
+  color: inherit; /* inherits label color */
+}
+
+/* Floating label on focus or when input has value */
 .input:focus + .floatingLabel,
 .input:not(:placeholder-shown) + .floatingLabel {
   top: 0px;
-  font-size: 11px;        /* Slightly smaller when floating */
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
-  color: #9b9b9b;
+  color: #2f3567; /* focused label color */
 }
 
 /* Disabled label */
@@ -67,7 +87,45 @@
   background: #ffffff;
 }
 
-/* Optional: responsive tweaks for very small screens */
+/* Error label */
+.input.error + .floatingLabel {
+  color: #ff6f3f; /* label orange on error */
+}
+
+/* ===================== Error Icon ===================== */
+.errorIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff6f3f;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* Icon size */
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Tooltip on hover */
+.errorIcon:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -28px;
+  right: 0;
+  background: #ff6f3f;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ===================== Responsive ===================== */
 @media (max-width: 480px) {
   .input {
     padding: 12px 10px 8px;
@@ -82,7 +140,7 @@
 
   .input:focus + .floatingLabel,
   .input:not(:placeholder-shown) + .floatingLabel {
-    font-size: 11px;
-    line-height: 16px;
+    font-size: 14px;
+    line-height: 20px;
   }
 }

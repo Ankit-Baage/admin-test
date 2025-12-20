@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
-import { FormInput } from "./formInput/FormInput";
 import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 
 import { DynamicStringList } from "./dynamicStringList/DynamicStringList";
 import { DynamicKeyValueList } from "./dynamicKeyValueList/DynamicKeyValueList";
 import classes from "./lotDetailForm.module.css";
+import { FormInput } from "../../formInput/FormInput";
 
 export const LotDetailForm = ({
   initialValues,
@@ -33,7 +33,7 @@ export const LotDetailForm = ({
     control,
     setValue,
     watch,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm({
     defaultValues: normalizedInitialValues,
     mode: "onChange",
@@ -42,8 +42,6 @@ export const LotDetailForm = ({
   useEffect(() => {
     reset(normalizedInitialValues);
   }, [normalizedInitialValues, reset]);
-
-  console.log(initialValues);
 
   /* =====================
      SUBMIT → API SHAPE
@@ -66,7 +64,6 @@ export const LotDetailForm = ({
       {/* =====================
           SELLER INFO
       ===================== */}
-
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Product Information</h3>
         <div className={classes.grid}>
@@ -74,15 +71,19 @@ export const LotDetailForm = ({
             id="part_name"
             label="Part Name"
             register={register}
+            required={true}
             disabled
-            validation={{ required: true }}
+            validation={{ required: "Part Name is required" }}
+            error={errors.part_name?.message}
           />
           <FormInput
             id="brand"
             label="Brand"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.brand?.message}
           />
         </div>
         <div className={classes.grid}>
@@ -90,23 +91,28 @@ export const LotDetailForm = ({
             id="model"
             label="Model"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.model?.message}
           />
-
           <FormInput
             id="part"
             label="Part"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.part?.message}
           />
           <FormInput
             id="color"
             label="Color"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.color?.message}
           />
         </div>
       </div>
@@ -118,15 +124,19 @@ export const LotDetailForm = ({
             id="original_price"
             label="Original Price"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.original_price?.message}
           />
           <FormInput
             id="discounted_price"
             label="Discounted Price"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.discounted_price?.message}
           />
         </div>
         <div className={classes.grid}>
@@ -134,16 +144,19 @@ export const LotDetailForm = ({
             id="discount_percentage"
             label="Discount Percentage"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.discount_percentage?.message}
           />
-
           <FormInput
             id="quantity"
             label="Quantity"
             register={register}
+            required={true}
             disabled
             validation={{ required: true }}
+            error={errors.quantity?.message}
           />
         </div>
       </div>
@@ -153,7 +166,6 @@ export const LotDetailForm = ({
       ===================== */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Images</h3>
-
         <SmartImageUploader
           fieldName="images"
           control={control}
@@ -167,8 +179,11 @@ export const LotDetailForm = ({
           register={register}
           watch={watch}
           setValue={setValue}
+          required={true}
           fieldName="about_this_item"
           control={control}
+          disabled={true}
+          errors={errors.about_this_item}
         />
       </div>
 
@@ -176,10 +191,13 @@ export const LotDetailForm = ({
         <h3 className={classes.sectionTitle}>Product Details</h3>
         <DynamicStringList
           register={register}
+          required={true}
           watch={watch}
           setValue={setValue}
           fieldName="product_details"
           control={control}
+          disabled={true}
+          errors={errors.product_details}
         />
       </div>
 
@@ -188,10 +206,13 @@ export const LotDetailForm = ({
         <h3 className={classes.sectionTitle}>Specifications</h3>
         <DynamicKeyValueList
           register={register}
+          required={true}
           watch={watch}
           setValue={setValue}
           fieldName="specifications"
           control={control}
+          disabled={true}
+          errors={errors.specifications}
         />
       </div>
 
@@ -199,10 +220,13 @@ export const LotDetailForm = ({
         <h3 className={classes.sectionTitle}>FAQs</h3>
         <DynamicKeyValueList
           register={register}
+          required={true}
           watch={watch}
           setValue={setValue}
           fieldName="FAQs"
           control={control}
+          disabled={true}
+          errors={errors.FAQs}
         />
       </div>
 
