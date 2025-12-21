@@ -8,7 +8,7 @@ import { ActionModal } from "./component/actionModal/ActionModal";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 import PriorityModal from "./component/priorityModal/PriorityModal";
-import { AdvertisementActionModal } from "./component/advertisementActionModal/AdvertisementActionModal";
+
 import { MediaPreview } from "./component/mediaPreview/MediaPreview";
 import "./index.css";
 import { MastersVrpActionModal } from "./component/mastersActionModal/MastersVrpActionModal";
@@ -27,7 +27,7 @@ root.render(
       <OrderActionModal />
       <PriorityModal />
       <ActionModal />
-      <AdvertisementActionModal />
+     
       <MediaPreview />
       <MastersVrpActionModal />
       <VariantModal />

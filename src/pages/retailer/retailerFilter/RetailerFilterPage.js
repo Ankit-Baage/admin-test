@@ -5,8 +5,7 @@ import { SearchInput } from "../../../component/searchInput/SearchInput";
 import { useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setRetailerFilter } from "../../../store/retailerFilterSlice";
-import { CustomSelect } from "../../../component/customSelect/CustomSelect";
-import { CustomDropdown } from "../../../component/advertisemnt/customdropdown/CustomDropdown";
+import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 
 const statusData = [
   { id: "", label: "Select Module" },

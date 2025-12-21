@@ -3,8 +3,9 @@ import { useForm } from "react-hook-form";
 
 
 import classes from "./inventorySpareForm.module.css";
-import { FormInput } from "../formInput/FormInput";
-import { FormTextarea } from "../formTextarea/FormTextarea";
+import { FormInput } from "../../../shared/formElements/formInput/FormInput";
+import { FormTextarea } from "../../../shared/formElements/formTextarea/FormTextarea";
+
 
 export const InventorySpareForm = ({
   initialValues,

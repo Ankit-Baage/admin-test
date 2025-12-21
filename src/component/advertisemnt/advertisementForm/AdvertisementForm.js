@@ -1,10 +1,9 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { FormInput } from "../formInput/FormInput";
-import { ImagePreviewAndUpload } from "../imagePreviewAndUpload/ImagePreviewAndUpload";
-import { AdvertisementFormDropdown } from "../advertisementFormDropdown/AdvertisementFormDropdown";
-import { FormCheckboxChips } from "../formCheckBoxChip/FormCheckBoxChip";
+import { FormInput } from "../../shared/formElements/formInput/FormInput";
+import { FormImagePreviewAndUpload } from "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
+
 
 import {
   moduleArray,
@@ -12,6 +11,8 @@ import {
 } from "../../../pages/advertisement/advertisementFilter/AdvertisementFilterPage";
 
 import classes from "./advertisementForm.module.css";
+import { FormCheckboxChips } from "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
+import { FormDropdown } from "../../shared/formElements/formDropdown/FormDropdown";
 
 export const AdvertisementForm = ({
   initialValues,
@@ -75,7 +76,7 @@ export const AdvertisementForm = ({
             error={errors.media_type?.message}
           />
 
-          <AdvertisementFormDropdown
+          <FormDropdown
             id="category"
             label="Select Module"
             options={moduleArray}
@@ -87,7 +88,7 @@ export const AdvertisementForm = ({
             required
           />
 
-          <AdvertisementFormDropdown
+          <FormDropdown
             id="page"
             label="Select Page"
             options={pageArray}
@@ -105,7 +106,7 @@ export const AdvertisementForm = ({
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Small Screen Image</h3>
 
-        <ImagePreviewAndUpload
+        <FormImagePreviewAndUpload
           id="url"
           url={smallScreenUrl}
           register={register}
@@ -118,7 +119,7 @@ export const AdvertisementForm = ({
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Large Screen Image</h3>
 
-        <ImagePreviewAndUpload
+        <FormImagePreviewAndUpload
           id="url_2"
           url={largeScreenUrl}
           register={register}

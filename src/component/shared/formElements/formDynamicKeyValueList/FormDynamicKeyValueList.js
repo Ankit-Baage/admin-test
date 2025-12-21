@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 import { useFieldArray, useWatch } from "react-hook-form";
 import { TrashIcon } from "@heroicons/react/24/outline";
-import classes from "./dynamicKeyValueList.module.css";
+import classes from "./formDynamicKeyValueList.module.css";
 
-export const DynamicKeyValueList = ({
+export const FormDynamicKeyValueList = ({
   control,
   register,
   setValue,

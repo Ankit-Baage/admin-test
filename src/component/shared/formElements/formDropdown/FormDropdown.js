@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import classes from "./advertisementFormDropdown.module.css";
 import { ExclamationCircleIcon } from "@heroicons/react/24/solid";
+import classes from "./formDropdown.module.css";
 
-export const AdvertisementFormDropdown = ({
+export const FormDropdown = ({
   id,
   label,
   options = [],
@@ -42,17 +42,19 @@ export const AdvertisementFormDropdown = ({
   };
 
   // Container and label state
-  const containerState = error
-    ? classes.error
+  const containerState = error ? classes.error : value ? classes.selected : "";
+  const labelState = error
+    ? classes.labelError
     : value
-    ? classes.selected
+    ? classes.labelActive
     : "";
-  const labelState = error ? classes.labelError : value ? classes.labelActive : "";
 
   return (
     <div className={classes.wrapper} ref={dropdownRef}>
       <div
-        className={`${classes.dropdownBox} ${containerState} ${disabled ? classes.disabled : ""}`}
+        className={`${classes.dropdownBox} ${containerState} ${
+          disabled ? classes.disabled : ""
+        }`}
         onClick={() => !disabled && setOpen((p) => !p)}
       >
         {/* Hidden input for RHF */}
@@ -81,7 +83,9 @@ export const AdvertisementFormDropdown = ({
           {options.map((option) => (
             <li
               key={option.id}
-              className={`${classes.option} ${option.id === value ? classes.selectedOption : ""}`}
+              className={`${classes.option} ${
+                option.id === value ? classes.selectedOption : ""
+              }`}
               onClick={() => handleSelect(option)}
             >
               {option.label}

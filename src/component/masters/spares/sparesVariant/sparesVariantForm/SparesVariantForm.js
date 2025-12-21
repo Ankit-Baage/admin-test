@@ -1,13 +1,11 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import classes from "./sparesVariantForm.module.css";
-import { FormInput } from "../formInput/FormInput";
+import { FormInput } from "../../../../shared/formElements/formInput/FormInput";
+import { FormImagePreviewAndUpload } from "../../../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
+import { FormDynamicStringList } from "../../../../shared/formElements/formDynamicStringList/FormDynamicStringList";
+import { FormDynamicKeyValueList } from "../../../../shared/formElements/formDynamicKeyValueList/FormDynamicKeyValueList";
 
-
-import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
-import { DynamicStringList } from "../dynamicStringList/DynamicStringList";
-import { DynamicKeyValueList } from "../dynamicKeyValueList/DynamicKeyValueList";
-import { ImagePreviewAndUpload } from "../imagePreviewAndUpload/ImagePreviewAndUpload";
 
 export const SparesVariantForm = ({
   initialValues,
@@ -96,7 +94,7 @@ export const SparesVariantForm = ({
       {/* -------------------- SPARE IMAGE -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Spare Image</h3>
-        <ImagePreviewAndUpload
+        <FormImagePreviewAndUpload
           id="spare_image"
           url={spareImageUrl}
           register={register}
@@ -117,7 +115,7 @@ export const SparesVariantForm = ({
       {/* -------------------- STRING LISTS -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>About This Item</h3>
-        <DynamicStringList
+        <FormDynamicStringList
           register={register}
           watch={watch}
           setValue={setValue}
@@ -130,7 +128,7 @@ export const SparesVariantForm = ({
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Product Details</h3>
-        <DynamicStringList
+        <FormDynamicStringList
           register={register}
           watch={watch}
           setValue={setValue}
@@ -144,7 +142,7 @@ export const SparesVariantForm = ({
       {/* -------------------- KEY-VALUE LISTS -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Specifications</h3>
-        <DynamicKeyValueList
+        <FormDynamicKeyValueList
           register={register}
           watch={watch}
           setValue={setValue}
@@ -157,7 +155,7 @@ export const SparesVariantForm = ({
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>FAQs</h3>
-        <DynamicKeyValueList
+        <FormDynamicKeyValueList
           register={register}
           watch={watch}
           setValue={setValue}

@@ -1,12 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import dummyImage from "../../../assets/dummyPreview.png";
+import { useEffect, useRef, useState } from "react";
 
-import { testUploadImageRequest } from "../../../http-request/testUploadRequest";
-import { uploadImageRequest } from "../../../http-request/uploadImageRequest";
+import { testUploadImageRequest } from "../../../../http-request/testUploadRequest";
+import { uploadImageRequest } from "../../../../http-request/uploadImageRequest";
+import dummyImage from "../../../../assets/dummyPreview.png";
+import classes from "./formImagePreviewAndUpload.module.css";
 
-import classes from "./imagePreviewAndUpload.module.css";
-
-export const ImagePreviewAndUpload = ({
+export const FormImagePreviewAndUpload = ({
   id,
   url,
   label = "📂 Browse Image",
@@ -188,9 +187,7 @@ export const ImagePreviewAndUpload = ({
       )}
 
       {/* Messages */}
-      {!hasImage && (
-        <div className={classes.helperText}>No image selected</div>
-      )}
+      {!hasImage && <div className={classes.helperText}>No image selected</div>}
       {isLoadError && (
         <div className={classes.errorMessage}>
           Image is corrupt or not supported

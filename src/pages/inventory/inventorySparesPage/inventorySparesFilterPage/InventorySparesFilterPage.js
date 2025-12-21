@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
-import classes from "./inventorySparesFilterPage.module.css";
+import { useEffect, useMemo, useState } from "react";
 
-import { CustomDropdown } from "../../../../component/inventory/spares/customdropdown/CustomDropdown";
+import { CustomDropdown } from "../../../../component/customdropdown/CustomDropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { setInventorySparesFilter } from "../../../../store/inventory/inventorySparesSlice";
@@ -13,7 +12,6 @@ import {
 
 import {
   makeSelectLotSelectors,
-  useGetInventorySpareLotListQuery,
   useGetInventorySpareLotQuery,
 } from "../../../../services/inventory/spares/invetorySpareLotApiSlice";
 
@@ -21,6 +19,7 @@ import { Modal } from "../../../../component/inventory/spares/modal/Modal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { useUpdatePriorityMutation } from "../../../../services/inventory/spares/inventorySparePriorityMutationSlice";
 import { toast } from "react-toastify";
+import classes from "./inventorySparesFilterPage.module.css";
 
 /* ---------- Constants ---------- */
 const statuses = [

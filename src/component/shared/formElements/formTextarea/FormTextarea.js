@@ -1,4 +1,3 @@
-import React from "react";
 import classes from "./formTextarea.module.css";
 
 export const FormTextarea = ({
@@ -16,9 +15,7 @@ export const FormTextarea = ({
           id={id}
           rows={rows}
           disabled={disabled}
-          className={`${classes.textarea} ${
-            disabled ? classes.disabled : ""
-          }`}
+          className={`${classes.textarea} ${disabled ? classes.disabled : ""}`}
           {...(register ? register(id, validation) : {})}
           placeholder=" "
         />

@@ -1,4 +1,3 @@
-import React from "react";
 import classes from "./formCheckBoxChip.module.css";
 import { ExclamationCircleIcon } from "@heroicons/react/24/solid";
 

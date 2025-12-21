@@ -3,10 +3,12 @@ import { useForm } from "react-hook-form";
 
 import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 
-import { DynamicStringList } from "./dynamicStringList/DynamicStringList";
-import { DynamicKeyValueList } from "./dynamicKeyValueList/DynamicKeyValueList";
+
 import classes from "./lotDetailForm.module.css";
-import { FormInput } from "../../formInput/FormInput";
+import { FormInput } from "../../../../shared/formElements/formInput/FormInput";
+import { FormDynamicStringList } from "../../../../shared/formElements/formDynamicStringList/FormDynamicStringList";
+import { FormDynamicKeyValueList } from "../../../../shared/formElements/formDynamicKeyValueList/FormDynamicKeyValueList";
+
 
 export const LotDetailForm = ({
   initialValues,
@@ -175,7 +177,7 @@ export const LotDetailForm = ({
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>About This Item</h3>
-        <DynamicStringList
+        <FormDynamicStringList
           register={register}
           watch={watch}
           setValue={setValue}
@@ -189,7 +191,7 @@ export const LotDetailForm = ({
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Product Details</h3>
-        <DynamicStringList
+        <FormDynamicStringList
           register={register}
           required={true}
           watch={watch}
@@ -204,7 +206,7 @@ export const LotDetailForm = ({
       {/* -------------------- KEY-VALUE LISTS -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Specifications</h3>
-        <DynamicKeyValueList
+        <FormDynamicKeyValueList
           register={register}
           required={true}
           watch={watch}
@@ -218,7 +220,7 @@ export const LotDetailForm = ({
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>FAQs</h3>
-        <DynamicKeyValueList
+        <FormDynamicKeyValueList
           register={register}
           required={true}
           watch={watch}
