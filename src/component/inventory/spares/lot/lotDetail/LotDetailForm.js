@@ -3,12 +3,10 @@ import { useForm } from "react-hook-form";
 
 import SmartImageUploader from "../../../../smartImageUploader/SmartImageUploader";
 
-
 import classes from "./lotDetailForm.module.css";
 import { FormInput } from "../../../../shared/formElements/formInput/FormInput";
 import { FormDynamicStringList } from "../../../../shared/formElements/formDynamicStringList/FormDynamicStringList";
 import { FormDynamicKeyValueList } from "../../../../shared/formElements/formDynamicKeyValueList/FormDynamicKeyValueList";
-
 
 export const LotDetailForm = ({
   initialValues,
@@ -237,20 +235,11 @@ export const LotDetailForm = ({
       ===================== */}
       {/* <div className={classes.actions}>
         <button
-          type="button"
-          className={classes.approveBtn}
-          disabled={isSubmitting}
-          onClick={onApprove}
-        >
-          Approve
-        </button>
-
-        <button
           type="submit"
           className={classes.submitBtn}
           disabled={isSubmitting || !isValid}
         >
-          {isSubmitting ? "Rejecting..." : "Reject"}
+          {isSubmitting ? "Submitting..." : "Submit"}
         </button>
       </div> */}
     </form>

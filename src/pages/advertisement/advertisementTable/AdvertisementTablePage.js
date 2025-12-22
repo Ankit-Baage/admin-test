@@ -1,21 +1,13 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { advertisementTableColumnsConfig } from "./advertisementTableColumnDef";
 import { Table } from "../../../component/table/Table";
-import {
-  onOpen,
-  setIsOpen,
-} from "../../../store/advertisementActionModalSlice";
-import { openMedia } from "../../../store/mediaPreviewSlice";
-import { openModal } from "../../../store/modalSlice";
-import { useNavigate } from "react-router-dom";
 
-export const AdvertisementTablePage = ({ data}) => {
+
+export const AdvertisementTablePage = ({ data }) => {
   const [columnDefs, setColumnDefs] = useState([]);
   const navigate = useNavigate();
-
-  const dispatch = useDispatch();
 
   const handleNavigateToDetail = useCallback(
     (rowData) => {

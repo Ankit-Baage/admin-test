@@ -27,6 +27,7 @@ import productListReducer from "./productListFilterSlice";
 import masterSpareFilterreducer from "./master/masterSpareSlice";
 import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
+import blogFilterReducer from "./blog/blogFilterSlice"
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -54,6 +55,7 @@ const appReducer = combineReducers({
   variantModal: variantModalReducer,
   priorityModal: priorityModalReducer,
   advertisementFilter: advertisementFilterReducer,
+  blogFilter: blogFilterReducer,
   mediaPreview: mediaPreviewReducer,
   [apiSlice.reducerPath]: apiSlice.reducer,
 });

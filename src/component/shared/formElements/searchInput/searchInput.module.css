@@ -1,0 +1,53 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 400px;
+}
+
+/* ---------- INPUT ---------- */
+
+.input {
+  width: 100%;
+  padding: 14px 52px 10px 10px; /* space for full-height button */
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  outline: none;
+  background: #ffffff;
+  color: #2f3567;
+}
+
+.input::placeholder {
+  color: #9b9b9b;
+}
+
+.input:focus {
+  border-color: #2f3567;
+}
+
+/* ---------- ICON BUTTON (FULL HEIGHT) ---------- */
+
+.iconBtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 44px; /* fixed button width */
+  border-radius: 0 6px 6px 0;
+  background-color: #2f3567;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- ICON ---------- */
+
+.icon {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+}

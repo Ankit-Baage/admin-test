@@ -1,3 +1,4 @@
+/* ===================== Wrapper ===================== */
 .wrapper {
   width: 100%;
   font-family: "Poppins", sans-serif;
@@ -8,11 +9,11 @@
   width: 100%;
 }
 
-/* Textarea base */
+/* ===================== Textarea ===================== */
 .textarea {
   width: 100%;
   padding: 14px 12px 10px;
-  border: 1px solid #9b9b9b;
+  border: 1px solid #9b9b9b; /* default */
   border-radius: 6px;
   font-size: 14px;
   line-height: 20px;
@@ -20,19 +21,24 @@
   outline: none;
   background: #ffffff;
   color: #2f3567;
-  resize: none; /* 🔑 disable column & row resize */
-  min-height: 96px; /* nice default height */
+  resize: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: "Poppins", sans-serif;
 }
 
-/* Placeholder state */
-.textarea:placeholder-shown {
-  border-color: #ff6f3f;
+/* Hover (only if not disabled) */
+.textarea:hover:not(:disabled) {
+  border-color: #2f3567;
 }
 
 /* Focus */
 .textarea:focus {
-  border-color: #ff6f3f;
+  border-color: #2f3567;
+}
+
+/* Filled state (value exists, not disabled) */
+.textarea:not(:placeholder-shown):not(:disabled) {
+  border-color: #2f3567;
 }
 
 /* Disabled */
@@ -40,13 +46,14 @@
   background: #ffffff;
   cursor: not-allowed;
   color: #9b9b9b;
+  border-color: #9b9b9b;
 }
 
-/* Floating label */
+/* ===================== Floating Label ===================== */
 .floatingLabel {
   position: absolute;
   left: 12px;
-  top: 16px; /* adjusted for textarea */
+  top: 16px;
   padding: 0 4px;
   font-size: 14px;
   line-height: 20px;
@@ -54,17 +61,25 @@
   color: #9b9b9b;
   pointer-events: none;
   background: #ffffff;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* When textarea has value OR focus */
+/* Required asterisk */
+.asterisk {
+  margin-left: 2px;
+  color: inherit;
+}
+
+/* Floating state (focus OR value present) */
 .textarea:focus + .floatingLabel,
 .textarea:not(:placeholder-shown) + .floatingLabel {
-  top: -6px;
-  font-size: 11px;
-  line-height: 16px;
+  top: -10px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
-  color: #9b9b9b;
+  color: #2f3567;
 }
 
 /* Disabled label */
@@ -72,7 +87,7 @@
   color: #9b9b9b;
 }
 
-/* Responsive */
+/* ===================== Responsive ===================== */
 @media (max-width: 480px) {
   .textarea {
     padding: 12px 10px 8px;
@@ -87,7 +102,7 @@
 
   .textarea:focus + .floatingLabel,
   .textarea:not(:placeholder-shown) + .floatingLabel {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 16px;
   }
 }

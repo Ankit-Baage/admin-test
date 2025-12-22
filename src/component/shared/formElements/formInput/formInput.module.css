@@ -20,12 +20,14 @@
   font-weight: 400;
   outline: none;
   background: #ffffff;
-  color: #2f3567; /* text always bluish */
+  color: #2f3567; /* default text color */
   transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-.input:placeholder-shown {
-  border-color: #9b9b9b;
+/* Input with value (not empty) */
+.input:not(:placeholder-shown):not(:disabled) {
+  border-color: #2f3567;
+  color: #2f3567;
 }
 
 /* Focused input */
@@ -39,6 +41,7 @@
   background: #ffffff;
   cursor: not-allowed;
   color: #9b9b9b;
+  border-color: #9b9b9b;
 }
 
 /* Error state */
@@ -60,7 +63,7 @@
   color: #9b9b9b; /* default label color */
   pointer-events: none;
   background: #ffffff;
-  transition: all 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease, color 0.2s ease, top 0.2s ease;
   display: inline-flex;
   align-items: center;
 }
@@ -128,7 +131,7 @@
 /* ===================== Responsive ===================== */
 @media (max-width: 480px) {
   .input {
-    padding: 12px 10px 8px;
+    padding: 12px 10px 8px 10px;
     font-size: 14px;
     line-height: 20px;
   }

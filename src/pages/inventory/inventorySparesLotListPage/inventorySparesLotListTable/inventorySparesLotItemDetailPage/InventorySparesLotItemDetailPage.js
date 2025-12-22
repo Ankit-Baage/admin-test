@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useCallback } from "react";
-import classes from "./inventorySparesLotItemDetailPage.module.css";
+import { useState, useEffect, useCallback } from "react";
 import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import {
   useGetInventorySpareLotByIdQuery,
   useUpdateInventorySpareLotMutation,
 } from "../../../../../services/inventory/spares/inventorySpareLotListApiSlice";
 import { LotDetailForm } from "../../../../../component/inventory/spares/lot/lotDetail/LotDetailForm";
-import { SunIcon, FireIcon } from "@heroicons/react/24/solid";
-import { toast } from "react-toastify";
+
+import classes from "./inventorySparesLotItemDetailPage.module.css";
 
 import {
   XCircleIcon,

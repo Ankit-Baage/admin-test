@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React from "react";
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetAdvertisementByIdQuery } from "../../../services/advertisementApiSlice";
@@ -16,7 +16,7 @@ export const AdvertisementDetailPage = () => {
   const navigate = useNavigate();
   const isEditMode = Boolean(advertisementId);
 
-  const { data, isLoading } = useGetAdvertisementByIdQuery(advertisementId, {
+  const { data:advertisementData, isLoading } = useGetAdvertisementByIdQuery(advertisementId, {
     skip: !isEditMode,
   });
 
@@ -25,20 +25,6 @@ export const AdvertisementDetailPage = () => {
   const [addAdvertisement, addState] = useAddAdvertisementMutation();
   const [updateAdvertisementList, updateState] =
     useUpdateAdvertisementListMutation();
-
-  const initialValues = data || {
-    id: "",
-    media_type: "",
-    page: "",
-    category: "",
-    url: "",
-    url_2: "",
-    sequence: "",
-    navigate_to_page: "",
-    params: "",
-    tag: "",
-    alt: "",
-  };
 
   const handleSubmit = async (formData) => {
     try {
@@ -78,7 +64,7 @@ export const AdvertisementDetailPage = () => {
         {isEditMode ? "Edit Advertisement" : "Add Advertisement"}{" "}
       </h2>
       <AdvertisementForm
-        initialValues={initialValues}
+        initialValues={advertisementData}
         isEditMode={isEditMode}
         onSubmit={handleSubmit}
         onDelete={handleDelete}

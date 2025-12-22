@@ -10,7 +10,7 @@ import { CategoryPage } from "./pages/category/CategoryPage";
 import { ErrorPage } from "./pages/error/ErrorPage";
 import { RootLayout } from "./pages/RootLayout";
 import { AdvertisementPage } from "./pages/advertisement/AdvertisementPage";
-import { MastersOutlet, MastersPage } from "./pages/master/MastersOutlet";
+import { MastersOutlet } from "./pages/master/MastersOutlet";
 import { MasterVrpPage } from "./pages/master/masterVrp/MasterVrpPage";
 import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantPage";
 import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
@@ -36,6 +36,12 @@ import { InventorySparesListingPage } from "./pages/inventory/inventorySparesPag
 import { InventorySparesOutlet } from "./pages/inventory/inventorySparesPage/InventorySparesOutlet";
 import { InventorySparesLotListPage } from "./pages/inventory/inventorySparesLotListPage/InventorySparesLotListPage";
 import { InventorySparesLotItemDetailPage } from "./pages/inventory/inventorySparesLotListPage/inventorySparesLotListTable/inventorySparesLotItemDetailPage/InventorySparesLotItemDetailPage";
+import { BlogsOutlet } from "./pages/blogs/BlogsOutlet";
+import { BlogsListPage } from "./pages/blogs/BlogsListPage";
+import { BlogDetailPage } from "./pages/blogs/blogDetailPage/BlogDetailPage";
+import { BlogAddForm } from "./component/blogs/AddBlog/BlogAddForm";
+import { BlogAddFormPage } from "./pages/blogs/blogAddFormPage/BlogAddFormPage";
+
 
 const router = createBrowserRouter([
   {
@@ -71,6 +77,15 @@ const router = createBrowserRouter([
                 element: <AdvertisementDetailPage />,
               },
               { path: "add", element: <AdvertisementDetailPage /> },
+            ],
+          },
+          {
+            path: "blogs",
+            element: <BlogsOutlet />,
+            children: [
+              { index: true, element: <BlogsListPage /> },
+              { path: ":blogId", element: <BlogDetailPage /> },
+              { path: "add", element: <BlogAddFormPage /> },
             ],
           },
 
@@ -119,8 +134,14 @@ const router = createBrowserRouter([
                 element: <InventorySparesOutlet />,
                 children: [
                   { index: true, element: <InventorySparesListingPage /> },
-                  {path:":inventoryId", element:<InventorySparesLotListPage/>},
-                  {path:":inventoryId/:lotItemId", element:<InventorySparesLotItemDetailPage/>}
+                  {
+                    path: ":inventoryId",
+                    element: <InventorySparesLotListPage />,
+                  },
+                  {
+                    path: ":inventoryId/:lotItemId",
+                    element: <InventorySparesLotItemDetailPage />,
+                  },
                 ],
               },
             ],

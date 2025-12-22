@@ -1,0 +1,266 @@
+/* ===================== Container ===================== */
+.container {
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.container.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.container.error .inputBox {
+  border-color: #ff6f3f;
+}
+
+/* ===================== Input Box ===================== */
+.inputBox {
+  position: relative;
+  width: 100%;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  padding: 10px 28px 10px 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputBox:hover:not(.disabled) {
+  border-color: #2f3567;
+}
+
+.inputBox.selected:not(.disabled) {
+  border-color: #2f3567;
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.2);
+}
+
+/* ===================== Floating Label ===================== */
+.floatingLabel {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #9b9b9b;
+  pointer-events: none;
+  background: #ffffff;
+  transition: all 0.2s ease, color 0.2s ease, top 0.2s ease, font-size 0.2s ease;
+}
+
+.floatingLabel.floating {
+  top: 0px;
+  left: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2f3567;
+   background: #ffffff;
+   z-index: 2;
+}
+
+.floatingLabel.error {
+  color: #ff6f3f;
+}
+
+.asterisk {
+  margin-left: 2px;
+  color: inherit;
+}
+
+/* ===================== Input Text ===================== */
+.inputBox input {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2f3567;
+  cursor: pointer;
+}
+
+.inputBox input::placeholder {
+  color: transparent;
+}
+
+.inputBox input:disabled {
+  color: #9b9b9b;
+  cursor: not-allowed;
+}
+
+/* ===================== Calendar Dropdown ===================== */
+.calendarDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  margin-top: 6px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #2f3567;
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.calendarHeader button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #2f3567;
+  font-weight: 700;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px;
+  gap: 4px;
+}
+
+.dayName {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9b9b9b;
+}
+
+.day {
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 400;
+  color: #2f3567;
+}
+
+.day:hover {
+  background-color: #e6e6e6;
+}
+
+.selectedDay {
+  background-color: #2f3567;
+  color: #ffffff;
+  border: 1px solid #2f3567;
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.4);
+  transform: scale(1.05);
+}
+
+.today {
+  border: 1px dashed #2f3567;
+  font-weight: 600;
+}
+
+/* ===================== Error Icon ===================== */
+.errorIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff6f3f;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.errorIcon:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -28px;
+  right: 0;
+  background: #ff6f3f;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ===================== Multiple Selected Dates ===================== */
+.inputBox input {
+  white-space: nowrap;
+  overflow-x: auto;
+  text-overflow: ellipsis;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 500px) {
+  .daysGrid {
+    grid-template-columns: repeat(7, minmax(24px, 1fr));
+  }
+
+  .day {
+    font-size: 12px;
+    padding: 4px 0;
+  }
+
+  .calendarHeader {
+    font-size: 12px;
+  }
+
+  .floatingLabel.floating {
+    font-size: 12px;
+  }
+}
+
+
+/* ===================== Calendar Icon ===================== */
+.calendarIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9b9b9b;
+  display: flex;
+  align-items: center;
+  pointer-events: none; /* allow clicks to pass through */
+}
+
+.calendarIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Active / Focused state */
+.inputBox.selected .calendarIcon,
+.inputBox:hover .calendarIcon {
+  color: #2f3567;
+}
+
+/* Error state */
+.container.error .calendarIcon {
+  color: #ff6f3f;
+}
+
+/* Disabled state */
+.container.disabled .calendarIcon {
+  color: #9b9b9b;
+}
+

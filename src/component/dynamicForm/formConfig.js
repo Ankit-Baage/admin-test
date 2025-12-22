@@ -130,7 +130,7 @@ export const formConfig = {
     },
 
     {
-      id: "status",
+      id: "approval_status_code",
       type: "select",
       options: [
         { id: 1, label: "Approve" },
@@ -138,7 +138,7 @@ export const formConfig = {
       ],
       label: "Choose Status",
       defaultValue:
-        formData.approval_status !== "0" ? formData.approval_status : "",
+        formData.approval_status_code !== "0" ? formData.approval_status_code : "",
     },
 
     {

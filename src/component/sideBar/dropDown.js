@@ -92,4 +92,10 @@ export const withoutDropdowns = [
     name: "Manage Coupons",
     path: "coupon",
   },
+  {
+    id: "blogs",
+    image: coupon,
+    name: "Blogs",
+    path: "blogs",
+  },
 ];

@@ -23,7 +23,7 @@ export const orderTableColumnsConfig = {
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
     }),
-    columnHelper.accessor(",payment_status", {
+    columnHelper.accessor("payment_status", {
       header: "Payment Status",
       cell: (info) => info.getValue(),
       footer: (props) => props.column.id,
