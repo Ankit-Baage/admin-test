@@ -1,103 +1,103 @@
-/* ===================== Wrapper ===================== */
+/* ===================== Base ===================== */
 .wrapper {
   width: 100%;
   font-family: "Poppins", sans-serif;
 }
 
+/* ===================== Container ===================== */
 .inputBox {
   position: relative;
   width: 100%;
+  padding: 12px;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+/* Hover only when editable */
+.inputBox:not(.readOnlyBox):hover {
+  border-color: #2f3567;
 }
 
 /* ===================== Textarea ===================== */
 .textarea {
   width: 100%;
-  padding: 14px 12px 10px;
-  border: 1px solid #9b9b9b; /* default */
-  border-radius: 6px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+
+  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  outline: none;
-  background: #ffffff;
+
   color: #2f3567;
-  resize: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  font-family: "Poppins", sans-serif;
-}
-
-/* Hover (only if not disabled) */
-.textarea:hover:not(:disabled) {
-  border-color: #2f3567;
-}
-
-/* Focus */
-.textarea:focus {
-  border-color: #2f3567;
-}
-
-/* Filled state (value exists, not disabled) */
-.textarea:not(:placeholder-shown):not(:disabled) {
-  border-color: #2f3567;
-}
-
-/* Disabled */
-.textarea:disabled {
-  background: #ffffff;
-  cursor: not-allowed;
-  color: #9b9b9b;
-  border-color: #9b9b9b;
 }
 
 /* ===================== Floating Label ===================== */
 .floatingLabel {
   position: absolute;
-  left: 12px;
+  left: 16px;
   top: 16px;
   padding: 0 4px;
+
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
+
   color: #9b9b9b;
-  pointer-events: none;
   background: #ffffff;
-  transition: all 0.2s ease, color 0.2s ease;
-  display: inline-flex;
-  align-items: center;
+  pointer-events: none;
+
+  transition: all 0.2s ease;
 }
 
-/* Required asterisk */
+/* Required */
 .asterisk {
   margin-left: 2px;
   color: inherit;
 }
 
-/* Floating state (focus OR value present) */
+/* Floating state */
 .textarea:focus + .floatingLabel,
 .textarea:not(:placeholder-shown) + .floatingLabel {
   top: -10px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
   color: #2f3567;
 }
 
-/* Disabled label */
-.textarea:disabled + .floatingLabel {
+/* ===================== Disabled & Readonly ===================== */
+.textarea:disabled,
+.textarea[readonly] {
   color: #9b9b9b;
+  cursor: not-allowed;
+}
+
+/* Wrapper visual lock */
+.readOnlyBox {
+  border-color: #9b9b9b;
+  background: #ffffff;
+}
+
+/* Disabled / Readonly label color = textarea text color */
+.textarea:disabled + .floatingLabel,
+.textarea[readonly] + .floatingLabel {
+  color: #9b9b9b;
+}
+
+/* Remove focus effects */
+.textarea:disabled:focus,
+.textarea[readonly]:focus {
+  outline: none;
 }
 
 /* ===================== Responsive ===================== */
 @media (max-width: 480px) {
-  .textarea {
-    padding: 12px 10px 8px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  .floatingLabel {
-    font-size: 14px;
-    line-height: 20px;
+  .inputBox {
+    padding: 10px;
   }
 
   .textarea:focus + .floatingLabel,

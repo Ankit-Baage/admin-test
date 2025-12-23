@@ -147,3 +147,38 @@
     line-height: 20px;
   }
 }
+
+/* ===================== ReadOnly Input (looks like disabled) ===================== */
+.input.readOnlyInput {
+  background: #ffffff;
+  cursor: not-allowed;
+  color: #9b9b9b;
+  border-color: #9b9b9b;
+}
+
+/* Prevent focus / active look */
+.input.readOnlyInput:focus {
+  border-color: #9b9b9b;
+  color: #9b9b9b;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Prevent filled state coloring */
+.input.readOnlyInput:not(:placeholder-shown) {
+  border-color: #9b9b9b;
+  color: #9b9b9b;
+}
+
+/* Label color for readonly */
+.input.readOnlyInput + .floatingLabel {
+  color: #9b9b9b;
+  background: #ffffff;
+}
+
+/* Label stays muted even when value exists */
+.input.readOnlyInput:not(:placeholder-shown) + .floatingLabel {
+  color: #9b9b9b;
+}
+
+

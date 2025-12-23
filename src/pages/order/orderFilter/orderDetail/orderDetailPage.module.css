@@ -1,17 +1,24 @@
-.box {
+/* ---------- MOBILE FIRST (Base styles: up to 600px) ---------- */
+
+/* ---------- WRAPPER ---------- */
+.wrapper {
+  width: 100%;
+  padding: 0 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
   justify-content: center;
+  gap: 12px;
 }
 
-.box__title {
+/* ---------- PAGE TITLE ---------- */
+.pageTitle {
   font-family: "Poppins", sans-serif;
-  font-size: 24px;
-  line-height: 36px;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   color: #2f3567;
 }
+
 /* ---------- FORM ---------- */
 .form {
   display: flex;

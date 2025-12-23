@@ -7,19 +7,25 @@ const cancellationFilterSlice = createSlice({
     search: null,
   },
   reducers: {
-    setCancellationFilter: (state, action) => {
-      state.status = action.payload.status || null;
-      state.search = action.payload.search || null;
+    setCancellationStatusFilter: (state, action) => {
+      state.status = action.payload ?? null;
     },
 
-    clearCancellationFilters: (state) => {
-      state.status = null;
+    setCancellationSearchFilter: (state, action) => {
+      state.search = action.payload ?? null;
+    },
+
+    clearCancellationSearchFilter: (state) => {
       state.search = null;
     },
   },
 });
 
-export const { setCancellationFilter, clearCancellationFilters } = cancellationFilterSlice.actions;
+export const {
+  setCancellationStatusFilter,
+  setCancellationSearchFilter,
+  clearCancellationSearchFilter,
+} = cancellationFilterSlice.actions;
 
 export const selectCancellationState = (state) => state.cancellationFilter;
 

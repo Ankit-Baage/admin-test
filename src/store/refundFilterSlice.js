@@ -7,19 +7,25 @@ const refundFilterSlice = createSlice({
     search: null,
   },
   reducers: {
-    setRefundFilter: (state, action) => {
-      state.status = action.payload.status || null;
-      state.search = action.payload.search || null;
+    setRefundStatusFilter: (state, action) => {
+      state.status = action.payload ?? null;
     },
 
-    clearRefundFilters: (state) => {
-      state.status = null;
+    setRefundSearchFilter: (state, action) => {
+      state.search = action.payload ?? null;
+    },
+
+    clearRefundSearchFilter: (state) => {
       state.search = null;
     },
   },
 });
 
-export const { setRefundFilter, clearRefundFilters } = refundFilterSlice.actions;
+export const {
+  setRefundStatusFilter,
+  setRefundSearchFilter,
+  clearRefundSearchFilter,
+} = refundFilterSlice.actions;
 
 export const selectRefundState = (state) => state.refundFilter;
 

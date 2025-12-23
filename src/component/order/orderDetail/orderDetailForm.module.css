@@ -1,0 +1,90 @@
+/* ---------- FORM ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- SECTION ---------- */
+.section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0px 3px 12px rgba(47, 53, 103, 0.1);
+}
+
+/* ---------- SECTION TITLE ---------- */
+.sectionTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #2f3567;
+}
+
+/* ---------- TWO COLUMNS WRAPPER ---------- */
+.columnsWrapper {
+  display: grid;
+  grid-template-columns: 1fr; /* stacked on mobile */
+  gap: 16px;
+}
+
+/* LEFT & RIGHT SECTIONS (upper section) */
+.leftSection,
+.rightSection {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0px 3px 12px rgba(47, 53, 103, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* TABLET: side by side */
+@media (min-width: 601px) {
+  .columnsWrapper {
+    grid-template-columns: 1fr 1fr; /* 50% each */
+    gap: 20px;
+  }
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 10px 22px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  background-color: #2f3567;
+  border-radius: 6px;
+  border: none;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.submitBtn:hover {
+  background-color: #434a8a;
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  background-color: #9b9b9b;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+
+

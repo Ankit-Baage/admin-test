@@ -3,9 +3,23 @@
   column-gap: 60px;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap; /* allow wrapping if items don't fit */
 }
 
-
 .box__content {
-  width: 50%
+  width: 40%;
+}
+
+/* Responsive: Stack elements on smaller screens */
+@media screen and (max-width: 768px) {
+  .box {
+    flex-direction: column;
+    row-gap: 16px; /* space between stacked items */
+    column-gap: 0; /* remove horizontal gap */
+    align-items: stretch; /* take full width */
+  }
+
+  .box__content {
+    width: 100%;
+  }
 }

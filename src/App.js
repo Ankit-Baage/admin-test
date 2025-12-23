@@ -15,7 +15,7 @@ import { MasterVrpPage } from "./pages/master/masterVrp/MasterVrpPage";
 import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantPage";
 import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
 import { RetailerPage } from "./pages/retailer/RetailerPage";
-import { OrderPage } from "./pages/order/OrderPage";
+
 import { CouponPage } from "./pages/coupon/CouponPage";
 import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
 import { CancellationPage } from "./pages/cancellation/CancellationPage";
@@ -39,9 +39,12 @@ import { InventorySparesLotItemDetailPage } from "./pages/inventory/inventorySpa
 import { BlogsOutlet } from "./pages/blogs/BlogsOutlet";
 import { BlogsListPage } from "./pages/blogs/BlogsListPage";
 import { BlogDetailPage } from "./pages/blogs/blogDetailPage/BlogDetailPage";
-import { BlogAddForm } from "./component/blogs/AddBlog/BlogAddForm";
-import { BlogAddFormPage } from "./pages/blogs/blogAddFormPage/BlogAddFormPage";
 
+import { BlogAddFormPage } from "./pages/blogs/blogAddFormPage/BlogAddFormPage";
+import { OrderOutlet } from "./pages/order/OrderOulet";
+
+import { OrderListPage } from "./pages/order/OrderListPage";
+import { OrderDetailPage } from "./pages/order/orderFilter/orderDetail/OrderDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -155,7 +158,14 @@ const router = createBrowserRouter([
               { path: ":retailerId", element: <RetailerDetailPage /> },
             ],
           },
-          { path: "orders", element: <OrderPage /> },
+          {
+            path: "orders",
+            element: <OrderOutlet />,
+            children: [
+              { index: true, element: <OrderListPage /> },
+              { path: ":orderId", element: <OrderDetailPage /> },
+            ],
+          },
           { path: "cancellation", element: <CancellationPage /> },
           { path: "refund", element: <RefundPage /> },
         ],

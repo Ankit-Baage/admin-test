@@ -1,64 +1,84 @@
 import React, { useEffect } from "react";
-import { SearchInput } from "../../../component/searchInput/SearchInput";
 import { useSearchParams } from "react-router-dom";
-import classes from "./cancellationFilterPage.module.css";
 import { useDispatch } from "react-redux";
-import { setOrderFilter } from "../../../store/orderFilterSlice";
-import { CustomSelect } from "../../../component/customSelect/CustomSelect";
 
-const optionData = [
-  { id: 1, label: "Approved" },
-  { id: 2, label: "Rejected" },
+import {
+  setCancellationStatusFilter,
+  setCancellationSearchFilter,
+  clearCancellationSearchFilter,
+} from "../../../store/cancellationFilterSlice";
+
+import { SearchInput } from "../../../component/searchInput/SearchInput";
+import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
+import classes from "./cancellationFilterPage.module.css";
+
+// IMPORTANT: IDs must be strings (URL params are strings)
+const cancellationStatusOptions = [
+  { id: "", label: "Select Status" },
+  { id: "1", label: "Approved" },
+  { id: "2", label: "Rejected" },
 ];
 
 export const CancellationFilterPage = ({ filters }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
+
+  // 🔹 Sync URL → Redux
   useEffect(() => {
     const statusParam = searchParams.get("status");
     const searchParam = searchParams.get("search");
 
-    if (filters.status !== statusParam || filters.search !== searchParam) {
-      dispatch(
-        setOrderFilter({
-          status: statusParam || null,
-          search: searchParam || null,
-        })
-      );
+    if (filters.status !== statusParam) {
+      dispatch(setCancellationStatusFilter(statusParam));
     }
-  }, [dispatch, searchParams, filters]);
 
-  const updateFilterParams = (key, value) => {
+    if (filters.search !== searchParam) {
+      dispatch(setCancellationSearchFilter(searchParam));
+    }
+  }, [dispatch, searchParams, filters.status, filters.search]);
+
+  // 🔹 Status dropdown handler
+  const handleSelection = (key, value) => {
     const newSearchParams = new URLSearchParams(searchParams);
+
     if (value) {
-      newSearchParams.set(key, value);
+      newSearchParams.set("status", value);
+      dispatch(setCancellationStatusFilter(value));
     } else {
-      newSearchParams.delete(key);
+      newSearchParams.delete("status");
+      dispatch(setCancellationStatusFilter(null));
     }
+
     setSearchParams(newSearchParams);
-    dispatch(setOrderFilter({ [key]: value || null }));
   };
 
-  const handleSelection = (identifier, selectedOptionId) => {
-    updateFilterParams(identifier, selectedOptionId);
-  };
-
+  // 🔹 Search handler
   const handleSearch = (searchText) => {
-    updateFilterParams("search", searchText);
+    const newSearchParams = new URLSearchParams(searchParams);
+
+    if (searchText) {
+      newSearchParams.set("search", searchText);
+      dispatch(setCancellationSearchFilter(searchText));
+    } else {
+      newSearchParams.delete("search");
+      dispatch(clearCancellationSearchFilter());
+    }
+
+    setSearchParams(newSearchParams);
   };
 
+  // 🔹 Clear search (❌ icon)
   const handleClearText = () => {
-    // Remove "search" from URL params
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.delete("search");
     setSearchParams(newSearchParams);
 
-    // Reset "search" in the Redux store
-    dispatch(setOrderFilter({ search: null }));
+    dispatch(clearCancellationSearchFilter());
   };
 
   return (
     <div className={classes.box}>
+      {/* Search input */}
       <div className={classes.box__content}>
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
@@ -69,13 +89,14 @@ export const CancellationFilterPage = ({ filters }) => {
         />
       </div>
 
+      {/* Status dropdown */}
       <div className={classes.box__content}>
-        <CustomSelect
-          name="status"
-          label="Select All"
-          options={optionData}
-          onSelection={handleSelection}
+        <CustomDropdown
+          id="status"
+          label="Select Status"
+          options={cancellationStatusOptions}
           selectedId={filters.status || ""}
+          onSelection={handleSelection}
         />
       </div>
     </div>

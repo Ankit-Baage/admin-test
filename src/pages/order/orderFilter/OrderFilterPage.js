@@ -1,81 +1,91 @@
-import React, { useEffect } from "react";
-import { SearchInput } from "../../../component/searchInput/SearchInput";
+// OrderFilterPage.js
+import React, { useEffect, useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import classes from "./orderFilterPage.module.css";
-import { useDispatch } from "react-redux";
-import { setOrderFilter } from "../../../store/orderFilterSlice";
-import { CustomSelect } from "../../../component/customSelect/CustomSelect";
+import { useDispatch, useSelector } from "react-redux";
+import debounce from "lodash/debounce";
 
-const optionData = [
-  { id: 1, label: "Approved" },
-  { id: 2, label: "Rejected" },
+import {
+  setStatusFilter,
+  setSearchFilter,
+  clearSearchFilter,
+  selectOrderState,
+} from "../../../store/orderFilterSlice";
+import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
+import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
+import { useGetOrdersListQuery } from "../../../services/order/orderApiSlice";
+import classes from "./orderFilterPage.module.css";
+
+const approvalStatusArray = [
+  { id: "", label: "Select Status" },
+  { id: "0", label: "Pending" },
+  { id: "1", label: "Approved" },
+  { id: "2", label: "Rejected" },
 ];
 
-export const OrderFilterPage = ({ filters }) => {
+export const OrderFilterPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
+  const { status, search } = useSelector(selectOrderState);
+
+  // 🔹 Sync URL → Redux on mount only
   useEffect(() => {
-    const statusParam = searchParams.get("status");
-    const searchParam = searchParams.get("search");
+    const statusParam = searchParams.get("status") ?? null;
+    const searchParam = searchParams.get("search") ?? null;
 
-    if (filters.status !== statusParam || filters.search !== searchParam) {
-      dispatch(
-        setOrderFilter({
-          status: statusParam || null,
-          search: searchParam || null,
-        })
-      );
-    }
-  }, [dispatch, searchParams, filters]);
+    if (status !== statusParam) dispatch(setStatusFilter(statusParam));
+    if (search !== searchParam) dispatch(setSearchFilter(searchParam));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // only run once on mount
 
-  const updateFilterParams = (key, value) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    if (value) {
-      newSearchParams.set(key, value);
-    } else {
-      newSearchParams.delete(key);
-    }
-    setSearchParams(newSearchParams);
-    dispatch(setOrderFilter({ [key]: value || null }));
-  };
+  // 🔹 Update URL and Redux
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
 
-  const handleSelection = (identifier, selectedOptionId) => {
-    updateFilterParams(identifier, selectedOptionId);
-  };
+      setSearchParams(newParams);
 
-  const handleSearch = (searchText) => {
-    updateFilterParams("search", searchText);
-  };
+      if (key === "status") dispatch(setStatusFilter(value));
+      if (key === "search")
+        dispatch(value ? setSearchFilter(value) : clearSearchFilter());
+    },
+    [dispatch, searchParams, setSearchParams]
+  );
 
-  const handleClearText = () => {
-    // Remove "search" from URL params
-    const newSearchParams = new URLSearchParams(searchParams);
-    newSearchParams.delete("search");
-    setSearchParams(newSearchParams);
+  // 🔹 Debounced search
+  const debouncedSearch = useMemo(() => {
+    const handler = debounce((text) => updateURLAndStore("search", text), 500);
+    return handler;
+  }, [updateURLAndStore]);
 
-    // Reset "search" in the Redux store
-    dispatch(setOrderFilter({ search: null }));
-  };
+  // cleanup debounce on unmount
+  useEffect(() => {
+    return () => debouncedSearch.cancel();
+  }, [debouncedSearch]);
+
+  // 🔹 Fire API automatically whenever filters change
+  useGetOrdersListQuery({ status, search });
 
   return (
     <div className={classes.box}>
       <div className={classes.box__content}>
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
-          onSearch={handleSearch}
-          searchTextFrmStore={filters.search}
-          searchFilter={filters.search != null}
-          onClear={handleClearText}
+          value={search}
+          onChange={debouncedSearch} // debounce input changes
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
         />
       </div>
 
       <div className={classes.box__content}>
-        <CustomSelect
-          name="status"
-          label="Select All"
-          options={optionData}
-          onSelection={handleSelection}
-          selectedId={filters.status || ""}
+        <CustomDropdown
+          id="status"
+          label="Select Status"
+          options={approvalStatusArray}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
     </div>
