@@ -24,6 +24,27 @@
   cursor: pointer;
 }
 
+.modal__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.modal__head__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6f3f;
+
+}
+
+
+.prioritized {
+  border: 1px solid #ffa000;
+  background: #fff8e1;
+}
+
 /* ---------- Modal Container ---------- */
 .modalContainer {
   display: flex;
@@ -31,7 +52,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   overflow: hidden;
-  background: #fff;
+  /* background: #fff; */
   font-family: "Poppins", sans-serif;
   
 }

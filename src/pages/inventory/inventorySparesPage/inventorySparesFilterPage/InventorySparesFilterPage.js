@@ -20,6 +20,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { useUpdatePriorityMutation } from "../../../../services/inventory/spares/inventorySparePriorityMutationSlice";
 import { toast } from "react-toastify";
 import classes from "./inventorySparesFilterPage.module.css";
+import { useGetInventorySparesPriorityQuery } from "../../../../services/inventory/spares/inventorySparePrioritySlice";
 
 /* ---------- Constants ---------- */
 const statuses = [
@@ -61,6 +62,10 @@ export const InventorySparesFilterPage = ({ filters }) => {
   );
 
   const [updatePriority, { isLoading }] = useUpdatePriorityMutation();
+
+  const { data, isSuccess } = useGetInventorySparesPriorityQuery();
+
+  console.log("priority:", data)
 
   /* ---------- Sync URL → Redux ---------- */
   useEffect(() => {
@@ -160,6 +165,10 @@ export const InventorySparesFilterPage = ({ filters }) => {
         title="Prioritize Seller and their lots"
         onClose={handleCloseModal}
       >
+        <div className={classes.modal__head}>
+          <h2 className={classes.modal__head__title}>{`Seller: ${data?.seller}`}</h2>
+          <h2 className={classes.modal__head__title}>{`Lot Id: ${data?.lotId}`}</h2>
+        </div>
         <div className={classes.modalContainer}>
           {/* LEFT: Sellers */}
           <div className={classes.sellerList}>
