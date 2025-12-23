@@ -8,7 +8,7 @@ import { useUpdateRetailerListMutation } from "../../../services/updateRetailerA
 
 import classes from "./retailerDetailPage.module.css";
 import { ImagePreview } from "../../../component/retailer/imagePreview/ImagePreview";
-import { FormSelect } from "../../../component/retailer/formSelect/FormSelect";
+
 import { FormInput } from "../../../component/retailer/formInput/FormInput";
 import { FormCheckboxChips } from "../../../component/retailer/formCheckBoxChip/FormCheckBoxChip";
 

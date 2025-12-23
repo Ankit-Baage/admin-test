@@ -10,7 +10,7 @@ import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSk
 
 export const RetailerListPage = () => {
   const appliedFilters = useSelector(selectRetailerState);
-  const { data, isSuccess } = useGetRetailersListQuery(appliedFilters);
+  const { isSuccess } = useGetRetailersListQuery(appliedFilters);
 
   const tableData = useSelector(selectRetailers);
 

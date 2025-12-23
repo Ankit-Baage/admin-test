@@ -16,8 +16,7 @@ export const ordersListSlice = apiSlice.injectEndpoints({
       query: (filters) => {
         const params = [];
         if (filters.status) params.push(`status=${filters.status}`);
-        if (filters.search)
-          params.push(`search=${encodeURIComponent(filters.search)}`);
+        if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
         return params.length ? `orders?${params.join("&")}` : "orders";
       },
       transformResponse: (response) => {
@@ -32,7 +31,6 @@ export const ordersListSlice = apiSlice.injectEndpoints({
         ...(result?.ids ?? []).map((id) => ({ type: "Orders", id })),
       ],
     }),
-
     getOrderById: builder.query({
       query: (id) => `orders/${id}`,
       transformResponse: (response) => {
