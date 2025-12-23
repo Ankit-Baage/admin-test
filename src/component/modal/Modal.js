@@ -132,7 +132,7 @@ export const Modal = () => {
         operationType === "Update"
           ? updateOrderList({
               payment_id: configData.payment_id,
-              status: data.status,
+              status: data.approval_status_code,
               url: data.url,
             }).unwrap()
           : null,
