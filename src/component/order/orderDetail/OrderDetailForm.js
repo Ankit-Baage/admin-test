@@ -17,7 +17,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
   const url = watch("url");
 
   const isApprovalChanged =
-    approvalStatus !== initialValues.approval_status_code; // ✅ condition
+    approvalStatus !== initialValues.approval_status_code;
 
   const handleFormSubmit = (e) => {
     e.preventDefault();

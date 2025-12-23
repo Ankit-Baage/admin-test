@@ -61,7 +61,8 @@
 }
 
 .submitBtn {
-  width: 100%;
+    width: max-content;
+ 
   padding: 10px 22px;
   cursor: pointer;
   color: #ffffff;
