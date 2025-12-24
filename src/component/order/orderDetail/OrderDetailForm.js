@@ -59,6 +59,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             watch={watch}
             setValue={setValue}
             register={register}
+            disabled
           />
           <FormInput
             id="transaction_id"
