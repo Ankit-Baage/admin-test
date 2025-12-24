@@ -2,15 +2,13 @@ import { useForm } from "react-hook-form";
 import { FormInput } from "../../shared/formElements/formInput/FormInput";
 import { FormCheckboxChips } from "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
 import { FormImagePreviewAndUpload } from "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
-import { FormTextarea } from "../../shared/formElements/formTextarea/FormTextarea";
+
 import classes from "./orderDetailForm.module.css";
+import { FormReadonlyContent } from "./formReadOnly/FormReadOnlyContent";
 
 export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
   const { register, watch, setValue } = useForm({
-    defaultValues: {
-      approval_status_code: initialValues.approval_status_code,
-      url: initialValues.url || "",
-    },
+    defaultValues: initialValues,
   });
 
   const approvalStatus = watch("approval_status_code");
@@ -38,10 +36,42 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
           <h3 className={classes.sectionTitle}>Order Info</h3>
 
           {/* Read-only fields */}
-          <FormInput id="order_id" label="Order ID" value={initialValues.order_id} readOnly />
-          <FormInput id="payment_id" label="Payment ID" value={initialValues.payment_id} readOnly />
-          <FormInput id="transaction_id" label="Transaction ID" value={initialValues.transaction_id} readOnly />
-          <FormInput id="rz_order_id" label="RazorPay Order ID" value={initialValues.rz_order_id} readOnly />
+          <FormInput
+            id="order_id"
+            label="Order ID"
+            value={initialValues.order_id}
+            readOnly
+          />
+          <FormInput
+            id="payment_id"
+            label="Payment ID"
+            value={initialValues.payment_id}
+            readOnly
+          />
+          <FormCheckboxChips
+            id="payment_status"
+            label="Payment"
+            options={[
+              { id: "Paid", label: "Paid" },
+              { id: "Pending", label: "Pending" },
+              { id: "Cancelled", label: "Cancelled" },
+            ]}
+            watch={watch}
+            setValue={setValue}
+            register={register}
+          />
+          <FormInput
+            id="transaction_id"
+            label="Transaction ID"
+            value={initialValues.transaction_id}
+            readOnly
+          />
+          <FormInput
+            id="rz_order_id"
+            label="RazorPay Order ID"
+            value={initialValues.rz_order_id}
+            readOnly
+          />
 
           {/* Editable checkbox */}
           <FormCheckboxChips
@@ -55,26 +85,29 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             setValue={setValue}
             register={register}
           />
+          <div className={classes.section}>
+            <h3 className={classes.sectionTitle}>Banner Image</h3>
+            <FormImagePreviewAndUpload
+              id="url"
+              url={url}
+              register={register}
+              setValue={setValue}
+            />
+          </div>
         </div>
 
         {/* RIGHT */}
         <div className={classes.rightSection}>
-          <h3 className={classes.sectionTitle}>Payment Details</h3>
-          <FormTextarea
-            id="payment_details"
+          <h3 className={classes.sectionTitle}>Payment Gateway Details</h3>
+          <FormReadonlyContent
+            id="paymentDetails"
             label="Payment Details"
-            rows={12}
-            value={initialValues.payment_details}
-            readOnly
+            content={initialValues?.payment_details}
           />
         </div>
       </div>
 
       {/* IMAGE */}
-      <div className={classes.section}>
-        <h3 className={classes.sectionTitle}>Banner Image</h3>
-        <FormImagePreviewAndUpload id="url" url={url} register={register} setValue={setValue} />
-      </div>
 
       {/* ACTIONS */}
       <div className={classes.actions}>
