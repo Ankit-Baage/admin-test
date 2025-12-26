@@ -8,11 +8,14 @@
 .inputBox {
   position: relative;
   width: 100%;
+  height: 100%;              /* 🔑 receives height from parent */
   padding: 12px;
   border: 1px solid #9b9b9b;
   border-radius: 6px;
   background: #ffffff;
+  box-sizing: border-box;
 }
+
 
 /* Locked visual */
 .readOnlyBox {
@@ -22,7 +25,9 @@
 
 /* ===================== Content ===================== */
 .content {
+  height: 100%;              /* 🔑 fills inputBox */
   overflow-y: auto;
+
   padding: 4px 0;
   box-sizing: border-box;
 
@@ -30,13 +35,11 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-
   color: #2f3567;
 
-  /* Prevent interaction */
-  pointer-events: none;
   user-select: text;
 }
+
 
 /* Scrollbar (optional polish) */
 .content::-webkit-scrollbar {

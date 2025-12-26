@@ -78,7 +78,7 @@ export const orderTableColumnsConfig = (handleNavigateToDetail) => [
       const status = getValue()?.toLowerCase().trim();
 
       const config = {
-        "pending": {
+        pending: {
           label: "Pending",
           bg: "#FFF4E5",
           color: "#FF9500",
@@ -97,7 +97,7 @@ export const orderTableColumnsConfig = (handleNavigateToDetail) => [
           border: "1px solid #C21313",
           Icon: ExclamationTriangleIcon,
         },
-        "cancelled": {
+        cancelled: {
           label: "Cancelled",
           bg: "#FDECEA",
           color: "#D92D20",
@@ -115,7 +115,7 @@ export const orderTableColumnsConfig = (handleNavigateToDetail) => [
           color: "#00A167",
           Icon: CheckCircleIcon,
         },
-        "failed": {
+        failed: {
           label: "Failed",
           bg: "#FDECEA",
           color: "#B42318",
@@ -186,7 +186,7 @@ export const orderTableColumnsConfig = (handleNavigateToDetail) => [
 ];
 
 // ---------------- REUSABLE COMPONENT ----------------
-const StatusPill = ({ label, bg, color, Icon, border }) => (
+export const StatusPill = ({ label, bg, color, Icon, border }) => (
   <div
     style={{
       display: "inline-flex",
@@ -196,6 +196,7 @@ const StatusPill = ({ label, bg, color, Icon, border }) => (
       borderRadius: "999px",
       fontSize: "12px",
       fontWeight: 500,
+      fontFamily: "Poppins, sans-serif",
       backgroundColor: bg,
       color,
       whiteSpace: "nowrap",

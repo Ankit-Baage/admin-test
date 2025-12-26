@@ -60,7 +60,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             value={initialValues.payment_id}
             readOnly
           />
-          <FormCheckboxChips
+          {/* <FormCheckboxChips
             id="payment_status"
             label="Payment"
             options={[
@@ -72,7 +72,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             setValue={setValue}
             register={register}
             disabled
-          />
+          /> */}
           <FormInput
             id="transaction_id"
             label="Transaction ID"
@@ -96,7 +96,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             register={register}
           />
           <div className={classes.section}>
-            <h3 className={classes.sectionTitle}>Banner Image</h3>
+            <h3 className={classes.sectionTitle}>Payment Image</h3>
             <FormImagePreviewAndUpload
               id="url"
               url={url}
@@ -113,6 +113,8 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             id="paymentDetails"
             label="Payment Details"
             content={initialValues?.payment_details}
+            style={{ height: "700px" }}
+            
           />
         </div>
       </div>
