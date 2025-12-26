@@ -40,6 +40,19 @@ export const RetailerDetailPage = () => {
     },
   });
 
+  const status = watch("p_status_id");
+
+  const verificationOptions = [
+    {
+      id: 3,
+      label: status === 3 || status === "3" ? "Verified" : "Verify",
+    },
+    {
+      id: 4,
+      label: status === 4 || status === "4" ? "Rejected" : "Reject",
+    },
+  ];
+
   // Fill form and store initial values when data loads
   useEffect(() => {
     if (!data) return;
@@ -90,7 +103,7 @@ export const RetailerDetailPage = () => {
         pan_image_url: values.pan_image_url,
         aadhar_image_url: values.aadhar_image_url,
       }).unwrap();
-      console.log(values)
+      console.log(values);
 
       toast.success("Retailer updated successfully!");
     } catch (e) {
@@ -171,11 +184,7 @@ export const RetailerDetailPage = () => {
           <div className={classes.singleField}>
             <FormCheckboxChips
               id="p_status_id"
-              // label="Choose Status"
-              options={[
-                { id: 3, label: "Verified" },
-                { id: 4, label: "Rejected" },
-              ]}
+              options={verificationOptions}
               register={register}
               watch={watch}
               setValue={setValue}

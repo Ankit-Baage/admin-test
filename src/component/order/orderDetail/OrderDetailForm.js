@@ -12,10 +12,22 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
   });
 
   const approvalStatus = watch("approval_status_code");
+
   const url = watch("url");
 
   const isApprovalChanged =
     approvalStatus !== initialValues.approval_status_code;
+
+  const approvalOptions = [
+    {
+      id: "1",
+      label: approvalStatus === "1" ? "Approved" : "Approve",
+    },
+    {
+      id: "2",
+      label: approvalStatus === "2" ? "Rejected" : "Reject",
+    },
+  ];
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
@@ -78,10 +90,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
           <FormCheckboxChips
             id="approval_status_code"
             label="Status"
-            options={[
-              { id: "1", label: "Approved" },
-              { id: "2", label: "Rejected" },
-            ]}
+            options={approvalOptions}
             watch={watch}
             setValue={setValue}
             register={register}
