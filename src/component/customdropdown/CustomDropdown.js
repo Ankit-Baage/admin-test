@@ -1,4 +1,3 @@
-// CustomDropdown.jsx
 import { useState, useRef, useEffect } from "react";
 import classes from "./customDropdown.module.css";
 
@@ -11,12 +10,7 @@ export const CustomDropdown = ({
   disabled = false,
 }) => {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState(selectedId);
   const dropdownRef = useRef(null);
-
-  useEffect(() => {
-    setValue(selectedId);
-  }, [selectedId]);
 
   useEffect(() => {
     const handler = (e) => {
@@ -27,10 +21,11 @@ export const CustomDropdown = ({
   }, []);
 
   const handleSelect = (option) => {
-    setValue(option.id);
+    onSelection?.(id, option.id);
     setOpen(false);
-    onSelection && onSelection(id, option.id);
   };
+
+  const selectedOption = options.find((o) => o.id === selectedId);
 
   return (
     <div className={classes.wrapper} ref={dropdownRef}>
@@ -39,12 +34,12 @@ export const CustomDropdown = ({
         onClick={() => !disabled && setOpen((p) => !p)}
       >
         <div className={classes.displayText}>
-          {value ? options.find((o) => o.id === value)?.label : ""}
+          {selectedOption?.label || ""}
         </div>
 
         <label
           className={`${classes.floatingLabel} ${
-            value || open ? classes.labelActive : ""
+            selectedId !== "" || open ? classes.labelActive : ""
           }`}
         >
           {label}
@@ -59,7 +54,7 @@ export const CustomDropdown = ({
             <li
               key={option.id}
               className={`${classes.option} ${
-                option.id === value ? classes.selectedOption : ""
+                option.id === selectedId ? classes.selectedOption : ""
               }`}
               onClick={() => handleSelect(option)}
             >

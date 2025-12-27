@@ -29,13 +29,12 @@ export const OrderFilterPage = () => {
 
   // 🔹 Sync URL → Redux on mount only
   useEffect(() => {
-    const statusParam = searchParams.get("status") ?? null;
-    const searchParam = searchParams.get("search") ?? null;
+    const statusParam = searchParams.get("status") ?? "";
+    const searchParam = searchParams.get("search") ?? "";
 
-    if (status !== statusParam) dispatch(setStatusFilter(statusParam));
-    if (search !== searchParam) dispatch(setSearchFilter(searchParam));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // only run once on mount
+    dispatch(setStatusFilter(statusParam));
+    dispatch(setSearchFilter(searchParam));
+  }, [searchParams, dispatch]);
 
   // 🔹 Update URL and Redux
   const updateURLAndStore = useCallback(
@@ -54,15 +53,7 @@ export const OrderFilterPage = () => {
   );
 
   // 🔹 Debounced search
-  const debouncedSearch = useMemo(() => {
-    const handler = debounce((text) => updateURLAndStore("search", text), 500);
-    return handler;
-  }, [updateURLAndStore]);
-
-  // cleanup debounce on unmount
-  useEffect(() => {
-    return () => debouncedSearch.cancel();
-  }, [debouncedSearch]);
+ 
 
   // 🔹 Fire API automatically whenever filters change
   useGetOrdersListQuery({ status, search });
@@ -73,7 +64,7 @@ export const OrderFilterPage = () => {
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
           value={search}
-          onChange={debouncedSearch} // debounce input changes
+         
           onSearch={(text) => updateURLAndStore("search", text)}
           onClear={() => updateURLAndStore("search", "")}
         />
@@ -84,7 +75,7 @@ export const OrderFilterPage = () => {
           id="status"
           label="Select Status"
           options={approvalStatusArray}
-          selectedId={status || ""}
+          selectedId={status ?? ""} // <-- FIX
           onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>

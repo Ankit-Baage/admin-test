@@ -1,80 +1,63 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   setCancellationStatusFilter,
   setCancellationSearchFilter,
   clearCancellationSearchFilter,
+  selectCancellationState,
 } from "../../../store/cancellationFilterSlice";
 
-import { SearchInput } from "../../../component/searchInput/SearchInput";
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 import classes from "./cancellationFilterPage.module.css";
+import { debounce } from "lodash";
+import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
 
 // IMPORTANT: IDs must be strings (URL params are strings)
 const cancellationStatusOptions = [
   { id: "", label: "Select Status" },
+  { id: "0", label: "Pending" },
   { id: "1", label: "Approved" },
   { id: "2", label: "Rejected" },
 ];
 
-export const CancellationFilterPage = ({ filters }) => {
+export const CancellationFilterPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const { status, search } = useSelector(selectCancellationState);
   const dispatch = useDispatch();
 
   // 🔹 Sync URL → Redux
   useEffect(() => {
-    const statusParam = searchParams.get("status");
-    const searchParam = searchParams.get("search");
+    const statusParam = searchParams.get("status") ?? "";
+    const searchParam = searchParams.get("search") ?? "";
 
-    if (filters.status !== statusParam) {
-      dispatch(setCancellationStatusFilter(statusParam));
-    }
+    dispatch(setCancellationStatusFilter(statusParam));
+    dispatch(setCancellationSearchFilter(searchParam));
+  }, [searchParams, dispatch]);
 
-    if (filters.search !== searchParam) {
-      dispatch(setCancellationSearchFilter(searchParam));
-    }
-  }, [dispatch, searchParams, filters.status, filters.search]);
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
 
-  // 🔹 Status dropdown handler
-  const handleSelection = (key, value) => {
-    const newSearchParams = new URLSearchParams(searchParams);
+      setSearchParams(newParams);
 
-    if (value) {
-      newSearchParams.set("status", value);
-      dispatch(setCancellationStatusFilter(value));
-    } else {
-      newSearchParams.delete("status");
-      dispatch(setCancellationStatusFilter(null));
-    }
+      if (key === "status") dispatch(setCancellationStatusFilter(value));
+      if (key === "search")
+        dispatch(
+          value
+            ? setCancellationSearchFilter(value)
+            : clearCancellationSearchFilter()
+        );
+    },
+    [dispatch, searchParams, setSearchParams]
+  );
 
-    setSearchParams(newSearchParams);
-  };
+ 
 
-  // 🔹 Search handler
-  const handleSearch = (searchText) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-
-    if (searchText) {
-      newSearchParams.set("search", searchText);
-      dispatch(setCancellationSearchFilter(searchText));
-    } else {
-      newSearchParams.delete("search");
-      dispatch(clearCancellationSearchFilter());
-    }
-
-    setSearchParams(newSearchParams);
-  };
-
-  // 🔹 Clear search (❌ icon)
-  const handleClearText = () => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    newSearchParams.delete("search");
-    setSearchParams(newSearchParams);
-
-    dispatch(clearCancellationSearchFilter());
-  };
 
   return (
     <div className={classes.box}>
@@ -82,10 +65,9 @@ export const CancellationFilterPage = ({ filters }) => {
       <div className={classes.box__content}>
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
-          onSearch={handleSearch}
-          searchTextFrmStore={filters.search}
-          searchFilter={filters.search != null}
-          onClear={handleClearText}
+          value={search}
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
         />
       </div>
 
@@ -95,8 +77,8 @@ export const CancellationFilterPage = ({ filters }) => {
           id="status"
           label="Select Status"
           options={cancellationStatusOptions}
-          selectedId={filters.status || ""}
-          onSelection={handleSelection}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
     </div>
