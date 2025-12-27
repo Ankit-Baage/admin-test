@@ -94,7 +94,7 @@ export const orderTableColumnsConfig = (handleNavigateToDetail) => [
           label: "Cancellation Requested",
           bg: "#FFF0F6",
           color: "#C21313",
-          border: "1px solid #C21313",
+          // border: "1px solid #C21313",
           Icon: ExclamationTriangleIcon,
         },
         cancelled: {

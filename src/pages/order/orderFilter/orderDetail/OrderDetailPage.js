@@ -19,7 +19,7 @@ import { CategoryPageSkeleton } from "../../../../component/skeleton/CategoryPag
 import { OrderDetailForm } from "../../../../component/order/orderDetail/OrderDetailForm";
 import classes from "./orderDetailPage.module.css";
 
-const config = {
+const orderconfig = {
   pending: {
     label: "Pending",
     bg: "#FFF4E5",
@@ -65,6 +65,33 @@ const config = {
   },
 };
 
+const paymentConfig = {
+  pending: {
+    label: "Pending",
+    bg: "#FFF4E5",
+    color: "#FF9500",
+    Icon: ClockIcon,
+  },
+  paid: {
+    label: "Paid",
+    bg: "#E6F7EF",
+    color: "#00A167",
+    Icon: CheckCircleIcon,
+  },
+  cancelled: {
+    label: "Cancelled",
+    bg: "#FDECEA",
+    color: "#D92D20",
+    Icon: XCircleIcon,
+  },
+  failed: {
+    label: "Failed",
+    bg: "#FDECEA",
+    color: "#D92D20",
+    Icon: XCircleIcon,
+  },
+};
+
 export const OrderDetailPage = () => {
   const { orderId } = useParams();
   const navigate = useNavigate();
@@ -93,18 +120,25 @@ export const OrderDetailPage = () => {
     }
   };
 
-  const statusKey = orderDetail?.order_status?.toLowerCase();
-  const statusConfig = config[statusKey];
+ const orderStatusKey = orderDetail?.order_status?.toLowerCase() ?? "";
+const orderStatusConfig = orderconfig[orderStatusKey];
 
+const paymentStatusKey = orderDetail?.payment_status?.toLowerCase() ?? "";
+const paymentStatusConfig = paymentConfig[paymentStatusKey];
   return isSuccess ? (
     <div className={classes.wrapper}>
       <div className={classes.page}>
         <h2
           className={classes.pageTitle}
         >{`Order ID: ${orderDetail.order_id}`}</h2>
+
         <div className={classes.page__payment}>
-          <h2 className={classes.page__payment__title}>Payment Status: </h2>
-          {statusConfig && <StatusPill {...statusConfig} />}
+          <h2 className={classes.page__payment__title}>Order: </h2>
+          {orderStatusConfig && <StatusPill {...orderStatusConfig} />}
+        </div>
+        <div className={classes.page__payment}>
+          <h2 className={classes.page__payment__title}>Payment: </h2>
+          {paymentStatusConfig && <StatusPill {...paymentStatusConfig} />}
         </div>
       </div>
 
