@@ -1,10 +1,7 @@
 import { apiSlice } from "../apiSlice";
-import { selectAllBlogs } from "./blogApiSlice";
-
 
 export const blogMutationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-
     /* ---------------- UPDATE BLOG ---------------- */
     updateBlog: builder.mutation({
       query: ({ id, ...updatedFields }) => ({
@@ -13,24 +10,11 @@ export const blogMutationApi = apiSlice.injectEndpoints({
         body: updatedFields,
       }),
 
-      // Optimistic update
-      async onQueryStarted({ id, ...updatedFields }, { dispatch, queryFulfilled, getState }) {
-        // Get current cached blogs
-        const patchResult = dispatch(
-          apiSlice.util.updateQueryData("getBlogList", selectAllBlogs(getState()), (draft) => {
-            const blog = draft.entities[id];
-            if (blog) {
-              Object.assign(blog, updatedFields);
-            }
-          })
-        );
-
-        try {
-          await queryFulfilled; // wait for backend
-        } catch {
-          patchResult.undo(); // rollback if fails
-        }
-      },
+      // 👉 invalidate list + detail
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Blog", id },
+        { type: "Blog", id: "LIST" },
+      ],
     }),
 
     /* ---------------- DELETE BLOG ---------------- */
@@ -40,21 +24,10 @@ export const blogMutationApi = apiSlice.injectEndpoints({
         method: "DELETE",
       }),
 
-      async onQueryStarted(id, { dispatch, queryFulfilled, getState }) {
-        // Optimistically remove blog
-        const patchResult = dispatch(
-          apiSlice.util.updateQueryData("getBlogList", selectAllBlogs(getState()), (draft) => {
-            delete draft.entities[id];
-            draft.ids = draft.ids.filter((blogId) => blogId !== id);
-          })
-        );
-
-        try {
-          await queryFulfilled;
-        } catch {
-          patchResult.undo();
-        }
-      },
+      invalidatesTags: (result, error, id) => [
+        { type: "Blog", id },
+        { type: "Blog", id: "LIST" },
+      ],
     }),
 
     /* ---------------- ADD BLOG ---------------- */
@@ -65,25 +38,8 @@ export const blogMutationApi = apiSlice.injectEndpoints({
         body: newBlog,
       }),
 
-      async onQueryStarted(newBlog, { dispatch, queryFulfilled, getState }) {
-        // Optimistically add blog with temporary ID
-        const tempId = `temp-${Date.now()}`;
-        const patchResult = dispatch(
-          apiSlice.util.updateQueryData("getBlogList", selectAllBlogs(getState()), (draft) => {
-            draft.entities[tempId] = { id: tempId, ...newBlog };
-            draft.ids.push(tempId);
-          })
-        );
-
-        try {
-          await queryFulfilled;
-          // optionally: replace tempId with real ID if backend returns it
-        } catch {
-          patchResult.undo();
-        }
-      },
+      invalidatesTags: [{ type: "Blog", id: "LIST" }],
     }),
-
   }),
 });
 

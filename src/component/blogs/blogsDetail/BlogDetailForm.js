@@ -104,6 +104,20 @@ export const BlogDetailForm = ({
             error={errors.status?.message}
             required
           />
+          <FormCheckboxChips
+            id="is_featured"
+            label="Blog Type"
+            options={[
+              { id: 0, label: "Normal" },
+              { id: 1, label: "Featured" },
+            ]}
+            watch={watch}
+            setValue={setValue}
+            register={register}
+            validation={{ required: "Status is required" }}
+            error={errors.status?.message}
+            required
+          />
         </div>
         <FormTextarea
           id="seo_description"
