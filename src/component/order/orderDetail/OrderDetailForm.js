@@ -85,6 +85,12 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             value={initialValues.rz_order_id}
             readOnly
           />
+          <FormInput
+            id="total_amount"
+            label="Total Amount"
+            value={initialValues.total_amount}
+            readOnly
+          />
 
           {/* Editable checkbox */}
           <FormCheckboxChips
@@ -113,7 +119,7 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
             id="paymentDetails"
             label="Payment Details"
             content={initialValues?.payment_details}
-            style={{ height: "700px" }}
+            style={{ height: "848px" }}
             
           />
         </div>
