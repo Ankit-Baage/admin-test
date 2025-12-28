@@ -4,14 +4,12 @@ import { useSelector } from "react-redux";
 import { CategoryPageSkeleton } from "../../component/skeleton/CategoryPageSkeleton";
 import { CancellationTablePage } from "./cancellationTable/cancellationTablePage";
 import { CancellationFilterPage } from "./cancellationFilter/CancellationFilterPage";
-import {
-    selectCancellations,
-    useGetCancellationsListQuery,
-} from "../../services/cancellationApiSlice";
-import { selectCancellationState } from "../../store/cancellationFilterSlice";
-import classes from "./cancellationPage.module.css";
 
-export const CancellationPage = () => {
+import { selectCancellationState } from "../../store/cancellationFilterSlice";
+import { selectCancellations, useGetCancellationsListQuery } from "../../services/cancellation/cancellationApiSlice";
+import classes from "./cancellationListPage.module.css";
+
+export const CancellationListPage = () => {
   const appliedFilters = useSelector(selectCancellationState);
   const { isSuccess } = useGetCancellationsListQuery(appliedFilters);
 
@@ -19,7 +17,7 @@ export const CancellationPage = () => {
 
   return isSuccess ? (
     <div className={classes.box}>
-      <CancellationFilterPage filters ={appliedFilters}/>
+      <CancellationFilterPage/>
       <CancellationTablePage data={tableData} />
     </div>
   ) : (

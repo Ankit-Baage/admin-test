@@ -1,6 +1,7 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
-import { apiSlice } from "./apiSlice";
-import { buildQueryString } from "../utils/buildQueryString";
+import { apiSlice } from "../apiSlice";
+
+
 
 // Create an adapter for the cancellations list
 const cancellationsListAdapter = createEntityAdapter({
@@ -14,8 +15,12 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     // ✅ Fetch list of cancellations
     getCancellationsList: builder.query({
-      query: (filters) =>
-        buildQueryString("orders/cancellation_requests", filters),
+      query: (filters) => {
+        const params = [];
+        if (filters.status) params.push(`status=${filters.status}`);
+        if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
+        return params.length ? `cancellations?${params.join("&")}` : "cancellations";
+      },
       transformResponse: (responseData) => {
         const loadedCancellationsList = responseData.data.map((item) => ({
           ...item,

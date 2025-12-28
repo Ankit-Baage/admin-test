@@ -63,16 +63,16 @@ export const withoutDropdowns = [
     path: "advertisement",
   },
   {
-    id: "payment_verification",
+    id: "orders",
     image: payment,
-    name: "Payment Verification",
+    name: "Orders",
     path: "orders",
   },
   {
-    id: "cancellation_request",
+    id: "cancellations",
     image: payment,
-    name: "Cancellation Requests",
-    path: "cancellation",
+    name: "Cancellations",
+    path: "cancellations",
   },
   {
     id: "refund_request",
@@ -81,16 +81,16 @@ export const withoutDropdowns = [
     path: "refund",
   },
   {
-    id: "profile_verification",
+    id: "retailers",
     image: profile,
-    name: "Profile Verification",
+    name: "Retilers",
     path: "retailers",
   },
   {
-    id: "coupon",
+    id: "coupons",
     image: coupon,
-    name: "Manage Coupons",
-    path: "coupon",
+    name: "Coupons",
+    path: "coupons",
   },
   {
     id: "blogs",
