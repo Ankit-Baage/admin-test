@@ -7,30 +7,25 @@ import { store } from "./store";
 import { ActionModal } from "./component/actionModal/ActionModal";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.css";
-import PriorityModal from "./component/priorityModal/PriorityModal";
+
 
 import { MediaPreview } from "./component/mediaPreview/MediaPreview";
 import "./index.css";
 import { MastersVrpActionModal } from "./component/mastersActionModal/MastersVrpActionModal";
-import { VariantModal } from "./component/variantModal/VariantModal";
-import { OrderActionModal } from "./component/orderActionModal/OrderActionModal";
-import { RetailerActionModal } from "./component/retailerActionModal/RetailerActionModal";
-import { Modal } from "./component/modal/Modal";
 
+import { Modal } from "./component/modal/Modal";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <Modal/>
-      <RetailerActionModal />
-      <OrderActionModal />
-      <PriorityModal />
+      {/* <Modal />
+
       <ActionModal />
-     
+
       <MediaPreview />
-      <MastersVrpActionModal />
-      <VariantModal />
+      <MastersVrpActionModal /> */}
+
       <App />
       <ToastContainer
         autoClose={2000}

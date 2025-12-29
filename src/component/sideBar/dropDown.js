@@ -83,7 +83,7 @@ export const withoutDropdowns = [
   {
     id: "retailers",
     image: profile,
-    name: "Retilers",
+    name: "Retailers",
     path: "retailers",
   },
   {

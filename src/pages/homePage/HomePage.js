@@ -37,7 +37,7 @@ const buttonGroups = [
       path: null,
     },
     buttons: [
-      { id: "1-1", image: spare, title: "spares", path: "spares" },
+      { id: "1-1", image: spare, title: "spares", path: "/inventory/spares" },
       { id: "1-2", image: vrp, title: "VRP", path: "vrp" },
       { id: "1-3", image: new_phone, title: "New Phones", path: "new_phones" },
       { id: "1-4", image: openBox, title: "Open Box", path: "open_box" },

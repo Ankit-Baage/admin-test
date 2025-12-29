@@ -5,16 +5,16 @@ import {
   CheckCircleIcon,
   ClockIcon,
   XCircleIcon,
-
 } from "@heroicons/react/24/solid";
 
 import { useGetCancellationByIdQuery } from "../../../services/cancellation/cancellationApiSlice";
-import { usePatchCancellationStatusMutation } from "../../../services/cancellation/cancellationApiSlice";
+
 import { CancellationDetailForm } from "../../../component/cancellations/cancellationDetail/CancellationDetailForm";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
 
 import classes from "./cancellationDetailPage.module.css";
 import { StatusPill } from "../../order/orderTable/orderTableColumnsConfig";
+import { usePatchCancellationStatusMutation } from "../../../services/cancellation/cancellationMutationApiSlice";
 
 const cancelledOrderconfig = {
   "cancellation requested": {
@@ -59,8 +59,9 @@ export const CancellationDetailPage = () => {
   const handleUpdate = async (payload) => {
     try {
       const response = await updateCancellation({
-        id: cancellationId,
-        patchData: payload,
+        id: payload.order_id,
+        order_status: payload.order_status,
+        remarks: payload.remarks,
       }).unwrap();
 
       toast.success(

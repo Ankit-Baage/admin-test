@@ -7,19 +7,21 @@ const retailerFilterSlice = createSlice({
     search:null,
   },
   reducers: {
-    setRetailerFilter: (state, action) => {
-      state.status = action.payload.status || null;
-      state.search = action.payload.search || null;
+    setStatusFilter: (state, action) => {
+      state.status = action.payload ?? null;
     },
 
-    clearRetailerFilters: (state) => {
-      state.status = null;
+    setSearchFilter: (state, action) => {
+      state.search = action.payload ?? null;
+    },
+
+    clearSearchFilter: (state) => {
       state.search = null;
     },
   },
 });
 
-export const { setRetailerFilter, clearRetailerFilters } = retailerFilterSlice.actions;
+export const {  setStatusFilter, setSearchFilter, clearSearchFilter} = retailerFilterSlice.actions;
 
 export const selectRetailerState = (state) =>
   state.retailerFilter;

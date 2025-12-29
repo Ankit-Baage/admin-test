@@ -1,76 +1,64 @@
-import React, { useEffect } from "react";
-import classes from "./retailerFilterPage.module.css";
-import { SearchInput } from "../../../component/searchInput/SearchInput";
-
+import React, { useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { setRetailerFilter } from "../../../store/retailerFilterSlice";
+import { useDispatch, useSelector } from "react-redux";
+
+import { selectRetailerState } from "../../../store/retailer/retailerFilterSlice";
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
+import {
+  clearSearchFilter,
+  setSearchFilter,
+  setStatusFilter,
+} from "../../../store/retailer/retailerFilterSlice";
+import classes from "./retailerFilterPage.module.css";
+import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
+import { useGetRetailersListQuery } from "../../../services/retailers/retailersApiSlice";
 
 const statusData = [
-  { id: "", label: "Select Module" },
+  { id: "", label: "Select Status" },
   { id: "1", label: "Incomplete" },
   { id: "2", label: "Pending for verification" },
   { id: "3", label: "Verified" },
   { id: "4", label: "Rejected" },
 ];
 
-export const RetailersFilterPage = ({ filters }) => {
+export const RetailersFilterPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
+  const { status, search } = useSelector(selectRetailerState);
   useEffect(() => {
-    const statusParam = searchParams.get("status");
-    const searchParam = searchParams.get("search");
+    const statusParam = searchParams.get("status") ?? "";
+    const searchParam = searchParams.get("search") ?? "";
 
-    if (filters.status !== statusParam || filters.search !== searchParam) {
-      dispatch(
-        setRetailerFilter({
-          status: statusParam || null,
-          search: searchParam || null,
-        })
-      );
-    }
-  }, [dispatch, searchParams, filters]);
+    dispatch(setStatusFilter(statusParam));
+    dispatch(setSearchFilter(searchParam));
+  }, [searchParams, dispatch]);
 
-  const updateFilterParams = (key, value) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    if (value) {
-      newSearchParams.set(key, value);
-    } else {
-      newSearchParams.delete(key);
-    }
-    setSearchParams(newSearchParams);
-    dispatch(setRetailerFilter({ [key]: value || null }));
-  };
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
 
-  const handleSelection = (identifier, selectedOptionId) => {
-    updateFilterParams(identifier, selectedOptionId);
-  };
+      setSearchParams(newParams);
 
-  const handleSearch = (searchText) => {
-    updateFilterParams("search", searchText);
-  };
+      if (key === "status") dispatch(setStatusFilter(value));
+      if (key === "search")
+        dispatch(value ? setSearchFilter(value) : clearSearchFilter());
+    },
+    [dispatch, searchParams, setSearchParams]
+  );
 
-  const handleClearText = () => {
-    // Remove "search" from URL params
-    const newSearchParams = new URLSearchParams(searchParams);
-    newSearchParams.delete("search");
-    setSearchParams(newSearchParams);
-
-    // Reset "search" in the Redux store
-    dispatch(setRetailerFilter({ search: null }));
-  };
+  useGetRetailersListQuery({ status, search });
 
   return (
     <div className={classes.box}>
       {/* Search Input */}
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Name or Phone No."
-          onSearch={handleSearch}
-          searchTextFrmStore={filters.search}
-          searchFilter={filters.search != null}
-          onClear={handleClearText}
+          placeholder="Search by name or phone number"
+          value={search}
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
         />
       </div>
 
@@ -85,10 +73,10 @@ export const RetailersFilterPage = ({ filters }) => {
         /> */}
         <CustomDropdown
           id="status"
-          label="Select Module"
+          label="Select Status"
           options={statusData}
-          selectedId={filters.status || ""}
-          onSelection={handleSelection}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
     </div>

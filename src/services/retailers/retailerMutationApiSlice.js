@@ -1,5 +1,5 @@
-import { apiSlice } from "./apiSlice";
-import { toast } from "react-toastify";
+import { apiSlice } from "../apiSlice";
+
 
 export const updateRetailerApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

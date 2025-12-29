@@ -24,6 +24,7 @@ export const CancellationDetailForm = ({
 
   // Watch form values
   const orderStatus = watch("order_status");
+const isDisabled = initialValues.order_status_label !== "Cancellation Requested"
 
   // Submit handler
   const handleFormSubmit = (data) => {
@@ -50,7 +51,7 @@ export const CancellationDetailForm = ({
 
             <FormInput
               label="Ordered On"
-              value={formatDate(initialValues.transaction_id)}
+              value={formatDate(initialValues.ordered_on)}
               readOnly
             />
 
@@ -90,7 +91,7 @@ export const CancellationDetailForm = ({
         <button
           type="submit"
           className={classes.submitBtn}
-          disabled={isSubmitting || !orderStatus}
+          disabled={isSubmitting || !orderStatus ||isDisabled}
         >
           {isSubmitting ? "Updating..." : "Update Order"}
         </button>

@@ -1,10 +1,11 @@
-import { apiSlice } from "./apiSlice";
+import { apiSlice } from "../apiSlice";
+
 
 export const cancellationMutationApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     patchCancellationStatus: builder.mutation({
       query: ({ id, order_status, remarks }) => ({
-        url: `cancellations`,
+        url: `cancellations/${id}`,
         method: "PATCH",
         body: {
           order_id: id,

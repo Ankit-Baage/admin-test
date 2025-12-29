@@ -1,8 +1,6 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
 import { apiSlice } from "../apiSlice";
 
-
-
 // Create an adapter for the cancellations list
 const cancellationsListAdapter = createEntityAdapter({
   selectId: (cancellation) => cancellation.id,
@@ -10,16 +8,20 @@ const cancellationsListAdapter = createEntityAdapter({
 
 const initialState = cancellationsListAdapter.getInitialState();
 
-// Define the slice
+// Define the slice (ONLY QUERIES)
 export const cancellationsListSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     // ✅ Fetch list of cancellations
     getCancellationsList: builder.query({
-      query: (filters) => {
+      query: (filters = {}) => {
         const params = [];
         if (filters.status) params.push(`status=${filters.status}`);
-        if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
-        return params.length ? `cancellations?${params.join("&")}` : "cancellations";
+        if (filters.search)
+          params.push(`search=${encodeURIComponent(filters.search)}`);
+
+        return params.length
+          ? `cancellations?${params.join("&")}`
+          : "cancellations";
       },
       transformResponse: (responseData) => {
         const loadedCancellationsList = responseData.data.map((item) => ({
@@ -35,7 +37,10 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
         result
           ? [
               { type: "cancellations", id: "cancellationsList" },
-              ...result.ids.map((id) => ({ type: "cancellations", id })),
+              ...result.ids.map((id) => ({
+                type: "cancellations",
+                id,
+              })),
             ]
           : [{ type: "cancellations", id: "cancellationsList" }],
     }),
@@ -48,60 +53,19 @@ export const cancellationsListSlice = apiSlice.injectEndpoints({
         { type: "cancellations", id: cancellationId },
       ],
     }),
-
-    patchCancellationStatus: builder.mutation({
-      query: ({ id, order_status, remarks }) => ({
-        url: `orders/cancellation_requests`,
-        method: "PATCH",
-        body: { order_id: id, order_status, ...(remarks && { remarks }) },
-      }),
-      // transformResponse: (response) => {
-      //   console.log("Cancellation PATCH response:", response);
-      //   return response?.data;
-      // },
-      onQueryStarted: async (
-        { id, order_status, remarks, filters },
-        { dispatch, queryFulfilled }
-      ) => {
-        try {
-          const { data: updatedCancellation } = await queryFulfilled;
-
-          dispatch(
-            apiSlice.util.updateQueryData(
-              "getCancellationsList",
-              filters || {},
-              (draft) => {
-                const existing = draft.entities[id];
-                if (existing) {
-                  Object.assign(existing, updatedCancellation);
-                }
-              }
-            )
-          );
-        } catch (err) {
-          console.error("Failed to update cancellation:", err);
-        }
-      },
-      invalidatesTags: (result, error, { id }) => [
-        { type: "cancellations", id },
-        { type: "cancellations", id: "cancellationsList" },
-        { type: "ProfilePaymentSummary" },
-      ],
-    }),
   }),
 });
 
-// Export hooks for API calls
+// Export hooks
 export const {
   useGetCancellationsListQuery,
   useGetCancellationByIdQuery,
-  usePatchCancellationStatusMutation,
 } = cancellationsListSlice;
 
-// Select the cancellation filter state
+/* ---------------- SELECTORS ---------------- */
+
 const cancellationFilter = (state) => state.cancellationFilter;
 
-// ✅ Select filtered cancellations from the state
 const selectCancellationListResult = createSelector(
   [cancellationFilter, (state) => state],
   (filter, state) =>
@@ -113,10 +77,9 @@ const selectCancellationListResult = createSelector(
 
 const selectCancellationsListData = createSelector(
   [selectCancellationListResult],
-  (cancellationListResult) => cancellationListResult?.data ?? initialState
+  (result) => result?.data ?? initialState
 );
 
-// ✅ Adapter selectors for cancellations
 export const {
   selectAll: selectCancellations,
   selectById: selectCancellationById,

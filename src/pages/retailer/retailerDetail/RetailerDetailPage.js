@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { useGetRetailerByIdQuery } from "../../../services/retailersApiSlice";
-import { useUpdateRetailerListMutation } from "../../../services/updateRetailerApiSlice";
+import { useGetRetailerByIdQuery } from "../../../services/retailers/retailersApiSlice";
+import { useUpdateRetailerListMutation } from "../../../services/retailers/retailerMutationApiSlice";
 
 import classes from "./retailerDetailPage.module.css";
 import { ImagePreview } from "../../../component/retailer/imagePreview/ImagePreview";

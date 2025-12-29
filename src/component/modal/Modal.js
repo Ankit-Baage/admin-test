@@ -11,21 +11,15 @@ import {
 import classes from "./modal.module.css";
 import { onClose } from "../../store/actionModalSlice";
 import { PriorityPortal } from "../priorityPortal/PriorityPortal";
-import { useUpdateRetailerListMutation } from "../../services/updateRetailerApiSlice";
-import { useUpdateOrderListMutation } from "../../services/updateOrderApiSlice";
 import { formConfig } from "../dynamicForm/formConfig";
-import {
-  useAddAdvertisementMutation,
-  useDeleteAdvertisementListMutation,
-  useUpdateAdvertisementListMutation,
-} from "../../services/updateAdvertisementSlice";
+
 import {
   useCreateCouponMutation,
   useDeleteCouponMutation,
   useUpdateCouponMutation,
 } from "../../services/couponApiSlice";
 import { convertToTimestamp } from "../../utils/dateFormatter";
-import { usePatchCancellationStatusMutation } from "../../services/cancellationApiSlice";
+
 import { usePatchRefundStatusMutation } from "../../services/refundApiSlice";
 
 export const Modal = () => {
@@ -36,17 +30,10 @@ export const Modal = () => {
   const [rejectRequest] = useRejectRequestMutation();
   const [approveRequest] = useApproveRequestMutation();
 
-  const [updateRetailerList] = useUpdateRetailerListMutation();
-  const [updateOrderList] = useUpdateOrderListMutation();
-  const [deleteAdvertisementList] = useDeleteAdvertisementListMutation();
-  const [addAdvertisement] = useAddAdvertisementMutation();
-  const [updateAdvertisementList] = useUpdateAdvertisementListMutation();
-
   const [addCoupon] = useCreateCouponMutation();
   const [updateCoupon] = useUpdateCouponMutation();
   const [deleteCoupon] = useDeleteCouponMutation();
 
-  const [updateCancellationStatus] = usePatchCancellationStatusMutation();
   const [updateRefundStatus] = usePatchRefundStatusMutation();
 
   const modalConfig = useMemo(() => {
@@ -122,74 +109,12 @@ export const Modal = () => {
           remarks: data.remarks,
         }).unwrap(),
 
-      retailer: async (data) =>
-        updateRetailerList({
-          id: configData?.id,
-          status: data.status,
-        }).unwrap(),
-
-      order: async (data) =>
-        operationType === "Update"
-          ? updateOrderList({
-              payment_id: configData.payment_id,
-              status: data.approval_status_code,
-              url: data.url,
-            }).unwrap()
-          : null,
-      cancellation: async (data) =>
-        updateCancellationStatus({
-          order_id: configData?.id,
-          id: configData?.id,
-          order_status: configData?.order_status,
-          ...(data?.remarks && { remarks: data.remarks }),
-        }).unwrap(),
       refund: async (data) =>
-        // console.log("refund Modal", {
-        //   // ...data,
-        //   shipment_id: configData?.id,
-        //   status: configData?.status,
-        //   remarks:data?.remarks
-        // }),
         updateRefundStatus({
           id: configData?.id,
           status: configData?.status,
           remarks: data.remarks,
         }).unwrap(),
-      advertisement: async (data) => {
-        if (operationType === "Add") {
-          console.log("add", data);
-          return addAdvertisement({
-            sequence: data.sequence,
-            category: data.module,
-            page: data.page,
-            url: data.url,
-            url_2: data.url_2,
-            media_type: data.mediaType,
-            params: data.params,
-            navigate_to_page: data.navigateTo,
-            alt: data.alt,
-            tag: data.tag,
-          }).unwrap();
-        } else if (operationType === "Update") {
-          console.log("update", data);
-
-          return updateAdvertisementList({
-            id: configData.id,
-            sequence: data.sequence,
-            category: data.module,
-            page: data.page,
-            url: data.url,
-            url_2: data.url_2,
-            media_type: data.mediaType,
-            params: data.params,
-            navigate_to_page: data.navigateTo,
-            alt: data.alt,
-              tag: data.tag,
-          }).unwrap();
-        } else {
-          return deleteAdvertisementList({ id: configData.id }).unwrap();
-        }
-      },
 
       coupon: async (data) => {
         if (operationType === "Add") {
@@ -239,24 +164,16 @@ export const Modal = () => {
       },
     }),
     [
-      addAdvertisement,
       addCoupon,
-      configData?.category,
+      configData.category,
       configData?.id,
-      configData?.order_status,
-      configData?.payment_id,
-      configData?.request_id,
+      configData.request_id,
       configData?.status,
-      deleteAdvertisementList,
       deleteCoupon,
       operationType,
       rejectRequest,
-      updateAdvertisementList,
-      updateCancellationStatus,
       updateCoupon,
-      updateOrderList,
       updateRefundStatus,
-      updateRetailerList,
     ]
   );
 
@@ -331,16 +248,6 @@ export const Modal = () => {
                   primaryButtonLabel={uiData?.primaryButtonLabel}
                   secondaryButtonLabel={uiData?.secondaryButtonLabel}
                   disabled={configData.disabled}
-                />
-              ) : component === "PriorityPortal" ? (
-                <PriorityPortal
-                  heading={uiData?.heading}
-                  // priorityData={priorityConfig}
-                  // onSubmit={handlePrioritySubmit}
-                  priorityConfig={configData}
-                  onClose={handleClose}
-                  primaryButtonLabel={uiData?.primaryButtonLabel}
-                  secondaryButtonLabel={uiData?.secondaryButtonLabel}
                 />
               ) : null}
             </motion.div>

@@ -18,7 +18,7 @@ import orderFilterReducer from "./orderFilterSlice";
 import cancellationFilterReducer from "./cancellationFilterSlice";
 import refundFilterReducer from "./refundFilterSlice";
 import orderActionModalReducer from "./orderActionModalSlice";
-import retailerFilterReducer from "./retailerFilterSlice";
+import retailerFilterReducer from "./retailer/retailerFilterSlice";
 import retailerActionModalReducer from "./retailerActionModalSlice";
 import modalReducer from "./modalSlice";
 import orderIdReducer from "./orderIdSlice";
@@ -27,7 +27,7 @@ import productListReducer from "./productListFilterSlice";
 import masterSpareFilterreducer from "./master/masterSpareSlice";
 import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
-import blogFilterReducer from "./blog/blogFilterSlice"
+import blogFilterReducer from "./blog/blogFilterSlice";
 
 const appReducer = combineReducers({
   auth: authReducer,
