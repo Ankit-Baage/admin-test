@@ -95,7 +95,7 @@ const router = createBrowserRouter([
             ],
           },
 
-          { path: "coupon", element: <CouponPage /> },
+          { path: "coupons", element: <CouponPage /> },
           { path: "specs", element: <FormFieldArray /> },
 
           {
