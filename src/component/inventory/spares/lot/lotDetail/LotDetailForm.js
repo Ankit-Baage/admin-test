@@ -172,6 +172,19 @@ export const LotDetailForm = ({
           setValue={setValue}
         />
       </div>
+      <div className={classes.section}>
+        <h3 className={classes.sectionTitle}>Highlights</h3>
+        <FormDynamicStringList
+          register={register}
+          watch={watch}
+          setValue={setValue}
+          required={true}
+          fieldName="highlights"
+          control={control}
+          disabled={true}
+          errors={errors.highlights}
+        />
+      </div>
 
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>About This Item</h3>

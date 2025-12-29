@@ -105,13 +105,36 @@ export const inventorySpareLotSlice = apiSlice.injectEndpoints({
     }),
 
     /* ---------- DETAILS ---------- */
-    getInventorySpareLotById: builder.query({
-      query: ({ inventory_id, request_id }) =>
-        `/inventory/spares/${inventory_id}/${request_id}`,
-      transformResponse: (response) => response?.data ?? null,
-      providesTags: (result, error, { request_id }) =>
-        result ? [{ type: "InventorySpareLot", id: request_id }] : [],
-    }),
+   /* ---------- DETAILS ---------- */
+getInventorySpareLotById: builder.query({
+  query: ({ inventory_id, request_id }) =>
+    `/inventory/spares/${inventory_id}/${request_id}`,
+
+  transformResponse: (response) => {
+    const data = response?.data;
+    if (!data) return null;
+
+    const highlights = Object.keys(data)
+      .filter((key) => key.startsWith("description_") && data[key])
+      .sort((a, b) => {
+        const aNum = Number(a.split("_")[1]);
+        const bNum = Number(b.split("_")[1]);
+        return aNum - bNum;
+      })
+      .map((key) => data[key]); // ✅ NO id needed
+
+    return {
+      ...data,
+      highlights,
+    };
+  },
+
+  providesTags: (result, error, arg) =>
+    result
+      ? [{ type: "InventorySpareLot", id: result.id }]
+      : [],
+}),
+
 
     /* ---------- UPDATE ---------- */
     updateInventorySpareLot: builder.mutation({
