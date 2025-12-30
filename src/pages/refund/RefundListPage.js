@@ -9,10 +9,10 @@ import { selectRefundState } from "../../store/refundFilterSlice";
 import {
   selectRefunds,
   useGetRefundListQuery,
-} from "../../services/refundApiSlice";
-import classes from "./refundPage.module.css";
+} from "../../services/refund/refundApiSlice";
+import classes from "./refundListPage.module.css";
 
-export const RefundPage = () => {
+export const RefundListPage = () => {
   const appliedFilters = useSelector(selectRefundState);
   const { isSuccess } = useGetRefundListQuery(appliedFilters);
 
@@ -20,7 +20,7 @@ export const RefundPage = () => {
 
   return isSuccess ? (
     <div className={classes.box}>
-      <RefundFilterPage filters={appliedFilters} />
+      <RefundFilterPage />
       <RefundTablePage data={tableData} />
     </div>
   ) : (

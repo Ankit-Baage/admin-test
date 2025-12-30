@@ -24,7 +24,8 @@ export const CancellationDetailForm = ({
 
   // Watch form values
   const orderStatus = watch("order_status");
-const isDisabled = initialValues.order_status_label !== "Cancellation Requested"
+  const isDisabled =
+    initialValues.order_status_label !== "Cancellation Requested";
 
   // Submit handler
   const handleFormSubmit = (data) => {
@@ -45,7 +46,6 @@ const isDisabled = initialValues.order_status_label !== "Cancellation Requested"
       <div className={classes.columnsWrapper}>
         {/* LEFT SECTION */}
         <div className={classes.section}>
-         
           <div className={classes.grid}>
             <FormInput label="Request ID" value={initialValues.id} readOnly />
 
@@ -74,6 +74,7 @@ const isDisabled = initialValues.order_status_label !== "Cancellation Requested"
               watch={watch}
               setValue={setValue}
               register={register}
+              disabled={isDisabled}
             />
           </div>
 
@@ -91,7 +92,7 @@ const isDisabled = initialValues.order_status_label !== "Cancellation Requested"
         <button
           type="submit"
           className={classes.submitBtn}
-          disabled={isSubmitting || !orderStatus ||isDisabled}
+          disabled={isSubmitting || !orderStatus || isDisabled}
         >
           {isSubmitting ? "Updating..." : "Update Order"}
         </button>

@@ -1,49 +1,28 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openModal } from "../../../store/modalSlice";
-import {refundTableColumnsConfig} from "./refundTableColumnsConfig"
+import { refundTableColumnsConfig } from "./refundTableColumnsConfig";
 
 import { Table } from "../../../component/table/Table";
+import { useNavigate } from "react-router-dom";
 const statusMap = {
   Approve: 15,
   Reject: 21,
 };
 
 export const RefundTablePage = ({ data }) => {
-  const [columnDefs, setColumnDefs] = useState([]);
-  const dispatch = useDispatch();
-  console.log("refund", data)
+  const navigate = useNavigate();
 
-  const handleOpenModal = useCallback(
-    (rowData, identifier) => {
-      console.log("identifier:", identifier); // Optional debug
-
-      dispatch(
-        openModal({
-          component: "DynamicForm",
-          uiData: {
-            heading:`${identifier} Request`,
-            primaryButtonLabel: identifier,
-            isGridRequired: true,
-            
-          },
-          configData: {
-            ...rowData,
-           status: statusMap[identifier],
-          },
-          operationType: identifier,
-          module: "refund",
-        })
-      );
+  const handleNavigateToDetail = useCallback(
+    (refundId) => {
+      navigate(`/refunds/${refundId}`);
     },
-    [dispatch]
+    [navigate]
   );
-
-  useEffect(() => {
-    setColumnDefs(
-      refundTableColumnsConfig["refund"](handleOpenModal)
-    );
-  }, [handleOpenModal]);
+  const columnDefs = useMemo(
+    () => refundTableColumnsConfig(handleNavigateToDetail),
+    [handleNavigateToDetail]
+  );
 
   return <Table data={data} columns={columnDefs} />;
 };

@@ -1,12 +1,14 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { clearRefundSearchFilter, setRefundSearchFilter, setRefundStatusFilter } from "../../../store/refundFilterSlice";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  clearRefundSearchFilter,
+  selectRefundState,
+  setRefundSearchFilter,
+  setRefundStatusFilter,
+} from "../../../store/refundFilterSlice";
 
-import {SearchInput} from "../../../component/shared/formElements/searchInput/SearchInput";
-
-
-
+import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
 
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 import classes from "./refundFilterPage.module.css";
@@ -14,66 +16,41 @@ import classes from "./refundFilterPage.module.css";
 // IMPORTANT: IDs must be strings (URL params are strings)
 const refundStatusOptions = [
   { id: "", label: "Select Status" },
+  { id: ")", label: "Pending" },
   { id: "1", label: "Approved" },
   { id: "2", label: "Rejected" },
 ];
 
 export const RefundFilterPage = ({ filters }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { status, search } = useSelector(selectRefundState);
+
   const dispatch = useDispatch();
 
-  // 🔹 Sync URL → Redux
   useEffect(() => {
-    const statusParam = searchParams.get("status");
-    const searchParam = searchParams.get("search");
+    const statusParam = searchParams.get("status") ?? "";
+    const searchParam = searchParams.get("search") ?? "";
 
-    if (filters.status !== statusParam) {
-      dispatch(setRefundStatusFilter(statusParam));
-    }
+    dispatch(setRefundStatusFilter(statusParam));
+    dispatch(setRefundSearchFilter(searchParam));
+  }, [searchParams, dispatch]);
 
-    if (filters.search !== searchParam) {
-      dispatch(setRefundSearchFilter(searchParam));
-    }
-  }, [dispatch, searchParams, filters.status, filters.search]);
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
 
-  // 🔹 Status dropdown handler
-  const handleSelection = (key, value) => {
-    const newSearchParams = new URLSearchParams(searchParams);
+      setSearchParams(newParams);
 
-    if (value) {
-      newSearchParams.set("status", value);
-      dispatch(setRefundStatusFilter(value));
-    } else {
-      newSearchParams.delete("status");
-      dispatch(setRefundStatusFilter(null));
-    }
-
-    setSearchParams(newSearchParams);
-  };
-
-  // 🔹 Search handler
-  const handleSearch = (searchText) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-
-    if (searchText) {
-      newSearchParams.set("search", searchText);
-      dispatch(setRefundSearchFilter(searchText));
-    } else {
-      newSearchParams.delete("search");
-      dispatch(clearRefundSearchFilter());
-    }
-
-    setSearchParams(newSearchParams);
-  };
-
-  // 🔹 Clear search (❌ icon)
-  const handleClearText = () => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    newSearchParams.delete("search");
-    setSearchParams(newSearchParams);
-
-    dispatch(clearRefundSearchFilter());
-  };
+      if (key === "status") dispatch(setRefundStatusFilter(value));
+      if (key === "search")
+        dispatch(
+          value ? setRefundSearchFilter(value) : clearRefundSearchFilter()
+        );
+    },
+    [dispatch, searchParams, setSearchParams]
+  );
 
   return (
     <div className={classes.box}>
@@ -81,10 +58,9 @@ export const RefundFilterPage = ({ filters }) => {
       <div className={classes.box__content}>
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
-          onSearch={handleSearch}
-          searchTextFrmStore={filters.search}
-          searchFilter={filters.search != null}
-          onClear={handleClearText}
+          value={search}
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
         />
       </div>
 
@@ -94,8 +70,8 @@ export const RefundFilterPage = ({ filters }) => {
           id="status"
           label="Select Status"
           options={refundStatusOptions}
-          selectedId={filters.status || ""}
-          onSelection={handleSelection}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
     </div>

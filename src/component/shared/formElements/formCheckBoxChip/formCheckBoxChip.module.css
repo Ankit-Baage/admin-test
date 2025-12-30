@@ -128,3 +128,7 @@
   white-space: nowrap;
   z-index: 10;
 }
+.chip.disabled,
+.chip.disabled:hover {
+  transition: none;
+}

@@ -19,7 +19,7 @@ import { RetailerPage } from "./pages/retailer/RetailerPage";
 import { CouponPage } from "./pages/coupon/CouponPage";
 import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
 
-import { RefundPage } from "./pages/refund/RefundPage";
+
 import { ProductListPage } from "./pages/category/productList/ProductListPage";
 import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
 import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
@@ -48,6 +48,9 @@ import { OrderDetailPage } from "./pages/order/orderFilter/orderDetail/OrderDeta
 import { CancellationOutlet } from "./pages/cancellation/CancellationOutlet";
 import { CancellationListPage } from "./pages/cancellation/CancellationListPage";
 import { CancellationDetailPage } from "./pages/cancellation/cancellationDetailPage/CancellationDetailPage";
+import { RefundOutlet } from "./pages/refund/RefundOutlet";
+import { RefundListPage } from "./pages/refund/RefundListPage";
+import { RefundDetailPage } from "./pages/refund/refundDetail/RefundDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -177,7 +180,14 @@ const router = createBrowserRouter([
               { path: ":cancellationId", element: <CancellationDetailPage /> },
             ],
           },
-          { path: "refund", element: <RefundPage /> },
+          {
+            path: "refunds",
+            element: <RefundOutlet />,
+            children: [
+              { index: true, element: <RefundListPage /> },
+              { path: ":refundId", element: <RefundDetailPage /> },
+            ],
+          },
         ],
       },
     ],

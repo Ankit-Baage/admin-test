@@ -28,11 +28,7 @@ export const FormCheckboxChips = ({
   };
 
   // Container state
-  const containerState = error
-    ? classes.error
-    : value
-    ? classes.selected
-    : "";
+  const containerState = error ? classes.error : value ? classes.selected : "";
 
   // Label state
   const labelState = error
@@ -43,7 +39,9 @@ export const FormCheckboxChips = ({
 
   return (
     <div
-      className={`${classes.container} ${containerState} ${disabled ? classes.disabled : ""}`}
+      className={`${classes.container} ${containerState} ${
+        disabled ? classes.disabled : ""
+      }`}
     >
       {label && (
         <span className={`${classes.label} ${labelState}`}>
@@ -56,7 +54,11 @@ export const FormCheckboxChips = ({
         {options.map((opt) => (
           <span
             key={opt.id}
-            className={`${classes.chip} ${value === opt.id ? classes.active : ""}`}
+            className={`
+    ${classes.chip}
+    ${value === opt.id ? classes.active : ""}
+    ${disabled ? classes.disabled : ""}
+  `}
             onClick={() => handleClick(opt)}
           >
             {opt.label}
