@@ -51,6 +51,7 @@ import { CouponOutlet } from "./pages/coupon/CouponOutlet";
 import { CouponListPage } from "./pages/coupon/CouponListPage";
 import { CouponDetailPage } from "./pages/coupon/couponDetailPage/CouponDetailPage";
 import { CreateCouponFormPage } from "./pages/coupon/couponFormPage/CreateCouponFormPage";
+import { CreateAdvertisementPage } from "./pages/advertisement/createAdvertisement/CreateAdvertisementPage";
 
 const router = createBrowserRouter([
   {
@@ -85,7 +86,7 @@ const router = createBrowserRouter([
                 path: ":advertisementId",
                 element: <AdvertisementDetailPage />,
               },
-              { path: "add", element: <AdvertisementDetailPage /> },
+              { path: "create", element: <CreateAdvertisementPage /> },
             ],
           },
           {

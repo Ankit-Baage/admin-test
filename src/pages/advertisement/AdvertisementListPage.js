@@ -4,12 +4,11 @@ import { selectAdvertisementState } from "../../store/advertisementFilterSlice";
 import {
   selectAdvertisementList,
   useGetAdvertisementListQuery,
-} from "../../services/advertisementApiSlice";
+} from "../../services/advertisement/advertisementApiSlice";
 import { CategoryPageSkeleton } from "../../component/skeleton/CategoryPageSkeleton";
 import classes from "./advertisementPage.module.css";
 import { AdvertisementFilterPage } from "./advertisementFilter/AdvertisementFilterPage";
 import { AdvertisementTablePage } from "./advertisementTable/AdvertisementTablePage";
-
 
 export const AdvertisementListPage = () => {
   const appliedFilters = useSelector(selectAdvertisementState);

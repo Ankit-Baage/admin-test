@@ -54,7 +54,7 @@ export const AdvertisementFilterPage = ({ filters }) => {
   };
   const handleAddAdvertisement = useCallback(() => {
     // console.log(rowData)
-    navigate("/advertisement/add");
+    navigate("/advertisement/create");
   }, [navigate]);
 
   return (

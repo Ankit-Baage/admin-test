@@ -1,74 +1,72 @@
 import React from "react";
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
-import { useGetAdvertisementByIdQuery } from "../../../services/advertisementApiSlice";
-import {
-  useAddAdvertisementMutation,
-  useDeleteAdvertisementListMutation,
-  useUpdateAdvertisementListMutation,
-} from "../../../services/updateAdvertisementSlice";
 
-import { AdvertisementForm } from "../../../component/advertisemnt/advertisementForm/AdvertisementForm";
+import { useGetAdvertisementByIdQuery } from "../../../services/advertisement/advertisementApiSlice";
+import {
+  useDeleteAdvertisementMutation,
+  useUpdateAdvertisementMutation,
+} from "../../../services/advertisement/updateAdvertisementSlice";
+
+import { AdvertisementDetailForm } from "../../../component/advertisemnt/advertisementDetail/AdvertisementDetailForm";
+
 import classes from "./advertisementDetailPage.module.css";
 
 export const AdvertisementDetailPage = () => {
   const { advertisementId } = useParams();
   const navigate = useNavigate();
-  const isEditMode = Boolean(advertisementId);
 
-  const { data:advertisementData, isLoading } = useGetAdvertisementByIdQuery(advertisementId, {
-    skip: !isEditMode,
-  });
+  const { data: advertisementData, isLoading } = useGetAdvertisementByIdQuery(
+    advertisementId,
+    {
+      skip: !advertisementId,
+    }
+  );
 
-  const [deleteAdvertisementList, deleteState] =
-    useDeleteAdvertisementListMutation();
-  const [addAdvertisement, addState] = useAddAdvertisementMutation();
-  const [updateAdvertisementList, updateState] =
-    useUpdateAdvertisementListMutation();
+  const [updateAdvertisement, updateState] = useUpdateAdvertisementMutation();
+  const [deleteAdvertisement, deleteState] = useDeleteAdvertisementMutation();
 
   const handleSubmit = async (formData) => {
     try {
-      if (isEditMode) {
-        await updateAdvertisementList({
-          id: advertisementId,
-          ...formData,
-        }).unwrap();
-        toast.success("Updated successfully!");
-      } else {
-        await addAdvertisement(formData).unwrap();
-        toast.success("Added successfully!");
-        
-      }
+      await updateAdvertisement({
+        id: advertisementId,
+        ...formData,
+      }).unwrap();
+
+      toast.success("Updated successfully!");
       navigate(-1);
     } catch (err) {
-      toast.error("Failed.");
+      toast.error("Update failed.");
     }
   };
 
   const handleDelete = async () => {
     if (!window.confirm("Delete this advertisement?")) return;
+
     try {
-      await deleteAdvertisementList({ id: advertisementId }).unwrap();
-      toast.success("Deleted!");
-      navigate(-1);
+      const response = await deleteAdvertisement({
+        id: advertisementId,
+      }).unwrap();
+      toast.success(
+        response?.message?.diplayMessage || "Deleted successfully!"
+      );
+      navigate("/advertisement");
     } catch (err) {
-      toast.error("Failed.");
+      toast.error("Delete failed.");
     }
   };
 
+  if (isLoading) return null; // or loader
+
   return (
     <div className={classes.wrapper}>
-      {" "}
-      <h2 className={classes.pageTitle}>
-        {" "}
-        {isEditMode ? "Edit Advertisement" : "Add Advertisement"}{" "}
-      </h2>
-      <AdvertisementForm
+      <h2 className={classes.pageTitle}>Edit Advertisement</h2>
+
+      <AdvertisementDetailForm
         initialValues={advertisementData}
-        isEditMode={isEditMode}
         onSubmit={handleSubmit}
         onDelete={handleDelete}
-        isSubmitting={addState.isLoading || updateState.isLoading}
+        isSubmitting={updateState.isLoading}
         isDeleting={deleteState.isLoading}
       />
     </div>

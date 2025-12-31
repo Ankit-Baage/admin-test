@@ -1,9 +1,9 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
-import { apiSlice } from "./apiSlice";
+import { apiSlice } from "../apiSlice";
 import {
   buildQueryString,
   extractReadableLabel,
-} from "../utils/buildQueryString";
+} from "../../utils/buildQueryString";
 
 const categoryLabels = {
   spares: "SPARES",

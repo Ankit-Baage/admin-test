@@ -2,21 +2,23 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { FormInput } from "../../shared/formElements/formInput/FormInput";
-import { FormImagePreviewAndUpload } from "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
-
+import { FormImagePreviewAndUpload } from
+  "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
 
 import {
   moduleArray,
   pageArray,
 } from "../../../pages/advertisement/advertisementFilter/AdvertisementFilterPage";
 
-import classes from "./advertisementForm.module.css";
-import { FormCheckboxChips } from "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
-import { FormDropdown } from "../../shared/formElements/formDropdown/FormDropdown";
+import { FormCheckboxChips } from
+  "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
+import { FormDropdown } from
+  "../../shared/formElements/formDropdown/FormDropdown";
 
-export const AdvertisementForm = ({
+import classes from "./advertisementDetailForm.module.css";
+
+export const AdvertisementDetailForm = ({
   initialValues,
-  isEditMode,
   onSubmit,
   onDelete,
   isSubmitting,
@@ -131,29 +133,21 @@ export const AdvertisementForm = ({
 
       {/* -------------------- ACTION BUTTONS -------------------- */}
       <div className={classes.actions}>
-        {isEditMode && (
-          <button
-            type="button"
-            className={classes.deleteBtn}
-            onClick={onDelete}
-            disabled={isDeleting}
-          >
-            {isDeleting ? "Deleting..." : "Delete"}
-          </button>
-        )}
+        <button
+          type="button"
+          className={classes.deleteBtn}
+          onClick={onDelete}
+          disabled={isDeleting}
+        >
+          {isDeleting ? "Deleting..." : "Delete"}
+        </button>
 
         <button
           type="submit"
           className={classes.submitBtn}
           disabled={!isValid || isSubmitting}
         >
-          {isSubmitting
-            ? isEditMode
-              ? "Updating..."
-              : "Adding..."
-            : isEditMode
-            ? "Update Advertisement"
-            : "Add Advertisement"}
+          {isSubmitting ? "Updating..." : "Update Advertisement"}
         </button>
       </div>
     </form>
