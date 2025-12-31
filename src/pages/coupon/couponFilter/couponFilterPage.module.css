@@ -6,23 +6,19 @@
 }
 
 
-.box__content {
-  width: 50%
-}
 
 .box__btn {
-  color: rgb(255, 255, 255);
-  font-size: 12px;
-  line-height: 12px;
-  font-weight: 400;
-  font-family: Poppins, sans;
-  background-color: rgb(255, 111, 63);
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  font-family: "Poppins", sans;
+  background-color: #FF6F3F;
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
 
 }
-
 
 /* .box__filter {
   display: flex;

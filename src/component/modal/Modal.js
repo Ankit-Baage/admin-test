@@ -13,11 +13,7 @@ import { onClose } from "../../store/actionModalSlice";
 import { PriorityPortal } from "../priorityPortal/PriorityPortal";
 import { formConfig } from "../dynamicForm/formConfig";
 
-import {
-  useCreateCouponMutation,
-  useDeleteCouponMutation,
-  useUpdateCouponMutation,
-} from "../../services/couponApiSlice";
+
 import { convertToTimestamp } from "../../utils/dateFormatter";
 
 import { usePatchRefundStatusMutation } from "../../services/refundApiSlice";
@@ -30,9 +26,7 @@ export const Modal = () => {
   const [rejectRequest] = useRejectRequestMutation();
   const [approveRequest] = useApproveRequestMutation();
 
-  const [addCoupon] = useCreateCouponMutation();
-  const [updateCoupon] = useUpdateCouponMutation();
-  const [deleteCoupon] = useDeleteCouponMutation();
+  
 
   const [updateRefundStatus] = usePatchRefundStatusMutation();
 
@@ -116,65 +110,54 @@ export const Modal = () => {
           remarks: data.remarks,
         }).unwrap(),
 
-      coupon: async (data) => {
-        if (operationType === "Add") {
-          const payload = {
-            code: data.code,
-            description: data.description,
-            min_order_value: data.min_order_value,
-            discount_value: data.discount_value,
-            max_redeemable_amount: data.max_redeemable_amount,
-            discount_type: data.discount_type,
-            membership: data.membership,
-            category_id: data.category_id,
-            start_date: convertToTimestamp(data.dateRange.start_date),
-            end_date: convertToTimestamp(data.dateRange.end_date),
-            is_active: +data.is_active,
-          };
-          return addCoupon(payload).unwrap();
-          // console.log("payload ", payload);
-          // console.log("data ", data);
-        } else if (operationType === "Edit") {
-          const payload = {
-            code: data.code,
-            description: data.description,
-            min_order_value: data.min_order_value,
-            discount_value: data.discount_value,
-            max_redeemable_amount: data.max_redeemable_amount,
-            discount_type: data.discount_type,
-            membership: data.membership,
-            category_id: data.category_id,
-            start_date: convertToTimestamp(data.dateRange.start_date),
-            end_date: convertToTimestamp(data.dateRange.end_date),
-            is_active: +data.is_active,
-          };
+      // coupon: async (data) => {
+      //   if (operationType === "Add") {
+      //     const payload = {
+      //       code: data.code,
+      //       description: data.description,
+      //       min_order_value: data.min_order_value,
+      //       discount_value: data.discount_value,
+      //       max_redeemable_amount: data.max_redeemable_amount,
+      //       discount_type: data.discount_type,
+      //       membership: data.membership,
+      //       category_id: data.category_id,
+      //       start_date: convertToTimestamp(data.dateRange.start_date),
+      //       end_date: convertToTimestamp(data.dateRange.end_date),
+      //       is_active: +data.is_active,
+      //     };
+      //     return addCoupon(payload).unwrap();
+      //     // console.log("payload ", payload);
+      //     // console.log("data ", data);
+      //   } else if (operationType === "Edit") {
+      //     const payload = {
+      //       code: data.code,
+      //       description: data.description,
+      //       min_order_value: data.min_order_value,
+      //       discount_value: data.discount_value,
+      //       max_redeemable_amount: data.max_redeemable_amount,
+      //       discount_type: data.discount_type,
+      //       membership: data.membership,
+      //       category_id: data.category_id,
+      //       start_date: convertToTimestamp(data.dateRange.start_date),
+      //       end_date: convertToTimestamp(data.dateRange.end_date),
+      //       is_active: +data.is_active,
+      //     };
 
-          return updateCoupon({
-            ...payload,
-            id: configData?.id,
-          }).unwrap();
-        } else {
-          const couponId = configData?.id;
-          if (!couponId) {
-            console.error("Coupon ID is missing!");
-            return;
-          }
-          return deleteCoupon(couponId).unwrap();
-        }
-      },
+      //     return updateCoupon({
+      //       ...payload,
+      //       id: configData?.id,
+      //     }).unwrap();
+      //   } else {
+      //     const couponId = configData?.id;
+      //     if (!couponId) {
+      //       console.error("Coupon ID is missing!");
+      //       return;
+      //     }
+      //     return deleteCoupon(couponId).unwrap();
+      //   }
+      // },
     }),
-    [
-      addCoupon,
-      configData.category,
-      configData?.id,
-      configData.request_id,
-      configData?.status,
-      deleteCoupon,
-      operationType,
-      rejectRequest,
-      updateCoupon,
-      updateRefundStatus,
-    ]
+    [configData.category, configData?.id, configData.request_id, configData?.status, rejectRequest, updateRefundStatus]
   );
 
   // For the modal form, bind the functions to the buttons dynamically:

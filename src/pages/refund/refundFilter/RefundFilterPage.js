@@ -16,7 +16,7 @@ import classes from "./refundFilterPage.module.css";
 // IMPORTANT: IDs must be strings (URL params are strings)
 const refundStatusOptions = [
   { id: "", label: "Select Status" },
-  { id: ")", label: "Pending" },
+  { id: "0", label: "Pending" },
   { id: "1", label: "Approved" },
   { id: "2", label: "Rejected" },
 ];

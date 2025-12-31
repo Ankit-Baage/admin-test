@@ -16,10 +16,6 @@ import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantP
 import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
 import { RetailerPage } from "./pages/retailer/RetailerPage";
 
-import { CouponPage } from "./pages/coupon/CouponPage";
-import { FormFieldArray } from "./component/dynamicForm/formFieldArray/FormFieldArray";
-
-
 import { ProductListPage } from "./pages/category/productList/ProductListPage";
 import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
 import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
@@ -51,6 +47,10 @@ import { CancellationDetailPage } from "./pages/cancellation/cancellationDetailP
 import { RefundOutlet } from "./pages/refund/RefundOutlet";
 import { RefundListPage } from "./pages/refund/RefundListPage";
 import { RefundDetailPage } from "./pages/refund/refundDetail/RefundDetailPage";
+import { CouponOutlet } from "./pages/coupon/CouponOutlet";
+import { CouponListPage } from "./pages/coupon/CouponListPage";
+import { CouponDetailPage } from "./pages/coupon/couponDetailPage/CouponDetailPage";
+import { CreateCouponFormPage } from "./pages/coupon/couponFormPage/CreateCouponFormPage";
 
 const router = createBrowserRouter([
   {
@@ -98,8 +98,15 @@ const router = createBrowserRouter([
             ],
           },
 
-          { path: "coupons", element: <CouponPage /> },
-          { path: "specs", element: <FormFieldArray /> },
+          {
+            path: "coupons",
+            element: <CouponOutlet />,
+            children: [
+              { index: true, element: <CouponListPage /> },
+              { path: ":couponId", element: <CouponDetailPage /> },
+              { path: "create", element: <CreateCouponFormPage /> },
+            ],
+          },
 
           {
             path: "masters",

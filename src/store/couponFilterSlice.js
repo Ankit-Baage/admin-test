@@ -1,26 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const initialState = {
+  search: null,
+};
+
 const couponFilterSlice = createSlice({
   name: "couponFilter",
-  initialState: {
-    coupon_code: null,
-    search: null,
-  },
+  initialState,
   reducers: {
-    setCouponFilter: (state, action) => {
-      state.coupon_code = action.payload.coupon_Code || null;
-      state.search = action.payload.search || null;
+    setCouponSearch: (state, action) => {
+      state.search = action.payload ?? null;
     },
-
-    clearCouponFilters: (state) => {
-      state.coupon_code = null;
-      state.search = null;
-    },
+    clearCouponSearch: () => initialState,
   },
 });
 
-export const { setCouponFilter, clearCouponFilters } = couponFilterSlice.actions;
+export const {
+  setCouponSearch,
+  clearCouponSearch,
+} = couponFilterSlice.actions;
 
-export const selectCouponState = (state) => state.couponFilter;
+export const selectCouponSearch = (state) => state.couponFilter.search;
 
 export default couponFilterSlice.reducer;

@@ -1,90 +1,61 @@
 import React, { useCallback, useEffect } from "react";
-import classes from "./couponFilterPage.module.css";
-import { useSearchParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { SearchInput } from "../../../component/searchInput/SearchInput";
-import { openModal } from "../../../store/modalSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useSearchParams } from "react-router-dom";
 
-export const CouponFilterPage = ({ filters }) => {
+import classes from "./couponFilterPage.module.css";
+import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
+
+import {
+  setCouponSearch,
+  clearCouponSearch,
+} from "../../../store/couponFilterSlice";
+
+export const CouponFilterPage = () => {
+  const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const dispatch = useDispatch();
-  // useEffect(() => {
-  //   const statusParam = searchParams.get("status");
-  //   const searchParam = searchParams.get("search");
+  const search = useSelector((state) => state.couponFilter.search);
 
-  //   if (filters.status !== statusParam || filters.search !== searchParam) {
-  //     dispatch(
-  //       setRetailerFilter({
-  //         status: statusParam || null,
-  //         search: searchParam || null,
-  //       })
-  //     );
-  //   }
-  // }, [dispatch, searchParams, filters]);
+  /* Sync URL → Redux on load / URL change */
+  useEffect(() => {
+    const searchParam = searchParams.get("search");
+    dispatch(searchParam ? setCouponSearch(searchParam) : clearCouponSearch());
+  }, [searchParams, dispatch]);
 
-  const updateFilterParams = (key, value) => {
-    const newSearchParams = new URLSearchParams(searchParams);
-    if (value) {
-      newSearchParams.set(key, value);
-    } else {
-      newSearchParams.delete(key);
-    }
-    setSearchParams(newSearchParams);
-    // dispatch(setRetailerFilter({ [key]: value || null }));
-  };
+  /* Update URL + Redux together */
+  const updateSearch = useCallback(
+    (value) => {
+      const params = new URLSearchParams(searchParams);
 
-  const handleSelection = (identifier, selectedOptionId) => {
-    updateFilterParams(identifier, selectedOptionId);
-  };
+      if (value) {
+        params.set("search", value);
+        dispatch(setCouponSearch(value));
+      } else {
+        params.delete("search");
+        dispatch(clearCouponSearch());
+      }
 
-  const handleSearch = (searchText) => {
-    // updateFilterParams("search", searchText);
-  };
-
-  const handleClearText = () => {
-    // Remove "search" from URL params
-    // const newSearchParams = new URLSearchParams(searchParams);
-    // newSearchParams.delete("search");
-    // setSearchParams(newSearchParams);
-    // // Reset "search" in the Redux store
-    // dispatch(setRetailerFilter({ search: null }));
-  };
-
-  const handleOpenModal = useCallback(
-    (operation) => {
-      dispatch(
-        openModal({
-          component: "DynamicForm",
-          uiData: {
-            heading: `${operation} Coupon`,
-            primaryButtonLabel: `${operation} Coupon`,
-            isGridRequired: true,
-          },
-          configData: {},
-          operationType: operation,
-          module: "coupon",
-        })
-      );
+      setSearchParams(params);
     },
-    [dispatch]
+    [dispatch, searchParams, setSearchParams]
   );
 
   return (
     <div className={classes.box}>
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Coupon code..."
-          onSearch={handleSearch}
-          // searchTextFrmStore={filters.search}
-          // searchFilter={filters.search != null}
-          onClear={handleClearText}
+          placeholder="Search by Coupon Code"
+          value={search ?? ""}
+          onSearch={updateSearch}
+          onClear={() => updateSearch("")}
         />
       </div>
 
-      <button className={classes.box__btn} onClick={() => handleOpenModal("Add")}>
-        Add Coupon
-      </button>
+      <div className={classes.box__content}>
+        <Link to="/coupons/create" className={classes.box__btn}>
+          Create Coupon
+        </Link>
+      </div>
     </div>
   );
 };

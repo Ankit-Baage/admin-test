@@ -17,58 +17,62 @@ export const FormCheckboxChips = ({
 }) => {
   const value = watch ? watch(id) : standaloneValue;
 
+  const isArray = Array.isArray(value);
+  const selectedValues = isArray ? value : value ? [value] : [];
+
   const handleClick = (opt) => {
     if (disabled) return;
 
+    let newValue;
+
+    if (isArray) {
+      newValue = selectedValues.includes(opt.id)
+        ? selectedValues.filter((v) => v !== opt.id)
+        : [...selectedValues, opt.id];
+    } else {
+      newValue = value === opt.id ? null : opt.id;
+    }
+
     if (watch && setValue) {
-      setValue(id, value === opt.id ? "" : opt.id, { shouldValidate: true });
+      setValue(id, newValue, { shouldValidate: true });
     } else if (onChange) {
-      onChange(value === opt.id ? "" : opt.id);
+      onChange(newValue);
     }
   };
 
-  // Container state
-  const containerState = error ? classes.error : value ? classes.selected : "";
-
-  // Label state
-  const labelState = error
-    ? classes.labelError
-    : value
-    ? classes.labelSelected
-    : "";
-
   return (
     <div
-      className={`${classes.container} ${containerState} ${
-        disabled ? classes.disabled : ""
-      }`}
+      className={`${classes.container} ${
+        error ? classes.error : ""
+      } ${disabled ? classes.disabled : ""}`}
     >
       {label && (
-        <span className={`${classes.label} ${labelState}`}>
+        <span className={classes.label}>
           {label}
           {required && <span className={classes.asterisk}>*</span>}
         </span>
       )}
 
       <div className={classes.chipsWrapper}>
-        {options.map((opt) => (
-          <span
-            key={opt.id}
-            className={`
-    ${classes.chip}
-    ${value === opt.id ? classes.active : ""}
-    ${disabled ? classes.disabled : ""}
-  `}
-            onClick={() => handleClick(opt)}
-          >
-            {opt.label}
-          </span>
-        ))}
+        {options.map((opt) => {
+          const isActive = selectedValues.includes(opt.id);
+
+          return (
+            <span
+              key={opt.id}
+              className={`${classes.chip} ${
+                isActive ? classes.active : ""
+              } ${disabled ? classes.disabled : ""}`}
+              onClick={() => handleClick(opt)}
+            >
+              {opt.label}
+            </span>
+          );
+        })}
       </div>
 
       {register && <input type="hidden" {...register(id, validation)} />}
 
-      {/* Error icon */}
       {error && typeof error === "string" && (
         <div className={classes.errorIcon} title={error}>
           <ExclamationCircleIcon className={classes.icon} />

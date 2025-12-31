@@ -40,7 +40,7 @@ export const blogsTableColumnsConfig = (handleNavigateToDetail) => [
     footer: (props) => props.column.id,
   }),
   columnHelper.accessor("is_active", {
-  header: "Active",
+  header: "Status",
   cell: ({ getValue }) => {
     const isActive = getValue();
 
