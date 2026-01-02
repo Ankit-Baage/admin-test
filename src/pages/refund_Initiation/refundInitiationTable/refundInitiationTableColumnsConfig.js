@@ -59,8 +59,8 @@ export const refundInitiationTableColumnsConfig = (handleNavigateToDetail) => [
           color: "#D92D20",
           Icon: XCircleIcon,
         },
-        refunded: {
-          label: "Refunded",
+        "initiate refund (ok products)": {
+          label: "Initiate Refund",
           bg: "#E6F7EF",
           color: "#00A167",
           Icon: CheckCircleIcon,

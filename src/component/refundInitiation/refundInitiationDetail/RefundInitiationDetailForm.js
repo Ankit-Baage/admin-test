@@ -5,44 +5,40 @@ import { formatDate } from "../../../utils/formatNumber";
 import { FormTextarea } from "../../shared/formElements/formTextarea/FormTextarea";
 import classes from "./refundInitiationDetailForm.module.css";
 
+// 🔹 APPROVE ONLY, Pending is default
 const RefundStatus = [
-  { id: 15, label: "Approve" },
-  { id: 21, label: "Reject" },
+  { id: "0", label: "Pending" },   // default state
+  { id:" 41", label: "Approve" },  // admin action
 ];
 
-export const RefundInitiationDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
+export const RefundInitiationDetailForm = ({
+  initialValues,
+  onSubmit,
+  isSubmitting,
+}) => {
   const { register, watch, setValue, handleSubmit } = useForm({
     defaultValues: {
-      order_status: initialValues.order_status ?? "",
-      remarks: initialValues.remarks ?? "",
+      order_status: "0", // 🔹 default = Pending
+      remarks: "",
     },
   });
 
   // current selection
   const orderStatus = watch("order_status");
 
-  const remarks = (watch("remarks") || "").trim();
-
-  // disable whole status update if already processed
+  // disable status change if already processed
   const isDisabled = initialValues.status !== "Refund Requested";
-  const isRejected = String(orderStatus) === "21";
-  // enable remarks ONLY when REJECT is selected
-  const isRemarksEnabled = isRejected && !isDisabled;
 
-  const disableSubmit = isSubmitting || !orderStatus || isDisabled;
-
-  console.log("remarks", remarks)
+  // submit disabled if already processed or loading
+  const disableSubmit = isSubmitting || isDisabled;
 
   const handleFormSubmit = (data) => {
     const payload = {
       order_id: initialValues.id,
       order_status: Number(data.order_status),
-
-      ...(data.remarks?.trim() ? { remarks: data.remarks.trim() } : {}),
     };
 
     onSubmit(payload);
-    
   };
 
   return (
@@ -51,6 +47,7 @@ export const RefundInitiationDetailForm = ({ initialValues, onSubmit, isSubmitti
         <div className={classes.section}>
           <div className={classes.grid}>
             <FormInput label="Refund ID" value={initialValues.id} readOnly />
+
             <FormInput
               label="Order ID"
               value={initialValues.order_id}
@@ -82,9 +79,10 @@ export const RefundInitiationDetailForm = ({ initialValues, onSubmit, isSubmitti
               watch={watch}
               setValue={setValue}
               register={register}
-              disabled={isDisabled}
+              
             />
           </div>
+
           <div className={classes.grid}>
             <FormTextarea
               id="reason"
@@ -93,12 +91,12 @@ export const RefundInitiationDetailForm = ({ initialValues, onSubmit, isSubmitti
               disabled
             />
 
+            {/* 🔹 Remarks always disabled since reject is removed */}
             <FormTextarea
               id="remarks"
-              label="Remarks For Rejection"
-              placeholder="Add remarks for rejection"
-              register={register}
-              disabled={!isRemarksEnabled || isDisabled}
+              label="Remarks"
+              placeholder="Not required"
+              disabled
             />
           </div>
         </div>
@@ -110,7 +108,7 @@ export const RefundInitiationDetailForm = ({ initialValues, onSubmit, isSubmitti
           className={classes.submitBtn}
           disabled={disableSubmit}
         >
-          {isSubmitting ? "Updating..." : "Update Order"}
+          {isSubmitting ? "Updating..." : "Approve Refund"}
         </button>
       </div>
     </form>
