@@ -30,7 +30,7 @@ export const RefundInitiationDetailForm = ({
   const isDisabled = initialValues.status !== "Refund Requested";
 
   // submit disabled if already processed or loading
-  const disableSubmit = isSubmitting || isDisabled;
+  const disableSubmit = isSubmitting;
 
   const handleFormSubmit = (data) => {
     const payload = {
