@@ -5,7 +5,7 @@ import { CategoryPageSkeleton } from "../../component/skeleton/CategoryPageSkele
 import { RefundTablePage } from "./refundTable/RefundTablePage";
 import { RefundFilterPage } from "./refundFilter/RefundFilterPage";
 
-import { selectRefundState } from "../../store/refundFilterSlice";
+import { selectRefundState } from "../../store/refund/refundFilterSlice";
 import {
   selectRefunds,
   useGetRefundListQuery,

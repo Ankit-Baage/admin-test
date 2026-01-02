@@ -2,11 +2,7 @@ import React from "react";
 import classes from "./couponDetailPage.module.css";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetCouponByIdQuery } from "../../../services/coupon/couponApiSlice";
-import {
-  CheckCircleIcon,
-  ClockIcon,
-  XCircleIcon,
-} from "@heroicons/react/24/solid";
+import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { StatusPill } from "../../order/orderTable/orderTableColumnsConfig";
 import { toast } from "react-toastify";
 import { CouponDetailForm } from "../../../component/coupon/couponDetail/CouponDetailForm";

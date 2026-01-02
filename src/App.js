@@ -6,18 +6,14 @@ import {
   checkAuthLoader,
   DashBoardPage,
 } from "./pages/dashboard/DashBoardPage";
-import { CategoryPage } from "./pages/category/CategoryPage";
+
 import { ErrorPage } from "./pages/error/ErrorPage";
 import { RootLayout } from "./pages/RootLayout";
 import { AdvertisementPage } from "./pages/advertisement/AdvertisementPage";
 import { MastersOutlet } from "./pages/master/MastersOutlet";
-import { MasterVrpPage } from "./pages/master/masterVrp/MasterVrpPage";
-import { MastersVariantPage } from "./pages/master/masterVariant/MastersVariantPage";
-import { MastersCategoryPage } from "./pages/master/mastersCategoryPage/MastersCategoryPage";
+
 import { RetailerPage } from "./pages/retailer/RetailerPage";
 
-import { ProductListPage } from "./pages/category/productList/ProductListPage";
-import { ProductDetailPage } from "./pages/category/productDetail/ProductDetailPage";
 import { MasterSparesPage } from "./pages/master/masterSparesPage/MasterSparesPage";
 import { RetailerListPage } from "./pages/retailer/retailerList/RetailerListPage";
 import { RetailerDetailPage } from "./pages/retailer/retailerDetail/RetailerDetailPage";
@@ -52,6 +48,9 @@ import { CouponListPage } from "./pages/coupon/CouponListPage";
 import { CouponDetailPage } from "./pages/coupon/couponDetailPage/CouponDetailPage";
 import { CreateCouponFormPage } from "./pages/coupon/couponFormPage/CreateCouponFormPage";
 import { CreateAdvertisementPage } from "./pages/advertisement/createAdvertisement/CreateAdvertisementPage";
+import { RefundInitiationOutlet } from "./pages/refund_Initiation/RefundInitiationOutlet";
+import { RefundInitiationListPage } from "./pages/refund_Initiation/RefundInitiationListPage";
+import { RefundInitiationDetailPage } from "./pages/refund_Initiation/refundInitiationDetail/RefundInitiationDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -66,17 +65,7 @@ const router = createBrowserRouter([
 
         children: [
           { index: true, element: <HomePage /> },
-          {
-            path: ":category",
-            children: [
-              { index: true, element: <CategoryPage /> },
-              { path: ":inventory_id", element: <ProductListPage /> },
-              {
-                path: ":inventory_id/:productId",
-                element: <ProductDetailPage />,
-              },
-            ],
-          },
+
           {
             path: "advertisement",
             element: <AdvertisementPage />,
@@ -113,7 +102,6 @@ const router = createBrowserRouter([
             path: "masters",
             element: <MastersOutlet />,
             children: [
-              { path: "vrp", element: <MasterVrpPage /> },
               {
                 path: "spares",
                 element: <MasterSparesPage />,
@@ -134,11 +122,6 @@ const router = createBrowserRouter([
                   },
                 ],
               },
-              {
-                path: ":category",
-                element: <MastersCategoryPage />,
-              },
-              { path: ":category/variants", element: <MastersVariantPage /> },
             ],
           },
 
@@ -194,6 +177,14 @@ const router = createBrowserRouter([
             children: [
               { index: true, element: <RefundListPage /> },
               { path: ":refundId", element: <RefundDetailPage /> },
+            ],
+          },
+          {
+            path: "refund_payments",
+            element: <RefundInitiationOutlet />,
+            children: [
+              { index: true, element: <RefundInitiationListPage /> },
+              { path: ":refundInitiationId", element: <RefundInitiationDetailPage /> },
             ],
           },
         ],

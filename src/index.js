@@ -4,28 +4,16 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { Provider } from "react-redux";
 import { store } from "./store";
-import { ActionModal } from "./component/actionModal/ActionModal";
+
 import { ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 
-
-import { MediaPreview } from "./component/mediaPreview/MediaPreview";
 import "./index.css";
-import { MastersVrpActionModal } from "./component/mastersActionModal/MastersVrpActionModal";
-
-import { Modal } from "./component/modal/Modal";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      {/* <Modal />
-
-      <ActionModal />
-
-      <MediaPreview />
-      <MastersVrpActionModal /> */}
-
       <App />
       <ToastContainer
         autoClose={2000}

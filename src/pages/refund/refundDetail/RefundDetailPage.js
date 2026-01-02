@@ -42,6 +42,12 @@ const refundConfig = {
     color: "#00A167",
     Icon: CheckCircleIcon,
   },
+  unknown: {
+    label: "Unknown",
+    bg: "#FFF4E5", // light amber/orange background for caution
+    color: "#FF9500", // amber/orange text to indicate attention
+    Icon: ClockIcon, // clock icon to indicate pending/unknown state
+  },
 };
 
 export const RefundDetailPage = () => {
@@ -60,8 +66,8 @@ export const RefundDetailPage = () => {
   const handleUpdate = async (payload) => {
     try {
       const response = await updateRefund({
-        id: refundId,                          // <-- mutation expects `id`
-        status: Number(payload.order_status),   // <-- map to `status`
+        id: refundId, // <-- mutation expects `id`
+        status: Number(payload.order_status), // <-- map to `status`
         remarks: payload?.remarks || undefined, // <-- optional
       }).unwrap();
 
@@ -82,7 +88,9 @@ export const RefundDetailPage = () => {
   return isSuccess ? (
     <div className={classes.wrapper}>
       <div className={classes.page}>
-        <h2 className={classes.pageTitle}>{`Refund ID: ${refundDetail?.id}`}</h2>
+        <h2
+          className={classes.pageTitle}
+        >{`Refund ID: ${refundDetail?.id}`}</h2>
 
         <div className={classes.page__payment}>
           <h2 className={classes.page__payment__title}>Refund Status:</h2>

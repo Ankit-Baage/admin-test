@@ -6,7 +6,7 @@ import {
   selectRefundState,
   setRefundSearchFilter,
   setRefundStatusFilter,
-} from "../../../store/refundFilterSlice";
+} from "../../../store/refund/refundFilterSlice";
 
 import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
 

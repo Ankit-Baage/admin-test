@@ -81,6 +81,12 @@ export const withoutDropdowns = [
     path: "refunds",
   },
   {
+    id: "refund_payments",
+    image: payment,
+    name: "Refund Initiation",
+    path: "refund_payments",
+  },
+  {
     id: "retailers",
     image: profile,
     name: "Retailers",

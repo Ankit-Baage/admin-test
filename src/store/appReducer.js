@@ -16,7 +16,7 @@ import mediaPreviewReducer from "./mediaPreviewSlice";
 import mastersVrpActionModalReducer from "./mastersVrpActionModalSlice";
 import orderFilterReducer from "./orderFilterSlice";
 import cancellationFilterReducer from "./cancellationFilterSlice";
-import refundFilterReducer from "./refundFilterSlice";
+import refundFilterReducer from "./refund/refundFilterSlice";
 import orderActionModalReducer from "./orderActionModalSlice";
 import retailerFilterReducer from "./retailer/retailerFilterSlice";
 import retailerActionModalReducer from "./retailerActionModalSlice";
@@ -28,6 +28,7 @@ import masterSpareFilterreducer from "./master/masterSpareSlice";
 import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
 import blogFilterReducer from "./blog/blogFilterSlice";
+import refundInitiationReducer from "./refund_initiation/refundFilterSlice"
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -56,6 +57,7 @@ const appReducer = combineReducers({
   priorityModal: priorityModalReducer,
   advertisementFilter: advertisementFilterReducer,
   blogFilter: blogFilterReducer,
+  refundInitiationFilter:refundInitiationReducer,
   mediaPreview: mediaPreviewReducer,
   [apiSlice.reducerPath]: apiSlice.reducer,
 });
