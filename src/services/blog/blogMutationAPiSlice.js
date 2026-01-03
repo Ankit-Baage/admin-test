@@ -7,7 +7,10 @@ export const blogMutationApi = apiSlice.injectEndpoints({
       query: ({ id, ...updatedFields }) => ({
         url: `blogs/${id}`,
         method: "PUT",
-        body: updatedFields,
+        body: {
+          id, // ✅ put id back
+          ...updatedFields,
+        },
       }),
 
       // 👉 invalidate list + detail
