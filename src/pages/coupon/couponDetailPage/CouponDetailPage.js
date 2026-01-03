@@ -11,6 +11,7 @@ import {
   useDeleteCouponMutation,
   useUpdateCouponMutation,
 } from "../../../services/coupon/couponMutationApiSlice";
+import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 
 const statusconfig = {
   0: {
@@ -41,17 +42,31 @@ export const CouponDetailPage = () => {
 
   const handleUpdate = async (values) => {
     try {
-      const response = await updateCoupon({ id: couponId, ...values }).unwrap();
+      const payload = {
+        ...values,
+        id: couponId,
+
+        // convert back to milliseconds
+        start_date: values.start_date
+          ? ddMMyyyyToTimestamp(values.start_date)
+          : null,
+
+        end_date: values.end_date ? ddMMyyyyToTimestamp(values.end_date) : null,
+      };
+
+      const response = await updateCoupon(payload).unwrap();
 
       toast.success(
-        response?.message?.displayMessage || "Blog Updated Successfully"
+        response?.message?.displayMessage || "Coupon Updated Successfully"
       );
       navigate("/coupons");
+
+      console.log(payload)
     } catch (err) {
       toast.error(
         err?.data?.message?.displayMessage ||
           err?.error ||
-          "Failed to update blog"
+          "Failed to update Coupon"
       );
     }
   };
@@ -60,7 +75,7 @@ export const CouponDetailPage = () => {
     try {
       const response = await deleteCoupon(couponId).unwrap();
       toast.success(
-        response?.message?.displayMessage || "Blog Deleted Successfully"
+        response?.message?.displayMessage || "Coupon Deleted Successfully"
       );
       navigate("/coupons"); // redirect to blog list after delete
     } catch (err) {
@@ -68,7 +83,7 @@ export const CouponDetailPage = () => {
       toast.error(
         err?.data?.message?.displayMessage ||
           err?.error ||
-          "Failed to delete blog"
+          "Failed to delete Coupon"
       );
     }
   };

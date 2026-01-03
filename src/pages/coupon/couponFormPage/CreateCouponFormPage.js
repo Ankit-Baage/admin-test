@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
-
 import classes from "./createCouponFormPage.module.css";
 import { useCreateCouponMutation } from "../../../services/coupon/couponMutationApiSlice";
 import { FormInput } from "../../../component/shared/formElements/formInput/FormInput";
 import { FormCalendar } from "../../../component/shared/formElements/formCalendar/FormCalendar";
 import { FormRichText } from "../../../component/shared/formElements/formRichText/FormRichtext";
 import { FormCheckboxChips } from "../../../component/shared/formElements/formCheckBoxChip/FormCheckBoxChip";
+import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import { toast } from "react-toastify";
 
 const categories = [
   { id: 5, label: "VRP" },
@@ -16,6 +17,11 @@ const categories = [
   { id: 7, label: "New Phones" },
   { id: 8, label: "Open Box" },
   { id: 9, label: "Prexo" },
+];
+const memberships = [
+  { id: 1, label: "Silver" },
+  { id: 2, label: "Gold" },
+  { id: 3, label: "Platinum" },
 ];
 
 export const CreateCouponFormPage = () => {
@@ -39,6 +45,7 @@ export const CreateCouponFormPage = () => {
       max_redeemable_amount: "",
       discount_value: "",
       discount_type: "",
+      membership: [],
     },
     mode: "onChange",
   });
@@ -56,19 +63,31 @@ export const CreateCouponFormPage = () => {
     });
   }, [register]);
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (values) => {
     try {
-      // Convert category IDs to number if needed
-      data.category_id = data.category_id.map((id) => Number(id));
+      const payload = {
+        ...values,
 
-      // Optionally convert dates to timestamps if backend expects ms
-      data.start_date = new Date(data.start_date).getTime();
-      data.end_date = new Date(data.end_date).getTime();
+        // convert back to milliseconds
+        start_date: values.start_date
+          ? ddMMyyyyToTimestamp(values.start_date)
+          : null,
 
-      await createCoupon(data).unwrap();
+        end_date: values.end_date ? ddMMyyyyToTimestamp(values.end_date) : null,
+      };
+
+      const response = await createCoupon(payload).unwrap();
+      toast.success(
+        response?.message?.displayMessage || "Coupon Created Successfully"
+      );
+
       navigate("/coupons"); // redirect after success
     } catch (err) {
-      console.error("Failed to create coupon:", err);
+      toast.error(
+        err?.data?.message?.displayMessage ||
+          err?.error ||
+          "Failed to create Coupon"
+      );
     }
   };
 
@@ -135,6 +154,20 @@ export const CreateCouponFormPage = () => {
             register={register}
             validation={{ required: "Category is required" }}
             error={errors.category_id?.message}
+            required
+          />
+        </div>
+        <div className={classes.section}>
+          <h3 className={classes.sectionTitle}>Applicable On Member Type</h3>
+          <FormCheckboxChips
+            id="membership"
+            label="Membership Type"
+            options={memberships}
+            watch={watch}
+            setValue={setValue}
+            register={register}
+            validation={{ required: "Membership Type is required" }}
+            error={errors.membership?.message}
             required
           />
         </div>

@@ -11,6 +11,7 @@ import {
 } from "../../../services/blog/blogMutationAPiSlice";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
 import { toast } from "react-toastify";
+import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 
 export const BlogDetailPage = () => {
   const { blogId } = useParams();
@@ -28,12 +29,19 @@ export const BlogDetailPage = () => {
 
   const handleUpdate = async (values) => {
     try {
-      const response = await updateBlog({ id: blogId, ...values }).unwrap();
-      
-       toast.success(
+      const payload = {
+        ...values,
+        id: blogId,
+        publishing_date: values.end_date
+          ? ddMMyyyyToTimestamp(values.end_date)
+          : null,
+      };
+      const response = await updateBlog(payload).unwrap();
+
+      toast.success(
         response?.message?.displayMessage || "Blog Updated Successfully"
       );
-      navigate("/blogs"); 
+      navigate("/blogs");
     } catch (err) {
       toast.error(
         err?.data?.message?.displayMessage ||

@@ -16,8 +16,11 @@ export const couponMutationApiSlice = apiSlice.injectEndpoints({
     updateCoupon: builder.mutation({
       query: ({ id, ...data }) => ({
         url: `coupons/${id}`,
-        method: "PATCH",
-        body: data,
+        method: "PUT",
+        body: {
+          id, // ✅ explicitly included
+          ...data,
+        },
       }),
       invalidatesTags: (result, error, { id }) => [
         { type: "coupons", id },

@@ -1,5 +1,6 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
 import { apiSlice } from "../apiSlice";
+import { dateFormatter } from "../../utils/dateFormatter";
 
 const blogListAdapter = createEntityAdapter({
   selectId: (blog) => blog.id,
@@ -22,6 +23,10 @@ export const blogListSlice = apiSlice.injectEndpoints({
           ...item,
           modifiedTitle: item.title?.toUpperCase() ?? "",
           modifiedStatus: item.status?.toUpperCase() ?? "",
+          publishing_date:
+            item.publishing_date !== null && item.publishing_date !== undefined
+              ? dateFormatter(item.publishing_date)
+              : "N/A",
         }));
         return blogListAdapter.setAll(initialState, normalized);
       },
@@ -37,8 +42,13 @@ export const blogListSlice = apiSlice.injectEndpoints({
         return blog
           ? {
               ...blog,
-              modifiedTitle: blog.title.toUpperCase(),
-              modifiedStatus: blog.status.toUpperCase(),
+              modifiedTitle: blog.title.toUpperCase() ?? "",
+              modifiedStatus: blog.status.toUpperCase() ?? "",
+              publishing_date:
+                blog.publishing_date !== null &&
+                blog.publishing_date !== undefined
+                  ? dateFormatter(blog.publishing_date)
+                  : "N/A",
             }
           : null;
       },

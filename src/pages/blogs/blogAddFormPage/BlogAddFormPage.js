@@ -12,6 +12,7 @@ import { FormImagePreviewAndUpload } from "../../../component/shared/formElement
 import classes from "./blogFormPage.module.css";
 import { useAddBlogMutation } from "../../../services/blog/blogMutationAPiSlice";
 import { useNavigate } from "react-router-dom";
+import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 
 export const BlogAddFormPage = () => {
   const navigate = useNavigate();
@@ -56,7 +57,13 @@ export const BlogAddFormPage = () => {
   /* ---------- SUBMIT ---------- */
   const onSubmit = async (values) => {
     try {
-      const response = await addBlog(values).unwrap();
+      const payload = {
+        ...values,
+        publishing_date: values.end_date
+          ? ddMMyyyyToTimestamp(values.end_date)
+          : null,
+      };
+      const response = await addBlog(payload).unwrap();
       toast.success(
         response?.message?.displayMessage || "Blog Updated Successfully"
       );

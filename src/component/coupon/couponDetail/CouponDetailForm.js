@@ -7,6 +7,7 @@ import { FormCalendar } from "../../shared/formElements/formCalendar/FormCalenda
 
 import { FormRichText } from "../../shared/formElements/formRichText/FormRichtext";
 import classes from "./couponDetailForm.module.css";
+import { FormDropdown } from "../../shared/formElements/formDropdown/FormDropdown";
 
 const categories = [
   { id: 5, label: "VRP" },
@@ -14,6 +15,18 @@ const categories = [
   { id: 8, label: "Open Box" },
   { id: 9, label: "Prexo" },
   { id: 7, label: "New Phones" },
+];
+
+const memberships = [
+  { id: 1, label: "Silver" },
+  { id: 2, label: "Gold" },
+  { id: 3, label: "Platinum" },
+];
+
+const discountTypes = [
+  { id: "percentage", label: "Percentage" },
+  { id: "amount", label: "Amount" },
+  { id: "delivery_waiver", label: "Delivery Waiver" },
 ];
 
 export const CouponDetailForm = ({
@@ -42,6 +55,11 @@ export const CouponDetailForm = ({
     // ✅ category multi-select
     if (Array.isArray(initialValues?.category_id)) {
       setValue("category_id", initialValues.category_id, {
+        shouldValidate: true,
+      });
+    }
+    if (Array.isArray(initialValues?.membership)) {
+      setValue("membership", initialValues.membership, {
         shouldValidate: true,
       });
     }
@@ -122,10 +140,44 @@ export const CouponDetailForm = ({
           required
         />
       </div>
+
+      <div className={classes.section}>
+        <h3 className={classes.sectionTitle}>Applicable On Member Type</h3>
+        <FormCheckboxChips
+          id="membership"
+          label="Membership Type"
+          options={memberships}
+          watch={watch}
+          setValue={setValue}
+          register={register}
+          validation={{ required: "Membership Type is required" }}
+          error={errors.membership?.message}
+          required
+        />
+      </div>
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Pricing Information</h3>
 
         <div className={classes.grid}>
+          <FormDropdown
+            id="discount_type"
+            label="Discount Type"
+            options={discountTypes}
+            register={register}
+            setValue={setValue}
+            watch={watch}
+            validation={{ required: "Discount Type is required" }}
+            error={errors.discount_type?.message}
+            required
+          />
+          <FormInput
+            id="discount_value"
+            label="Discount Value"
+            register={register}
+            validation={{ required: "Discount Value is required" }}
+            error={errors.discount_value?.message}
+            required
+          />
           <FormInput
             id="min_order_value"
             label="Min Order Value"
@@ -142,26 +194,9 @@ export const CouponDetailForm = ({
             error={errors.max_redeemable_amount?.message}
             required
           />
-          <FormInput
-            id="discount_value"
-            label="Discount Value"
-            register={register}
-            validation={{ required: "Discount Value is required" }}
-            error={errors.discount_value?.message}
-            required
-          />
-          <FormInput
-            id="discount_type"
-            label="Discount Type"
-            register={register}
-            validation={{ required: "Discount Type is required" }}
-            error={errors.discount_type?.message}
-            required
-          />
         </div>
       </div>
 
-     
       <div className={classes.actions}>
         <button
           type="button"
@@ -177,7 +212,7 @@ export const CouponDetailForm = ({
           className={classes.submitBtn}
           disabled={!isValid || isSubmitting}
         >
-          {isSubmitting ? "Updating..." : "Update Blog"}
+          {isSubmitting ? "Updating..." : "Update Coupon"}
         </button>
       </div>
     </form>

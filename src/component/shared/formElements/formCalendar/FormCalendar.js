@@ -3,10 +3,13 @@ import {
   CalendarDaysIcon,
   ExclamationCircleIcon,
 } from "@heroicons/react/24/solid";
+
 import classes from "./formCalendar.module.css";
+import { dateFormatter } from "../../../../utils/dateFormatter";
+
+/* ---------------- HELPERS ---------------- */
 
 const getToday = () => new Date();
-
 const formatDate = (date) => date.toISOString().slice(0, 10);
 
 const generateMonthDays = (year, month) => {
@@ -18,6 +21,8 @@ const generateMonthDays = (year, month) => {
   }
   return { firstDay, days };
 };
+
+/* ---------------- COMPONENT ---------------- */
 
 export const FormCalendar = ({
   id,
@@ -34,11 +39,11 @@ export const FormCalendar = ({
 }) => {
   const today = getToday();
 
-  // Initial value
+  /* ---------- INITIAL VALUE ---------- */
   const initial = (() => {
     if (watch && watch(id)) return watch(id);
     if (standaloneValue) return standaloneValue;
-    return multiple ? [] : formatDate(today);
+    return multiple ? [] : dateFormatter(today.getTime());
   })();
 
   const [selectedDates, setSelectedDates] = useState(
@@ -49,18 +54,18 @@ export const FormCalendar = ({
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
   const calendarRef = useRef(null);
 
-  // Sync with RHF / onChange
+  /* ---------- SYNC WITH RHF ---------- */
   useEffect(() => {
-    if (watch && setValue) {
+    if (setValue) {
       setValue(id, multiple ? selectedDates : selectedDates[0], {
         shouldValidate: true,
       });
     } else if (onChange) {
       onChange(multiple ? selectedDates : selectedDates[0]);
     }
-  }, [selectedDates, id, multiple, watch, setValue, onChange]);
+  }, [selectedDates, id, multiple, setValue, onChange]);
 
-  // Close calendar on outside click
+  /* ---------- CLOSE ON OUTSIDE CLICK ---------- */
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (calendarRef.current && !calendarRef.current.contains(e.target)) {
@@ -71,24 +76,31 @@ export const FormCalendar = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  /* ---------- DAY CLICK ---------- */
   const handleDayClick = (day) => {
-    const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(
+    const yyyyMMdd = `${currentYear}-${String(currentMonth + 1).padStart(
       2,
       "0"
     )}-${String(day).padStart(2, "0")}`;
+
+    const timestamp = new Date(yyyyMMdd).getTime(); // yyyy-mm-dd → ms
+    const formattedDate = dateFormatter(timestamp); // ms → dd/mm/yyyy
+
     if (multiple) {
       setSelectedDates((prev) =>
-        prev.includes(dateStr)
-          ? prev.filter((d) => d !== dateStr)
-          : [...prev, dateStr]
+        prev.includes(formattedDate)
+          ? prev.filter((d) => d !== formattedDate)
+          : [...prev, formattedDate]
       );
     } else {
-      setSelectedDates([dateStr]);
+      setSelectedDates([formattedDate]);
       setIsOpen(false);
     }
   };
 
   const { firstDay, days } = generateMonthDays(currentYear, currentMonth);
+
+  /* ---------------- RENDER ---------------- */
 
   return (
     <div
@@ -126,7 +138,7 @@ export const FormCalendar = ({
         </span>
       </div>
 
-      {/* Calendar Dropdown */}
+      {/* ---------- CALENDAR DROPDOWN ---------- */}
       {isOpen && !disabled && (
         <div className={classes.calendarDropdown}>
           <div className={classes.calendarHeader}>
@@ -172,21 +184,23 @@ export const FormCalendar = ({
                 {d}
               </div>
             ))}
+
             {[...Array(firstDay).keys()].map((_, i) => (
               <div key={`empty-${i}`} />
             ))}
+
             {days.map((day) => {
-              const dateStr = `${currentYear}-${String(
+              const yyyyMMdd = `${currentYear}-${String(
                 currentMonth + 1
               ).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-              const isSelected = selectedDates.includes(dateStr);
-              const isToday = formatDate(today) === dateStr;
+              const isToday = formatDate(today) === yyyyMMdd;
+
               return (
                 <div
                   key={day}
                   className={`${classes.day} ${
-                    isSelected ? classes.selectedDay : ""
-                  } ${isToday ? classes.today : ""}`}
+                    isToday ? classes.today : ""
+                  }`}
                   onClick={() => handleDayClick(day)}
                 >
                   {day}
@@ -197,7 +211,7 @@ export const FormCalendar = ({
         </div>
       )}
 
-      {/* Hidden input for RHF */}
+      {/* ---------- RHF REGISTER ---------- */}
       {register && <input type="hidden" {...register(id)} />}
 
       {error && typeof error === "string" && (

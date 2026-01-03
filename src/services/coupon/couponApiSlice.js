@@ -25,12 +25,17 @@ export const couponsListSlice = apiSlice.injectEndpoints({
         const coupons =
           responseData.data?.map((coupon) => ({
             ...coupon,
-            start_date: coupon.start_date
-              ? dateFormatter(coupon.start_date)
-              : "N/A",
-            end_date: coupon.end_date
-              ? dateFormatter(coupon.end_date)
-              : "N/A",
+
+            // backend sends milliseconds
+            start_date:
+              coupon.start_date !== null && coupon.start_date !== undefined
+                ? dateFormatter(coupon.start_date)
+                : "N/A",
+
+            end_date:
+              coupon.end_date !== null && coupon.end_date !== undefined
+                ? dateFormatter(coupon.end_date)
+                : "N/A",
           })) ?? [];
 
         return couponsListAdapter.setAll(initialState, coupons);
@@ -48,7 +53,24 @@ export const couponsListSlice = apiSlice.injectEndpoints({
     // ✅ Fetch coupon by ID
     getCouponById: builder.query({
       query: (id) => `coupons/${id}`,
-      transformResponse: (res) => res.data,
+      transformResponse: (res) => {
+        const coupon = res.data;
+
+        return {
+          ...coupon,
+
+          // backend sends milliseconds
+          start_date:
+            coupon.start_date !== null && coupon.start_date !== undefined
+              ? dateFormatter(coupon.start_date)
+              : "N/A",
+
+          end_date:
+            coupon.end_date !== null && coupon.end_date !== undefined
+              ? dateFormatter(coupon.end_date)
+              : "N/A",
+        };
+      },
       providesTags: (r, e, id) => [{ type: "coupons", id }],
     }),
   }),
@@ -56,10 +78,8 @@ export const couponsListSlice = apiSlice.injectEndpoints({
 
 /* ---------------- EXPORT HOOKS ---------------- */
 
-export const {
-  useGetCouponsListQuery,
-  useGetCouponByIdQuery,
-} = couponsListSlice;
+export const { useGetCouponsListQuery, useGetCouponByIdQuery } =
+  couponsListSlice;
 const selectCouponSearch = (state) => state.couponFilter.search;
 
 const selectCouponsListResult = createSelector(
@@ -77,6 +97,4 @@ export const {
   selectAll: selectCoupons,
   selectById: selectCouponById,
   selectIds: selectCouponIds,
-} = couponsListAdapter.getSelectors(
-  (state) => selectCouponsListData(state)
-);
+} = couponsListAdapter.getSelectors((state) => selectCouponsListData(state));
