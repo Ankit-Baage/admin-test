@@ -42,8 +42,6 @@ export const blogListSlice = apiSlice.injectEndpoints({
         return blog
           ? {
               ...blog,
-              modifiedTitle: blog.title.toUpperCase() ?? "",
-              modifiedStatus: blog.status.toUpperCase() ?? "",
               publishing_date:
                 blog.publishing_date !== null &&
                 blog.publishing_date !== undefined

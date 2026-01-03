@@ -32,8 +32,8 @@ export const BlogDetailPage = () => {
       const payload = {
         ...values,
         id: blogId,
-        publishing_date: values.end_date
-          ? ddMMyyyyToTimestamp(values.end_date)
+        publishing_date: values.publishing_date
+          ? ddMMyyyyToTimestamp(values.publishing_date)
           : null,
       };
       const response = await updateBlog(payload).unwrap();
@@ -42,6 +42,7 @@ export const BlogDetailPage = () => {
         response?.message?.displayMessage || "Blog Updated Successfully"
       );
       navigate("/blogs");
+      console.log(payload)
     } catch (err) {
       toast.error(
         err?.data?.message?.displayMessage ||
