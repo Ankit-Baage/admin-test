@@ -10,13 +10,13 @@
   display: flex;
   column-gap: 60px;
   align-items: center;
-  width: 30%;
+  width: 20%;
   
 }
 
-.box__content__dropdown {
+/* .box__content__dropdown {
   width: 20%;
-}
+} */
 
 
 .box__btn {

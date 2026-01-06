@@ -1,22 +1,29 @@
-// SearchInput.js
 import React, { useState, useEffect } from "react";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import classes from "./searchInput.module.css";
 
-export const SearchInput = ({ placeholder, value, onChange, onSearch, onClear }) => {
+export const SearchInput = ({ placeholder, value, onSearch, onClear }) => {
   const [text, setText] = useState(value || "");
+  const [searched, setSearched] = useState(() => !!value); // <-- important
 
   useEffect(() => {
     setText(value || "");
+
+    if (value) setSearched(true);   // keep X after remount/URL change
+    else setSearched(false);
   }, [value]);
 
   const handleSearch = (e) => {
     e.preventDefault();
+    if (!text.trim()) return;
+
+    setSearched(true);       // X appears immediately
     onSearch?.(text);
   };
 
   const handleClear = () => {
     setText("");
+    setSearched(false);
     onClear?.();
   };
 
@@ -27,18 +34,18 @@ export const SearchInput = ({ placeholder, value, onChange, onSearch, onClear })
         placeholder={placeholder}
         className={classes.input}
         value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          onChange?.(e.target.value);
-        }}
+        onChange={(e) => setText(e.target.value)}
       />
-      <button
-        type={text ? "button" : "submit"}
-        className={classes.iconBtn}
-        onClick={text ? handleClear : undefined}
-      >
-        {text ? <XMarkIcon className={classes.icon} /> : <MagnifyingGlassIcon className={classes.icon} />}
-      </button>
+
+      {searched ? (
+        <button type="button" className={classes.iconBtn} onClick={handleClear}>
+          <XMarkIcon className={classes.icon} />
+        </button>
+      ) : (
+        <button type="submit" className={classes.iconBtn}>
+          <MagnifyingGlassIcon className={classes.icon} />
+        </button>
+      )}
     </form>
   );
 };
