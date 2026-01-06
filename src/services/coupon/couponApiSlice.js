@@ -10,15 +10,23 @@ const couponsListAdapter = createEntityAdapter({
 
 const initialState = couponsListAdapter.getInitialState();
 
-/* ---------------- API SLICE (QUERIES ONLY) ---------------- */
+/* ---------------- API SLICE ---------------- */
 
 export const couponsListSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // ✅ Fetch coupons list (SEARCH ONLY)
     getCouponsList: builder.query({
-      query: ({ search } = {}) => {
-        if (!search) return "coupons";
-        return `coupons?search=${encodeURIComponent(search)}`;
+      query: ({ search, status } = {}) => {
+        let url = "coupons";
+        const params = [];
+
+        if (search) params.push(`search=${encodeURIComponent(search)}`);
+        if (status) params.push(`status=${encodeURIComponent(status)}`);
+
+        if (params.length > 0) {
+          url += `?${params.join("&")}`;
+        }
+
+        return url;
       },
 
       transformResponse: (responseData) => {
@@ -26,7 +34,6 @@ export const couponsListSlice = apiSlice.injectEndpoints({
           responseData.data?.map((coupon) => ({
             ...coupon,
 
-            // backend sends milliseconds
             start_date:
               coupon.start_date !== null && coupon.start_date !== undefined
                 ? dateFormatter(coupon.start_date)
@@ -50,7 +57,6 @@ export const couponsListSlice = apiSlice.injectEndpoints({
           : [{ type: "coupons", id: "LIST" }],
     }),
 
-    // ✅ Fetch coupon by ID
     getCouponById: builder.query({
       query: (id) => `coupons/${id}`,
       transformResponse: (res) => {
@@ -58,13 +64,10 @@ export const couponsListSlice = apiSlice.injectEndpoints({
 
         return {
           ...coupon,
-
-          // backend sends milliseconds
           start_date:
             coupon.start_date !== null && coupon.start_date !== undefined
               ? dateFormatter(coupon.start_date)
               : "N/A",
-
           end_date:
             coupon.end_date !== null && coupon.end_date !== undefined
               ? dateFormatter(coupon.end_date)
@@ -76,16 +79,17 @@ export const couponsListSlice = apiSlice.injectEndpoints({
   }),
 });
 
-/* ---------------- EXPORT HOOKS ---------------- */
-
 export const { useGetCouponsListQuery, useGetCouponByIdQuery } =
   couponsListSlice;
-const selectCouponSearch = (state) => state.couponFilter.search;
+const selectCouponFilter = (state) => state.couponFilter;
 
 const selectCouponsListResult = createSelector(
-  [selectCouponSearch, (state) => state],
-  (search, state) =>
-    couponsListSlice.endpoints.getCouponsList.select({ search })(state)
+  [selectCouponFilter, (state) => state],
+  (filter, state) =>
+    couponsListSlice.endpoints.getCouponsList.select({
+      search: filter.search,
+      status: filter.status,
+    })(state)
 );
 
 const selectCouponsListData = createSelector(

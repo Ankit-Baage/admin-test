@@ -11,10 +11,13 @@ import { CategoryPageSkeleton } from "../../component/skeleton/CategoryPageSkele
 import { BlogsTablePage } from "./blogsTable/BlogsTablePage";
 
 export const BlogsListPage = () => {
-  const filters = useSelector(selectBlogFilter);
+  const { status, search } = useSelector(selectBlogFilter);
 
-  const { isLoading, isSuccess } = useGetBlogListQuery(filters);
-  const blogList = useSelector((state) => selectAllBlogs(state, filters));
+  const { isLoading, isSuccess } = useGetBlogListQuery({
+    search,
+    status,
+  });
+  const blogList = useSelector(selectAllBlogs);
 
   return isSuccess ? (
     <div className={classes.box}>

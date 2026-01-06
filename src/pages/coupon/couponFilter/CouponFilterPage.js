@@ -2,40 +2,56 @@ import React, { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useSearchParams } from "react-router-dom";
 
-import classes from "./couponFilterPage.module.css";
 import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
+import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 
 import {
-  setCouponSearch,
-  clearCouponSearch,
+  clearCouponFilter,
+  selectCouponFilter,
+  setCouponSearchFilter,
+  setCouponStatusFilter,
 } from "../../../store/couponFilterSlice";
+
+import classes from "./couponFilterPage.module.css";
+
+const couponStatusOptions = [
+  { id: "", label: "Select Status" },
+  { id: "0", label: "Active" },
+  { id: "1", label: "Inactive" },
+];
 
 export const CouponFilterPage = () => {
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const search = useSelector((state) => state.couponFilter.search);
+  const { status, search } = useSelector(selectCouponFilter);
 
-  /* Sync URL → Redux on load / URL change */
+  /* ------------- Sync URL → Redux on load / when URL changes ------------- */
   useEffect(() => {
     const searchParam = searchParams.get("search");
-    dispatch(searchParam ? setCouponSearch(searchParam) : clearCouponSearch());
+    const statusParam = searchParams.get("status");
+
+    if (!searchParam && !statusParam) {
+      dispatch(clearCouponFilter());
+      return;
+    }
+
+    dispatch(setCouponSearchFilter(searchParam ?? null));
+    dispatch(setCouponStatusFilter(statusParam ?? null));
   }, [searchParams, dispatch]);
 
-  /* Update URL + Redux together */
-  const updateSearch = useCallback(
-    (value) => {
-      const params = new URLSearchParams(searchParams);
+  /* ------------- Update URL + Redux together ------------- */
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
 
-      if (value) {
-        params.set("search", value);
-        dispatch(setCouponSearch(value));
-      } else {
-        params.delete("search");
-        dispatch(clearCouponSearch());
-      }
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
 
-      setSearchParams(params);
+      setSearchParams(newParams);
+
+      if (key === "search") dispatch(setCouponSearchFilter(value || null));
+      if (key === "status") dispatch(setCouponStatusFilter(value || null));
     },
     [dispatch, searchParams, setSearchParams]
   );
@@ -44,10 +60,20 @@ export const CouponFilterPage = () => {
     <div className={classes.box}>
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Coupon Code"
-          value={search ?? ""}
-          onSearch={updateSearch}
-          onClear={() => updateSearch("")}
+          placeholder="Search by Order Id or Transaction Id"
+          value={search || ""}
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
+        />
+      </div>
+
+      <div className={classes.box__content__dropdown}>
+        <CustomDropdown
+          id="status"
+          label="Select Status"
+          options={couponStatusOptions}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
 

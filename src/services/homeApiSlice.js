@@ -68,7 +68,7 @@ export const homeApiSlice = apiSlice.injectEndpoints({
           { image: profileVerification, path: "retailers" },
           { image: sales, path: "orders" },
           { image: cancellation, path: "cancellations?status=0" },
-          { image: refund, path: "refund" },
+          { image: refund, path: "refunds" },
         ];
 
         return response.data.map((item, index) => ({

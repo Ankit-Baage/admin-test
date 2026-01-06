@@ -1,23 +1,58 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect } from "react";
 import classes from "./blogsFilterPage.module.css";
 import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  clearBlogFilter,
+  selectBlogFilter,
+  setBlogSearchFilter,
+  setBlogStatusFilter,
+} from "../../../store/blog/blogFilterSlice";
+
+const blogStatusOptions = [
+  { id: "", label: "Select Status" },
+  { id: "0", label: "Active" },
+  { id: "1", label: "Inactive" },
+];
 
 export const BlogsFilterPage = () => {
-  const [searchText, setSearchText] = useState("");
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const handleSearch = (value) => {
-    setSearchText(value);
-    // API call / filter logic goes here
-    console.log("Searching blogs for:", value);
-  };
+  const { status, search } = useSelector(selectBlogFilter);
 
-  const handleClear = () => {
-    setSearchText("");
-    // Reset list / refetch blogs
-    console.log("Search cleared");
-  };
+  useEffect(() => {
+    const searchParam = searchParams.get("search");
+    const statusParam = searchParams.get("status");
+
+    if (!searchParam && !statusParam) {
+      dispatch(clearBlogFilter());
+      return;
+    }
+
+    dispatch(setBlogSearchFilter(searchParam ?? null));
+    dispatch(setBlogStatusFilter(statusParam ?? null));
+  }, [searchParams, dispatch]);
+
+  /* ------------- Update URL + Redux together ------------- */
+  const updateURLAndStore = useCallback(
+    (key, value) => {
+      const newParams = new URLSearchParams(searchParams);
+
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
+
+      setSearchParams(newParams);
+
+      if (key === "search") dispatch(setBlogSearchFilter(value || null));
+      if (key === "status") dispatch(setBlogStatusFilter(value || null));
+    },
+    [dispatch, searchParams, setSearchParams]
+  );
+
   const handleAddBlog = () => {
     navigate("/blogs/add");
   };
@@ -26,15 +61,25 @@ export const BlogsFilterPage = () => {
     <div className={classes.box}>
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search blogs"
-          value={searchText}
-          onChange={setSearchText}
-          onSearch={handleSearch}
-          onClear={handleClear}
+          placeholder="Search by Order Id or Transaction Id"
+          value={search || ""}
+          onSearch={(text) => updateURLAndStore("search", text)}
+          onClear={() => updateURLAndStore("search", "")}
+        />
+      </div>
+      <div className={classes.box__content__dropdown}>
+        <CustomDropdown
+          id="status"
+          label="Select Status"
+          options={blogStatusOptions}
+          selectedId={status || ""}
+          onSelection={(_, value) => updateURLAndStore("status", value)}
         />
       </div>
 
-      <button className={classes.box__btn} onClick={handleAddBlog}>Create Blog</button>
+      <button className={classes.box__btn} onClick={handleAddBlog}>
+        Create Blog
+      </button>
     </div>
   );
 };

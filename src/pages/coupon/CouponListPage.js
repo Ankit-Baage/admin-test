@@ -12,10 +12,16 @@ import {
   useGetCouponsListQuery,
 } from "../../services/coupon/couponApiSlice";
 
-export const CouponListPage = () => {
-  const search = useSelector((state) => state.couponFilter.search);
+import { selectCouponFilter } from "../../store/couponFilterSlice";
 
-  const { isSuccess, isFetching } = useGetCouponsListQuery({ search });
+export const CouponListPage = () => {
+  const { status, search } = useSelector(selectCouponFilter);
+
+  // ✅ send BOTH search and status
+  const { isSuccess, isFetching } = useGetCouponsListQuery({
+    search,
+    status,
+  });
 
   const tableData = useSelector(selectCoupons);
 
