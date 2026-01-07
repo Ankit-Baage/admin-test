@@ -64,7 +64,7 @@ export const CouponDetailForm = ({
       });
     }
 
-    register("descrption", {
+    register("description", {
       required: "Coupon description is required",
       validate: (val) => {
         const text = new DOMParser()
@@ -115,14 +115,14 @@ export const CouponDetailForm = ({
       {/* -------------------- DESCRIPTION -------------------- */}
       <div className={classes.section}>
         <FormRichText
-          id="descrption"
+          id="description"
           label="Coupon Description"
-          value={watch("descrption")}
+          value={watch("description")}
           onChange={(val) =>
-            setValue("descrption", val, { shouldValidate: true })
+            setValue("description", val, { shouldValidate: true })
           }
           required
-          error={errors.descrption?.message}
+          error={errors.description?.message}
         />
       </div>
 

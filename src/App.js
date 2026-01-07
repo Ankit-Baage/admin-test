@@ -36,7 +36,7 @@ import { BlogAddFormPage } from "./pages/blogs/blogAddFormPage/BlogAddFormPage";
 import { OrderOutlet } from "./pages/order/OrderOulet";
 
 import { OrderListPage } from "./pages/order/OrderListPage";
-import { OrderDetailPage } from "./pages/order/orderFilter/orderDetail/OrderDetailPage";
+import { OrderDetailPage } from "./pages/order/orderDetail/OrderDetailPage";
 import { CancellationOutlet } from "./pages/cancellation/CancellationOutlet";
 import { CancellationListPage } from "./pages/cancellation/CancellationListPage";
 import { CancellationDetailPage } from "./pages/cancellation/cancellationDetailPage/CancellationDetailPage";
@@ -184,7 +184,10 @@ const router = createBrowserRouter([
             element: <RefundInitiationOutlet />,
             children: [
               { index: true, element: <RefundInitiationListPage /> },
-              { path: ":refundInitiationId", element: <RefundInitiationDetailPage /> },
+              {
+                path: ":refundInitiationId",
+                element: <RefundInitiationDetailPage />,
+              },
             ],
           },
         ],

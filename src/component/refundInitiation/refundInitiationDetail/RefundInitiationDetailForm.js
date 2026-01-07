@@ -7,8 +7,8 @@ import classes from "./refundInitiationDetailForm.module.css";
 
 // 🔹 APPROVE ONLY, Pending is default
 const RefundStatus = [
-  { id: "0", label: "Pending" },   // default state
-  { id:" 41", label: "Approve" },  // admin action
+  { id: "0", label: "Pending" }, // default state
+  { id: "41", label: "Approve" }, // admin action
 ];
 
 export const RefundInitiationDetailForm = ({
@@ -18,7 +18,7 @@ export const RefundInitiationDetailForm = ({
 }) => {
   const { register, watch, setValue, handleSubmit } = useForm({
     defaultValues: {
-      order_status: "0", // 🔹 default = Pending
+      order_status: String(initialValues.order_status_code ?? "0"),
       remarks: "",
     },
   });
@@ -30,7 +30,7 @@ export const RefundInitiationDetailForm = ({
   const isDisabled = initialValues.status !== "Refund Requested";
 
   // submit disabled if already processed or loading
-  const disableSubmit = isSubmitting;
+  const disableSubmit = isSubmitting || isDisabled;
 
   const handleFormSubmit = (data) => {
     const payload = {
@@ -79,7 +79,7 @@ export const RefundInitiationDetailForm = ({
               watch={watch}
               setValue={setValue}
               register={register}
-              
+              disabled={isDisabled}
             />
           </div>
 

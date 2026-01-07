@@ -38,44 +38,37 @@ export const refundInitiationTableColumnsConfig = (handleNavigateToDetail) => [
   columnHelper.accessor("status", {
     header: "Status",
     cell: ({ getValue }) => {
-      const status = getValue()?.toLowerCase();
+      const status = getValue()?.toLowerCase(); // normalize
 
       const configMap = {
-        "refund requested": {
-          label: "Refund Requested",
-          bg: "#FFF4E5",
+        "initiate refund - ok": {
+          label: "Initiate Refund - OK",
+          bg: "#E6F7EF", // light green
+          color: "#00A167",
+          Icon: CheckCircleIcon,
+        },
+        "initiate refund - not ok": {
+          label: "Initiate Refund - Not OK",
+          bg: "#FFF4E5", // light amber/orange
           color: "#FF9500",
           Icon: ClockIcon,
         },
-        "refund in process": {
-          label: "Refund In Process",
-          bg: "#E6F0FF",
+        refunded: {
+          label: "Refunded",
+          bg: "#E6F0FF", // light blue
           color: "#1E56D9",
-          Icon: ClockIcon,
-        },
-        "refund rejected": {
-          label: "Refund Rejected",
-          bg: "#FDECEA",
-          color: "#D92D20",
-          Icon: XCircleIcon,
-        },
-        "initiate refund (ok products)": {
-          label: "Initiate Refund",
-          bg: "#E6F7EF",
-          color: "#00A167",
           Icon: CheckCircleIcon,
         },
         unknown: {
           label: "Unknown",
-          bg: "#FFF4E5", // light amber/orange background for caution
-          color: "#FF9500", // amber/orange text to indicate attention
-          Icon: ClockIcon, // clock icon to indicate pending/unknown state
+          bg: "#FDECEA",
+          color: "#D92D20",
+          Icon: XCircleIcon,
         },
       };
 
-      const config = configMap[status];
-
-      if (!config) return "-";
+      // match backend status (ignore case)
+      const config = configMap[status] || configMap.unknown; // fallback if unknown
 
       return <StatusPill {...config} />;
     },

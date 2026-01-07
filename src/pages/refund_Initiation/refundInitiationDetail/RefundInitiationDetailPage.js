@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
@@ -8,18 +8,15 @@ import {
 } from "@heroicons/react/24/solid";
 
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
-
 import { StatusPill } from "../../order/orderTable/orderTableColumnsConfig";
+import { RefundInitiationDetailForm } from "../../../component/refundInitiation/refundInitiationDetail/RefundInitiationDetailForm";
+
+import { useGetRefundInitiationByIdQuery } from "../../../services/refund_initiation/refundInitiationApiSlice";
+import { usePatchRefundInitiationStatusMutation } from "../../../services/refund_initiation/refundInitiationMutationApiSlice";
 
 import classes from "./refundInitiationDetailPage.module.css";
 
-import { useGetRefundByIdQuery } from "../../../services/refund/refundApiSlice";
-
-import { RefundDetailForm } from "../../../component/refund/refundDetail/RefundDetailForm";
-import { usePatchRefundInitiationStatusMutation } from "../../../services/refund_initiation/refundInitiationMutationApiSlice";
-import { useGetRefundInitiationByIdQuery } from "../../../services/refund_initiation/refundInitiationApiSlice";
-import { RefundInitiationDetailForm } from "../../../component/refundInitiation/refundInitiationDetail/RefundInitiationDetailForm";
-
+// Refund initiation status mapping (keys in lowercase)
 const refundInitiationConfig = {
   "refund requested": {
     label: "Refund Requested",
@@ -53,32 +50,33 @@ const refundInitiationConfig = {
   },
 };
 
-
 export const RefundInitiationDetailPage = () => {
   const { refundInitiationId } = useParams();
   const navigate = useNavigate();
 
-  const { data: refundInitaiaionDetail, isSuccess } = useGetRefundInitiationByIdQuery(refundInitiationId);
+  const { data: refundInitiationDetail, isSuccess } =
+    useGetRefundInitiationByIdQuery(refundInitiationId);
 
-  const [updateRefundInitaiation, { isLoading: isUpdating }] =
+  const [updateRefundInitiation, { isLoading: isUpdating }] =
     usePatchRefundInitiationStatusMutation();
 
-  // current status → UI config
-  const refundInitiationStatusKey = refundInitaiaionDetail?.status?.toLowerCase() ?? "";
-  const refundInitiationStatusConfig = refundInitiationConfig[refundInitiationStatusKey];
+  // Memoize status config to avoid recalculation
+  const refundInitiationStatusConfig = useMemo(() => {
+    const key = (refundInitiationDetail?.status ?? "").toLowerCase();
+    return refundInitiationConfig[key] ?? refundInitiationConfig["unknown"];
+  }, [refundInitiationDetail?.status]);
 
   const handleUpdate = async (payload) => {
     try {
-      const response = await updateRefundInitaiation({
-        id: refundInitiationId, // <-- mutation expects `id`
-        status: Number(payload.order_status), // <-- map to `status`
-        remarks: payload?.remarks || undefined, // <-- optional
+      const response = await updateRefundInitiation({
+        id: refundInitiationId,
+        status: Number(payload.order_status),
+        remarks: payload?.remarks || undefined,
       }).unwrap();
 
       toast.success(
         response?.message?.displayMessage || "Refund updated successfully"
       );
-
       navigate("/refund_payments");
     } catch (err) {
       toast.error(
@@ -92,19 +90,16 @@ export const RefundInitiationDetailPage = () => {
   return isSuccess ? (
     <div className={classes.wrapper}>
       <div className={classes.page}>
-        <h2
-          className={classes.pageTitle}
-        >{`Refund ID: ${refundInitaiaionDetail?.id}`}</h2>
+        <h2 className={classes.pageTitle}>{`Refund ID: ${refundInitiationDetail?.id}`}</h2>
 
         <div className={classes.page__payment}>
           <h2 className={classes.page__payment__title}>Refund Status:</h2>
-
-          {refundInitiationStatusConfig && <StatusPill {...refundInitiationStatusConfig} />}
+          <StatusPill {...refundInitiationStatusConfig} />
         </div>
       </div>
 
       <RefundInitiationDetailForm
-        initialValues={refundInitaiaionDetail}
+        initialValues={refundInitiationDetail}
         onSubmit={handleUpdate}
         isSubmitting={isUpdating}
       />

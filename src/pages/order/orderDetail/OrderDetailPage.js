@@ -11,12 +11,12 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/solid";
 
-import { useGetOrderByIdQuery } from "../../../../services/order/orderApiSlice";
-import { useUpdateOrderMutation } from "../../../../services/order/orderMutationApiSlice";
-import { StatusPill } from "../../orderTable/orderTableColumnsConfig";
+import { useGetOrderByIdQuery } from "../../../services/order/orderApiSlice";
+import { useUpdateOrderMutation } from "../../../services/order/orderMutationApiSlice";
+import { StatusPill } from "../orderTable/orderTableColumnsConfig";
 
-import { CategoryPageSkeleton } from "../../../../component/skeleton/CategoryPageSkeleton";
-import { OrderDetailForm } from "../../../../component/order/orderDetail/OrderDetailForm";
+import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
+import { OrderDetailForm } from "../../../component/order/orderDetail/OrderDetailForm";
 import classes from "./orderDetailPage.module.css";
 
 const orderconfig = {
@@ -107,9 +107,9 @@ export const OrderDetailPage = () => {
 
   const handleUpdate = async (payload) => {
     try {
-      await updateOrder({ id: orderId, patchData: payload }).unwrap();
+      const response = await updateOrder({ id: orderId, patchData: payload }).unwrap();
 
-      toast.success("Order updated successfully");
+      toast.success(response?.message?.displayMessage || "Order updated successfully");
       navigate("/orders");
     } catch (err) {
       toast.error(
@@ -120,11 +120,11 @@ export const OrderDetailPage = () => {
     }
   };
 
- const orderStatusKey = orderDetail?.order_status?.toLowerCase() ?? "";
-const orderStatusConfig = orderconfig[orderStatusKey];
+  const orderStatusKey = orderDetail?.order_status?.toLowerCase() ?? "";
+  const orderStatusConfig = orderconfig[orderStatusKey];
 
-const paymentStatusKey = orderDetail?.payment_status?.toLowerCase() ?? "";
-const paymentStatusConfig = paymentConfig[paymentStatusKey];
+  const paymentStatusKey = orderDetail?.payment_status?.toLowerCase() ?? "";
+  const paymentStatusConfig = paymentConfig[paymentStatusKey];
   return isSuccess ? (
     <div className={classes.wrapper}>
       <div className={classes.page}>

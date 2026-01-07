@@ -6,17 +6,17 @@
 }
 
 
-.box__content {
+/* .box__content {
   display: flex;
   column-gap: 60px;
   align-items: center;
   width: 20%;
   
-}
-
-/* .box__content__dropdown {
-  width: 20%;
 } */
+
+.box__content__dropdown {
+  width: 20%;
+}
 
 
 .box__btn {

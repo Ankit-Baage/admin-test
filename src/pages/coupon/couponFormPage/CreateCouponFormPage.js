@@ -40,7 +40,7 @@ export const CreateCouponFormPage = () => {
       category_id: [],
       start_date: "",
       end_date: "",
-      descrption: "",
+      description: "",
       min_order_value: "",
       max_redeemable_amount: "",
       discount_value: "",
@@ -52,7 +52,7 @@ export const CreateCouponFormPage = () => {
 
   // Register ReactQuill manually for description validation
   useEffect(() => {
-    register("descrption", {
+    register("description", {
       required: "Coupon description is required",
       validate: (val) => {
         const text = new DOMParser()
@@ -131,14 +131,14 @@ export const CreateCouponFormPage = () => {
         {/* -------------------- DESCRIPTION -------------------- */}
         <div className={classes.section}>
           <FormRichText
-            id="descrption"
+            id="description"
             label="Coupon Description"
-            value={watch("descrption")}
+            value={watch("description")}
             onChange={(val) =>
-              setValue("descrption", val, { shouldValidate: true })
+              setValue("description", val, { shouldValidate: true })
             }
             required
-            error={errors.descrption?.message}
+            error={errors.description?.message}
           />
         </div>
 

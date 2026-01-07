@@ -1,5 +1,7 @@
 // refundInitiationMutationSlice.js
 import { apiSlice } from "../apiSlice";
+import { defaultRefundInitiationFilters } from "./refundInitiationApiSlice";
+
 
 export const refundInitiationMutationApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -7,7 +9,10 @@ export const refundInitiationMutationApiSlice = apiSlice.injectEndpoints({
       query: ({ id, status, remarks }) => ({
         url: `refund_payments/${id}`,
         method: "PATCH",
-        body: { shipment_id: id, status, remarks },
+        body: {
+          status,
+          remarks,
+        },
       }),
 
       async onQueryStarted(
@@ -17,11 +22,12 @@ export const refundInitiationMutationApiSlice = apiSlice.injectEndpoints({
         try {
           const { data: updatedRefundInitiation } = await queryFulfilled;
 
-          // ✅ update normalized cache from refundInitiationList
+          const safeFilters = filters ?? defaultRefundInitiationFilters;
+
           dispatch(
             apiSlice.util.updateQueryData(
-              "getRefundInitiationList",        // aligned endpoint
-              filters || {},
+              "getRefundInitiationList",
+              safeFilters,
               (draft) => {
                 const existing = draft.entities[id];
                 if (existing) {
@@ -30,14 +36,13 @@ export const refundInitiationMutationApiSlice = apiSlice.injectEndpoints({
               }
             )
           );
-        } catch (e) {
-          console.error("Refund initiation update failed:", e);
+        } catch (error) {
+          console.error("Refund initiation update failed:", error);
         }
       },
 
       invalidatesTags: (result, error, { id }) => [
         { type: "refundInitiation", id },
-        { type: "refundInitiation", id: "LIST" },
       ],
     }),
   }),

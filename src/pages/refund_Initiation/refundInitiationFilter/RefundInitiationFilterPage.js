@@ -13,11 +13,16 @@ import {
 import { useCallback, useEffect } from "react";
 
 // IMPORTANT: IDs must be strings (URL params are strings)
-const refundInitaiationStatusOptions = [
+const refundInitaiationStatusOptions =  [
   { id: "", label: "Select Status" },
+  { id: "11", label: "Failed" },
+  { id: "21", label: "Fulfilled" },
   { id: "0", label: "Pending" },
-  { id: "1", label: "Approved" },
-  { id: "2", label: "Rejected" },
+  { id: "1", label: "In Process" },
+  { id: "13", label: "Cancellation" },
+  { id: "20", label: "Cancellation Rejected" },
+  { id: "12", label: "Cancellation Requested" },
+
 ];
 
 export const RefundInitiationFilterPage = () => {
