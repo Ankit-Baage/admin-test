@@ -18,37 +18,35 @@ import classes from "./refundInitiationDetailPage.module.css";
 
 // Refund initiation status mapping (keys in lowercase)
 const refundInitiationConfig = {
-  "refund requested": {
-    label: "Refund Requested",
-    bg: "#FFF4E5",
-    color: "#FF9500",
-    Icon: ClockIcon,
-  },
-  "refund in process": {
-    label: "Refund In Process",
-    bg: "#E6F0FF",
-    color: "#1E56D9",
-    Icon: ClockIcon,
-  },
-  "refund rejected": {
-    label: "Refund Rejected",
-    bg: "#FDECEA",
-    color: "#D92D20",
-    Icon: XCircleIcon,
-  },
-  "initiate refund (ok products)": {
-    label: "Initiate Refund",
+  "initiate refund - ok": {
+    label: "Initiate Refund - OK",
     bg: "#E6F7EF",
     color: "#00A167",
     Icon: CheckCircleIcon,
   },
-  unknown: {
-    label: "Unknown",
+
+  "initiate refund - not ok": {
+    label: "Initiate Refund - Not OK",
     bg: "#FFF4E5",
     color: "#FF9500",
     Icon: ClockIcon,
   },
+
+  refunded: {
+    label: "Refunded",
+    bg: "#E6F0FF",
+    color: "#1E56D9",
+    Icon: CheckCircleIcon,
+  },
+
+  unknown: {
+    label: "Unknown",
+    bg: "#FDECEA",
+    color: "#D92D20",
+    Icon: XCircleIcon,
+  },
 };
+
 
 export const RefundInitiationDetailPage = () => {
   const { refundInitiationId } = useParams();

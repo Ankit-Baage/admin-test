@@ -17,9 +17,9 @@ import { SearchInput } from "../../../component/shared/formElements/searchInput/
 // IMPORTANT: IDs must be strings (URL params are strings)
 const cancellationStatusOptions = [
   { id: "", label: "Select Status" },
-  { id: "0", label: "Pending" },
-  { id: "1", label: "Approved" },
-  { id: "2", label: "Rejected" },
+  { id: "0", label: "Cancellation Requested" },
+  { id: "1", label: "Cancelled" },
+  { id: "2", label: "Cancellation Rejected" },
 ];
 
 export const CancellationFilterPage = () => {
