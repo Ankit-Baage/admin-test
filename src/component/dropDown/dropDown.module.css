@@ -1,116 +1,32 @@
-.dropDown__wrapper {
-  display: flex;
-  flex-direction: column;
-  row-gap: 4px;
-
-}
-
-.dropdown {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  row-gap: 12px;
-  justify-content: center;
- 
-
-}
-
-.dropdown__label {
+.dropdownRow {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "Poppins", sans;
-  font-size: 14px;
-  line-height: 14px;
-  font-weight: 600;
-  color: #4A4C5F;
   cursor: pointer;
-  padding: 4px;
 }
 
-.dropdown__icon {
-  position: absolute;
-  top: 8px;
-  right: 26px;
-  width: 12px;
-  height: 6px;
-  background-image: url(../../assets/dropDown__down__icon.svg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+.dropDownRow__title {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a4c5f;
   cursor: pointer;
-  z-index: -1;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  color: #4a4c5f;
   transition: transform 0.3s ease;
+  flex-shrink: 0;
+  stroke-width: 2.5;
 }
 
-.dropDown__input {
-  display: none;
+.arrowOpen {
+  transform: rotate(90deg);
 }
 
-.dropdown__menu {
-  display: flex;
-  flex-direction: column;
-  row-gap: 4px;
-  justify-content: center;
-  max-height: 0;
-  overflow: hidden; /* Hide content overflow */
-  opacity: 0; /* Optional: for fade effect */
-  transition: max-height 0.9s ease, opacity 0.9s ease; /* Smooth transition */
-}
-
-.dropdown__menu::last-child {
-  display: none;
-
-}
-
-
-.dropdown__menu__item {
-  display: flex;
-  column-gap: 12px;
-  align-items: center;
-  padding: 12px;
-  color: #989898;
-  font-family: "Poppins", sans;
-  font-size: 14px;
-  line-height: 14px;
-  font-weight: 400;
-  background-color: #FFFFFF;
-}
-
-.dropdown__menu__item__active {
-  color: #313131;
-  font-size: 14px;
-  line-height: 14px;
-  font-weight: 500;
-  border-radius: 8px;
-  background-color: #F5F6FA;
-}
-
-
-
-.dropDown__input:checked ~ .dropdown__menu {
-  max-height: 500px;
-  opacity: 1;
-  transition: max-height 0.9s ease, opacity 0.9s ease;
-}
-/* .dropdown__menu {
-  display: flex;
-} */
-
-.dropDown__input:checked+.dropdown__icon {
-  transform: rotate(180deg);
-
-}
-
-.dropDown__sep {
-  height: 1px;
-  background-color: #E9E9E9;
-
-}
-
-
-.dropdown__labelActive {
-  color: var(--primary-color);
-  font-weight: 600;
-  background-color: #3e62f0;
-}

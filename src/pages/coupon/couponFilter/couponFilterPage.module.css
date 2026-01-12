@@ -12,18 +12,14 @@
   width: 20%;
 }
 
-
-
 .box__btn {
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 14px;
   line-height: 21px;
   font-weight: 500;
   font-family: "Poppins", sans;
-  background-color: #FF6F3F;
+  background-color: #ff6f3f;
   padding: 12px;
   border-radius: 6px;
   cursor: pointer;
-
 }
-

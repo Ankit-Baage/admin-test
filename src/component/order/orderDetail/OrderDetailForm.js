@@ -40,6 +40,8 @@ export const OrderDetailForm = ({ initialValues, onSubmit, isSubmitting }) => {
     onSubmit(payload);
   };
 
+   const isDisabled = initialValues.status !== "Refund Requested";
+
   return (
     <form className={classes.form} onSubmit={handleFormSubmit}>
       <div className={classes.columnsWrapper}>

@@ -1,21 +1,32 @@
-import React, { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Outlet } from "react-router-dom";
 import { redirect } from "react-router-dom";
 import Cookies from "js-cookie";
+
 import { Header } from "../../component/header/Header";
 import { SideBar } from "../../component/sideBar/SideBar";
 import classes from "./dashboard.module.css";
-import { getExpirationDuration } from "../../utils/getExpirationDuration";
 
 export const DashBoardPage = () => {
-  
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className={classes.container}>
-      <Header />
+      {/* Header */}
+      <Header onMenuClick={() => setIsSidebarOpen(true)} />
+
       <div className={classes.container__outlet}>
-        <SideBar />
-        <div className={classes.container__outlet__box}>
+        {/* Sidebar */}
+        <SideBar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
+
+        {/* Page Content */}
+        <div
+          className={classes.container__outlet__box}
+          onClick={() => isSidebarOpen && setIsSidebarOpen(false)}
+        >
           <Outlet />
         </div>
       </div>
@@ -23,12 +34,16 @@ export const DashBoardPage = () => {
   );
 };
 
+/* ===============================
+   Auth Guard
+================================ */
 export function checkAuthLoader() {
   const token = Cookies.get("token");
   const expirationTime = Cookies.get("expirationTime");
 
-  if (!token && !expirationTime) {
-    return redirect("login"); // ✅ fixed
+  if (!token || !expirationTime) {
+    return redirect("login");
   }
+
   return null;
 }
