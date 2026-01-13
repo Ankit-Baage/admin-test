@@ -8,10 +8,12 @@ import { motion } from "framer-motion";
 import { logout } from "../../store/authSlice";
 import { apiSlice } from "../../services/apiSlice";
 import { useUserProfileQuery } from "../../services/authApiSlice";
+import logo from "../../assets/logoWithName.svg";
 
 import classes from "./sideBar.module.css";
 import Dropdown from "../dropDown/DropDown";
 import { dropdowns, withoutDropdowns } from "./dropDown";
+import { XCircleIcon } from "@heroicons/react/24/outline";
 
 const contacts = [
   { id: "phone", link: "+91 9999123511" },
@@ -46,7 +48,7 @@ export const SideBar = ({ isOpen, onClose }) => {
       const gap = 12;
       const submenuWidth = 220;
 
-      let left = rect.right + gap;
+      let left = rect.right + gap +10
       let top = rect.top;
 
       // open on left if overflowing right
@@ -55,7 +57,7 @@ export const SideBar = ({ isOpen, onClose }) => {
       }
 
       const submenuHeight = activeDropdown
-        ? activeDropdown.options.length * 44
+        ? activeDropdown.options.length * 48
         : 0;
 
       if (top + submenuHeight > window.innerHeight) {
@@ -88,8 +90,28 @@ export const SideBar = ({ isOpen, onClose }) => {
       >
         <div className={classes.container}>
           {/* SCROLLABLE LINKS */}
+
+          <div className={classes.container__header}>
+            <img
+              src={logo}
+              alt="Logo"
+              className={classes.container__header__img}
+            />
+            <button
+              className={classes.container__header__closeBtn}
+              onClick={() => {
+                setActiveMenu(null);
+                onClose();
+              }}
+              aria-label="Close sidebar"
+            >
+              <XCircleIcon className={classes.container__header__closeIcon} />
+            </button>
+          </div>
+
           <div className={classes.scrollable}>
             {/* Primary Links */}
+
             <div className={classes.dropdown__menu}>
               {withoutDropdowns.map((option) => (
                 <NavLink
@@ -130,7 +152,7 @@ export const SideBar = ({ isOpen, onClose }) => {
 
           {/* BOTTOM AREA */}
           <div className={classes.bottom}>
-            <div className={classes.container__box__categories}>
+            {/* <div className={classes.container__box__categories}>
               <h1 className={classes.container__box__categories__title}>
                 Contact Us
               </h1>
@@ -147,7 +169,7 @@ export const SideBar = ({ isOpen, onClose }) => {
                 ))}
               </div>
               <hr className={classes.box__item__divider} />
-            </div>
+            </div> */}
 
             <button className={classes.box__btn} onClick={handleLogOut}>
               Log Out
