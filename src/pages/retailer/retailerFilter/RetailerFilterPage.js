@@ -52,6 +52,9 @@ export const RetailersFilterPage = () => {
 
   return (
     <div className={classes.box}>
+      <div className={classes.box__content}>
+              <h1 className={classes.box__content__title}>Retailers</h1>
+            </div>
       {/* Search Input */}
       <div className={classes.box__content}>
         <SearchInput

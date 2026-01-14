@@ -5,7 +5,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { setAdvertisementFilters } from "../../../store/advertisementFilterSlice";
 
-
 import classes from "./advertisementFilterPage.module.css";
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 
@@ -59,6 +58,9 @@ export const AdvertisementFilterPage = ({ filters }) => {
 
   return (
     <div className={classes.box}>
+      <div className={classes.box__content}>
+        <h1 className={classes.box__content__title}>Advertisements</h1>
+      </div>
       <div className={classes.box__content}>
         <CustomDropdown
           id="category"

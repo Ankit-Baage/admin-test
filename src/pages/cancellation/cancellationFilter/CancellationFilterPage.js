@@ -61,6 +61,9 @@ export const CancellationFilterPage = () => {
 
   return (
     <div className={classes.box}>
+      <div className={classes.box__content}>
+        <h1 className={classes.box__content__title}>Cancellations</h1>
+      </div>
       {/* Search input */}
       <div className={classes.box__content}>
         <SearchInput

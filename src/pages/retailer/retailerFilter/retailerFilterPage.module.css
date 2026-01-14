@@ -7,9 +7,19 @@
 
 
 .box__content {
-  width: 50%
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
+  width: 20%;
 }
 
+.box__content__title {
+  color: #2f3567;
+  font-size: 20px;
+  line-height: 21px;
+  font-weight: 700;
+  font-family: "Poppins", sans;
+}
 
 /* .box__filter {
   display: flex;
