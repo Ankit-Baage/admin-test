@@ -26,15 +26,19 @@ import couponFilterReducer from "./couponFilterSlice";
 import productListReducer from "./productListFilterSlice";
 import masterSpareFilterreducer from "./master/masterSpareSlice";
 import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
+
+
+
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
 import blogFilterReducer from "./blog/blogFilterSlice";
-import refundInitiationReducer from "./refund_initiation/refundFilterSlice"
+import refundInitiationReducer from "./refund_initiation/refundFilterSlice";
 
 const appReducer = combineReducers({
   auth: authReducer,
   categoryFilter: categoryFilterReducer,
   masterSpareFilter: masterSpareFilterreducer,
   inventorySpareFilter: inventorySpareFilterreducer,
+  
   inventorySpareLotListFilter: inventorySpareLotListFilterReducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
@@ -57,7 +61,7 @@ const appReducer = combineReducers({
   priorityModal: priorityModalReducer,
   advertisementFilter: advertisementFilterReducer,
   blogFilter: blogFilterReducer,
-  refundInitiationFilter:refundInitiationReducer,
+  refundInitiationFilter: refundInitiationReducer,
   mediaPreview: mediaPreviewReducer,
   [apiSlice.reducerPath]: apiSlice.reducer,
 });

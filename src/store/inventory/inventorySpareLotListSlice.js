@@ -14,25 +14,18 @@ const inventorySpareLotListFilterSlice = createSlice({
   name: "inventorySpareLotListFilter",
   initialState,
   reducers: {
-    /**
-     * Set or update filters
-     * Reset cursor when any filter changes
-     */
+    /** Set or update filters (resets cursor if changed) */
     setInventorySpareLotListFilter: (state, action) => {
-      const { status, search } = action.payload;
-      let resetCursor = false;
+      let shouldResetCursor = false;
 
-      if (status !== undefined && state.status !== status) {
-        state.status = status;
-        resetCursor = true;
-      }
+      Object.entries(action.payload).forEach(([key, value]) => {
+        if (value !== undefined && state[key] !== value) {
+          state[key] = value;
+          shouldResetCursor = true;
+        }
+      });
 
-      if (search !== undefined && state.search !== search) {
-        state.search = search;
-        resetCursor = true;
-      }
-
-      if (resetCursor) {
+      if (shouldResetCursor) {
         state.cursor = 0;
       }
     },
@@ -43,7 +36,9 @@ const inventorySpareLotListFilterSlice = createSlice({
     },
 
     /** Reset everything */
-    clearInventorySpareLotListFilters: () => initialState,
+    clearInventorySpareLotListFilters: () => ({
+      ...initialState,
+    }),
   },
 });
 

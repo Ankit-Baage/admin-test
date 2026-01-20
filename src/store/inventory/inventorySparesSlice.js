@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const inventorySpareFilterSlice = createSlice({
   name: "inventorySpareFilter",
   initialState: {
-    seller_id: "", // ✅ use empty string instead of null
+    seller_id: "", 
     status: "",
   },
   reducers: {

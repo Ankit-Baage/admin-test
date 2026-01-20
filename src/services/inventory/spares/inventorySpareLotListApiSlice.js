@@ -1,6 +1,8 @@
 import { createEntityAdapter, createSelector } from "@reduxjs/toolkit";
 import { apiSlice } from "../../apiSlice";
-import { selectInventorySpareLotFilterState } from "../../../store/inventory/inventorySpareLotListSlice";
+import {
+  selectInventorySpareLotFilterState,
+} from "../../../store/inventory/inventorySpareLotListSlice";
 
 /* =====================
    CONSTANTS
@@ -34,6 +36,17 @@ const buildQueryString = (base, params) => {
 
   return `${base}?${queryParams.toString()}`;
 };
+
+/** Extract only API-relevant filters (status, search, etc.) */
+const extractApiFilters = (filterState) =>
+  Object.fromEntries(
+    Object.entries(filterState).filter(
+      ([key, value]) =>
+        !["cursor", "pagination"].includes(key) &&
+        value !== null &&
+        value !== ""
+    )
+  );
 
 /* =====================
    API SLICE
@@ -105,36 +118,32 @@ export const inventorySpareLotSlice = apiSlice.injectEndpoints({
     }),
 
     /* ---------- DETAILS ---------- */
-   /* ---------- DETAILS ---------- */
-getInventorySpareLotById: builder.query({
-  query: ({ inventory_id, request_id }) =>
-    `/inventory/spares/${inventory_id}/${request_id}`,
+    getInventorySpareLotById: builder.query({
+      query: ({ inventory_id, request_id }) =>
+        `/inventory/spares/${inventory_id}/${request_id}`,
 
-  transformResponse: (response) => {
-    const data = response?.data;
-    if (!data) return null;
+      transformResponse: (response) => {
+        const data = response?.data;
+        if (!data) return null;
 
-    const highlights = Object.keys(data)
-      .filter((key) => key.startsWith("description_") && data[key])
-      .sort((a, b) => {
-        const aNum = Number(a.split("_")[1]);
-        const bNum = Number(b.split("_")[1]);
-        return aNum - bNum;
-      })
-      .map((key) => data[key]); // ✅ NO id needed
+        const highlights = Object.keys(data)
+          .filter((key) => key.startsWith("description_") && data[key])
+          .sort((a, b) => {
+            const aNum = Number(a.split("_")[1]);
+            const bNum = Number(b.split("_")[1]);
+            return aNum - bNum;
+          })
+          .map((key) => data[key]);
 
-    return {
-      ...data,
-      highlights,
-    };
-  },
+        return {
+          ...data,
+          highlights,
+        };
+      },
 
-  providesTags: (result, error, arg) =>
-    result
-      ? [{ type: "InventorySpareLot", id: result.id }]
-      : [],
-}),
-
+      providesTags: (result) =>
+        result ? [{ type: "InventorySpareLot", id: result.id }] : [],
+    }),
 
     /* ---------- UPDATE ---------- */
     updateInventorySpareLot: builder.mutation({
@@ -146,26 +155,39 @@ getInventorySpareLotById: builder.query({
 
       async onQueryStarted(
         { id, inventory_id, data },
-        { dispatch, queryFulfilled }
+        { dispatch, getState, queryFulfilled }
       ) {
-        /* optimistic detail */
+        /** 1️⃣ Get active filters (IMPORTANT FIX) */
+        const filterState =
+          selectInventorySpareLotFilterState(getState());
+
+        const activeFilters = extractApiFilters(filterState);
+
+        /* ---------- optimistic detail ---------- */
         const detailPatch = dispatch(
           inventorySpareLotSlice.util.updateQueryData(
             "getInventorySpareLotById",
-            { request_id: id },
+            { inventory_id, request_id: id },
             (draft) => {
               if (draft) Object.assign(draft, data);
             }
           )
         );
 
-        /* optimistic list */
+        /* ---------- optimistic list (FILTER-AWARE) ---------- */
         const listPatch = dispatch(
           inventorySpareLotSlice.util.updateQueryData(
             "getInventorySpareLotList",
-            { inventory_id, cursor: 0, filters: {} },
+            {
+              inventory_id,
+              cursor: 0,
+              filters: activeFilters,
+            },
             (draft) => {
-              inventorySpareLotAdapter.upsertOne(draft, { id, ...data });
+              inventorySpareLotAdapter.upsertOne(draft, {
+                id,
+                ...data,
+              });
             }
           )
         );
@@ -177,7 +199,10 @@ getInventorySpareLotById: builder.query({
             dispatch(
               inventorySpareLotSlice.util.updateQueryData(
                 "getInventorySpareLotById",
-                { request_id: serverResult.id },
+                {
+                  inventory_id,
+                  request_id: serverResult.id,
+                },
                 (draft) => Object.assign(draft, serverResult)
               )
             );
@@ -185,9 +210,16 @@ getInventorySpareLotById: builder.query({
             dispatch(
               inventorySpareLotSlice.util.updateQueryData(
                 "getInventorySpareLotList",
-                { inventory_id, cursor: 0, filters: {} },
+                {
+                  inventory_id,
+                  cursor: 0,
+                  filters: activeFilters,
+                },
                 (draft) => {
-                  inventorySpareLotAdapter.upsertOne(draft, serverResult);
+                  inventorySpareLotAdapter.upsertOne(
+                    draft,
+                    serverResult
+                  );
                 }
               )
             );
@@ -234,14 +266,7 @@ export const makeSelectInventorySpareLotQueryResult = (inventory_id) =>
       const queryArgs = {
         inventory_id,
         cursor: filter.cursor ?? 0,
-        filters: Object.fromEntries(
-          Object.entries(filter).filter(
-            ([key, value]) =>
-              !["cursor", "pagination"].includes(key) &&
-              value !== null &&
-              value !== ""
-          )
-        ),
+        filters: extractApiFilters(filter),
       };
 
       return inventorySpareLotSlice.endpoints.getInventorySpareLotList.select(
