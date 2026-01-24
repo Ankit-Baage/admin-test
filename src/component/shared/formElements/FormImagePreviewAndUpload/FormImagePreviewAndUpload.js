@@ -16,6 +16,8 @@ export const FormImagePreviewAndUpload = ({
   register,
   setValue,
   validation = {},
+  minWidth = 0,
+  minHeight = 0,
 }) => {
   const [imageSrc, setImageSrc] = useState(dummyImage);
   const [fileName, setFileName] = useState("");
@@ -26,19 +28,21 @@ export const FormImagePreviewAndUpload = ({
   const [isLoadError, setIsLoadError] = useState(false);
 
   const objectUrlRef = useRef(null);
-  const MIN_SIZE = 500;
 
-  const hasImage = Boolean(url); // Only uploaded URL counts
+  /* ---------- Derived flags ---------- */
+  const hasImage = Boolean(url);
+
   const isTooSmall =
     dimensions.width > 0 &&
-    (dimensions.width < MIN_SIZE || dimensions.height < MIN_SIZE);
+    (dimensions.width < minWidth || dimensions.height < minHeight);
+
   const isValidImage = hasImage && !isTooSmall && !isLoadError;
 
   const displaySrc = isLoadError ? dummyImage : imageSrc;
 
   /* ---------- Sync external URL (edit mode) ---------- */
   useEffect(() => {
-    if (url && typeof url === "string") {
+    if (typeof url === "string") {
       setImageSrc(url);
       setFileName(url.split("/").pop());
       setSelectedFile(null);
@@ -54,7 +58,9 @@ export const FormImagePreviewAndUpload = ({
   /* ---------- Cleanup object URL ---------- */
   useEffect(() => {
     return () => {
-      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+      }
     };
   }, []);
 
@@ -63,7 +69,9 @@ export const FormImagePreviewAndUpload = ({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+    }
 
     const previewUrl = URL.createObjectURL(file);
     objectUrlRef.current = previewUrl;
@@ -75,16 +83,16 @@ export const FormImagePreviewAndUpload = ({
     setIsLoadError(false);
     setDimensions({ width: 0, height: 0 });
 
-    // ❌ Do NOT set RHF value yet — only after upload
-
     const img = new Image();
     img.src = previewUrl;
 
-    img.onload = () => setDimensions({ width: img.width, height: img.height });
+    img.onload = () =>
+      setDimensions({ width: img.width, height: img.height });
+
     img.onerror = () => {
       setIsLoadError(true);
-      setDimensions({ width: 0, height: 0 });
       setImageSrc(dummyImage);
+      setDimensions({ width: 0, height: 0 });
     };
   };
 
@@ -106,14 +114,13 @@ export const FormImagePreviewAndUpload = ({
         response?.data?.url ||
         response?.url;
 
-      if (uploadedUrl && typeof uploadedUrl === "string") {
+      if (typeof uploadedUrl === "string") {
         setImageSrc(uploadedUrl);
         setFileName(uploadedUrl.split("/").pop());
-        setIsChanged(false);
         setSelectedFile(null);
+        setIsChanged(false);
         setIsLoadError(false);
 
-        // ✅ Only now set RHF value to uploaded URL
         setValue?.(id, uploadedUrl, { shouldValidate: true });
         handleConfirm?.(id, uploadedUrl);
       }
@@ -148,10 +155,10 @@ export const FormImagePreviewAndUpload = ({
           {...register(id, {
             ...validation,
             validate: () => {
-              if (!url || typeof url !== "string") return "Image is required";
+              if (!url) return "Image is required";
               if (isLoadError) return "Image is corrupt or not supported";
               if (isTooSmall)
-                return `Minimum size: ${MIN_SIZE}px × ${MIN_SIZE}px`;
+                return `Minimum size: ${minWidth}px × ${minHeight}px`;
               return true;
             },
           })}
@@ -188,14 +195,16 @@ export const FormImagePreviewAndUpload = ({
 
       {/* Messages */}
       {!hasImage && <div className={classes.helperText}>No image selected</div>}
+
       {isLoadError && (
         <div className={classes.errorMessage}>
           Image is corrupt or not supported
         </div>
       )}
+
       {hasImage && isTooSmall && (
         <div className={classes.errorMessage}>
-          Minimum size: {MIN_SIZE}px × {MIN_SIZE}px
+          Minimum size: {minWidth}px × {minHeight}px
         </div>
       )}
 

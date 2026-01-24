@@ -2,18 +2,15 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { FormInput } from "../../shared/formElements/formInput/FormInput";
-import { FormImagePreviewAndUpload } from
-  "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
+import { FormImagePreviewAndUpload } from "../../shared/formElements/FormImagePreviewAndUpload/FormImagePreviewAndUpload";
 
 import {
   moduleArray,
   pageArray,
 } from "../../../pages/advertisement/advertisementFilter/AdvertisementFilterPage";
 
-import { FormCheckboxChips } from
-  "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
-import { FormDropdown } from
-  "../../shared/formElements/formDropdown/FormDropdown";
+import { FormCheckboxChips } from "../../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
+import { FormDropdown } from "../../shared/formElements/formDropdown/FormDropdown";
 
 import classes from "./advertisementDetailForm.module.css";
 
@@ -51,7 +48,11 @@ export const AdvertisementDetailForm = ({
 
         <div className={classes.grid}>
           <FormInput id="sequence" label="Sequence" register={register} />
-          <FormInput id="navigate_to_page" label="Navigate To Page" register={register} />
+          <FormInput
+            id="navigate_to_page"
+            label="Navigate To Page"
+            register={register}
+          />
           <FormInput id="tag" label="Tag" register={register} />
           <FormInput id="params" label="Params" register={register} />
 
@@ -115,6 +116,8 @@ export const AdvertisementDetailForm = ({
           setValue={setValue}
           validation={{ required: "Small screen image is required" }}
           error={errors.url?.message}
+          minWidth={640}
+          minHeight={310}
         />
       </div>
 
@@ -128,6 +131,8 @@ export const AdvertisementDetailForm = ({
           setValue={setValue}
           validation={{ required: "Large screen image is required" }}
           error={errors.url_2?.message}
+          minWidth={1600}
+          minHeight={340}
         />
       </div>
 

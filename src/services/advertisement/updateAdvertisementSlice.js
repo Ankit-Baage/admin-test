@@ -1,20 +1,21 @@
 import { apiSlice } from "../apiSlice";
 
-
 export const advertisementSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     // ✅ Update advertisement
     updateAdvertisement: builder.mutation({
       query: ({ id, ...data }) => ({
         url: `advertisement/${id}`,
-        method: "PATCH",
-        body: data,
+        method: "PUT",
+        body: { id, ...data },
       }),
-      async onQueryStarted(
-        { id, ...patch },
-        { dispatch, queryFulfilled }
-      ) {
-        // Optimistic update
+
+      invalidatesTags: (result, error, { id }) => [
+        { type: "advertisement", id },
+      ],
+
+      async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {
+        // Optimistic update for LIST
         const patchResult = dispatch(
           apiSlice.util.updateQueryData(
             "getAdvertisementList",
@@ -23,14 +24,14 @@ export const advertisementSlice = apiSlice.injectEndpoints({
               if (draft.entities[id]) {
                 Object.assign(draft.entities[id], patch);
               }
-            }
-          )
+            },
+          ),
         );
 
         try {
           await queryFulfilled;
         } catch {
-          patchResult.undo(); // rollback on failure
+          patchResult.undo();
         }
       },
     }),
@@ -48,8 +49,8 @@ export const advertisementSlice = apiSlice.injectEndpoints({
             undefined,
             (draft) => {
               delete draft.entities[id];
-            }
-          )
+            },
+          ),
         );
 
         try {
@@ -77,8 +78,8 @@ export const advertisementSlice = apiSlice.injectEndpoints({
               (draft) => {
                 draft.entities[data.id] = data;
                 draft.ids.push(data.id);
-              }
-            )
+              },
+            ),
           );
         } catch (err) {
           console.error("Add advertisement failed:", err);
