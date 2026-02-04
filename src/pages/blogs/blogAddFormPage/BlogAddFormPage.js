@@ -59,19 +59,22 @@ export const BlogAddFormPage = () => {
     try {
       const payload = {
         ...values,
-        publishing_date: values.end_date
-          ? ddMMyyyyToTimestamp(values.end_date)
+        publishing_date: values.publishing_date
+          ? Math.floor(ddMMyyyyToTimestamp(values.publishing_date) / 1000)
           : null,
       };
+
+      console.log("Payload", payload);
+
       const response = await addBlog(payload).unwrap();
       toast.success(
-        response?.message?.displayMessage || "Blog Updated Successfully"
+        response?.message?.displayMessage || "Blog Created Successfully"
       );
       navigate("/blogs");
     } catch (err) {
       console.error(err);
       toast.error(
-        err?.data?.message?.displayMessage || "Failed to create blog"
+        err?.data?.message?.displayMessage || "Failed to create blog",
       );
     }
   };
@@ -179,6 +182,7 @@ export const BlogAddFormPage = () => {
           <FormImagePreviewAndUpload
             id="banner_image_url"
             url={bannerUrl}
+            required
             register={register}
             setValue={setValue}
             validation={{ required: "Banner image is required" }}

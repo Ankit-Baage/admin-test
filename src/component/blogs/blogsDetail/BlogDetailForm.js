@@ -154,6 +154,8 @@ export const BlogDetailForm = ({
           setValue={setValue}
           validation={{ required: "Banner image is required" }}
           error={errors.banner_image_url?.message}
+          minWidth={550}
+          minHeight={550}
         />
       </div>
 

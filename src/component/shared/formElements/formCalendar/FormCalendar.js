@@ -16,9 +16,7 @@ const generateMonthDays = (year, month) => {
   const firstDay = new Date(year, month, 1).getDay();
   const totalDays = new Date(year, month + 1, 0).getDate();
   const days = [];
-  for (let i = 1; i <= totalDays; i++) {
-    days.push(i);
-  }
+  for (let i = 1; i <= totalDays; i++) days.push(i);
   return { firstDay, days };
 };
 
@@ -39,16 +37,17 @@ export const FormCalendar = ({
 }) => {
   const today = getToday();
 
-  /* ---------- INITIAL VALUE ---------- */
+  /* ---------- INITIAL VALUE (FIXED) ---------- */
   const initial = (() => {
     if (watch && watch(id)) return watch(id);
     if (standaloneValue) return standaloneValue;
-    return multiple ? [] : dateFormatter(today.getTime());
+    return multiple ? [] : "";
   })();
 
   const [selectedDates, setSelectedDates] = useState(
-    multiple ? initial : [initial]
+    multiple ? initial : initial ? [initial] : []
   );
+
   const [isOpen, setIsOpen] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(today.getMonth());
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
@@ -56,12 +55,16 @@ export const FormCalendar = ({
 
   /* ---------- SYNC WITH RHF ---------- */
   useEffect(() => {
+    const value = multiple ? selectedDates : selectedDates[0] || "";
+
     if (setValue) {
-      setValue(id, multiple ? selectedDates : selectedDates[0], {
+      setValue(id, value, {
         shouldValidate: true,
+        shouldDirty: true,
+        shouldTouch: true,
       });
     } else if (onChange) {
-      onChange(multiple ? selectedDates : selectedDates[0]);
+      onChange(value);
     }
   }, [selectedDates, id, multiple, setValue, onChange]);
 
@@ -78,13 +81,15 @@ export const FormCalendar = ({
 
   /* ---------- DAY CLICK ---------- */
   const handleDayClick = (day) => {
+    if (disabled) return;
+
     const yyyyMMdd = `${currentYear}-${String(currentMonth + 1).padStart(
       2,
       "0"
     )}-${String(day).padStart(2, "0")}`;
 
-    const timestamp = new Date(yyyyMMdd).getTime(); // yyyy-mm-dd → ms
-    const formattedDate = dateFormatter(timestamp); // ms → dd/mm/yyyy
+    const timestamp = new Date(yyyyMMdd).getTime();
+    const formattedDate = dateFormatter(timestamp);
 
     if (multiple) {
       setSelectedDates((prev) =>
@@ -104,10 +109,10 @@ export const FormCalendar = ({
 
   return (
     <div
+      ref={calendarRef}
       className={`${classes.container} ${error ? classes.error : ""} ${
         selectedDates.length ? classes.selected : ""
       } ${disabled ? classes.disabled : ""}`}
-      ref={calendarRef}
     >
       {label && (
         <label
@@ -123,22 +128,24 @@ export const FormCalendar = ({
 
       <div
         className={classes.inputBox}
-        onClick={() => !disabled && setIsOpen(!isOpen)}
+        onClick={() => !disabled && setIsOpen((prev) => !prev)}
       >
         <input
+          id={id}
           type="text"
           readOnly
-          id={id}
-          value={multiple ? selectedDates.join(", ") : selectedDates[0] || ""}
           placeholder="Select date"
           className={classes.input}
+          value={
+            multiple ? selectedDates.join(", ") : selectedDates[0] || ""
+          }
         />
         <span className={classes.calendarIcon}>
           <CalendarDaysIcon />
         </span>
       </div>
 
-      {/* ---------- CALENDAR DROPDOWN ---------- */}
+      {/* ---------- CALENDAR ---------- */}
       {isOpen && !disabled && (
         <div className={classes.calendarDropdown}>
           <div className={classes.calendarHeader}>
@@ -147,9 +154,9 @@ export const FormCalendar = ({
               onClick={() => {
                 if (currentMonth === 0) {
                   setCurrentMonth(11);
-                  setCurrentYear((prev) => prev - 1);
+                  setCurrentYear((y) => y - 1);
                 } else {
-                  setCurrentMonth((prev) => prev - 1);
+                  setCurrentMonth((m) => m - 1);
                 }
               }}
             >
@@ -168,9 +175,9 @@ export const FormCalendar = ({
               onClick={() => {
                 if (currentMonth === 11) {
                   setCurrentMonth(0);
-                  setCurrentYear((prev) => prev + 1);
+                  setCurrentYear((y) => y + 1);
                 } else {
-                  setCurrentMonth((prev) => prev + 1);
+                  setCurrentMonth((m) => m + 1);
                 }
               }}
             >
@@ -185,7 +192,7 @@ export const FormCalendar = ({
               </div>
             ))}
 
-            {[...Array(firstDay).keys()].map((_, i) => (
+            {[...Array(firstDay)].map((_, i) => (
               <div key={`empty-${i}`} />
             ))}
 
@@ -193,6 +200,7 @@ export const FormCalendar = ({
               const yyyyMMdd = `${currentYear}-${String(
                 currentMonth + 1
               ).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
               const isToday = formatDate(today) === yyyyMMdd;
 
               return (

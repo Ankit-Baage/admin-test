@@ -42,7 +42,7 @@ export const FormImagePreviewAndUpload = ({
 
   /* ---------- Sync external URL (edit mode) ---------- */
   useEffect(() => {
-    if (typeof url === "string") {
+    if (typeof url === "string" && url.length > 1) {
       setImageSrc(url);
       setFileName(url.split("/").pop());
       setSelectedFile(null);
@@ -52,6 +52,8 @@ export const FormImagePreviewAndUpload = ({
     } else {
       setImageSrc(dummyImage);
       setFileName("");
+      setIsLoadError(false);
+      setDimensions({ width: 0, height: 0 });
     }
   }, [url]);
 
@@ -86,8 +88,7 @@ export const FormImagePreviewAndUpload = ({
     const img = new Image();
     img.src = previewUrl;
 
-    img.onload = () =>
-      setDimensions({ width: img.width, height: img.height });
+    img.onload = () => setDimensions({ width: img.width, height: img.height });
 
     img.onerror = () => {
       setIsLoadError(true);
@@ -154,8 +155,8 @@ export const FormImagePreviewAndUpload = ({
           type="hidden"
           {...register(id, {
             ...validation,
-            validate: () => {
-              if (!url) return "Image is required";
+            validate: (val) => {
+              if (!val) return "Image is required";
               if (isLoadError) return "Image is corrupt or not supported";
               if (isTooSmall)
                 return `Minimum size: ${minWidth}px × ${minHeight}px`;

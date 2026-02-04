@@ -25,7 +25,9 @@
   padding: 10px 28px 10px 10px;
   background: #ffffff;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .inputBox:hover:not(.disabled) {
@@ -50,7 +52,13 @@
   color: #9b9b9b;
   pointer-events: none;
   background: #ffffff;
-  transition: all 0.2s ease, color 0.2s ease, top 0.2s ease, font-size 0.2s ease;
+  z-index: 2;
+  transition:
+    all 0.2s ease,
+    color 0.2s ease,
+    top 0.2s ease,
+    font-size 0.2s ease;
+    
 }
 
 .floatingLabel.floating {
@@ -59,8 +67,8 @@
   font-size: 14px;
   line-height: 20px;
   color: #2f3567;
-   background: #ffffff;
-   z-index: 2;
+  background: #ffffff;
+  z-index: 2;
 }
 
 .floatingLabel.error {
@@ -231,7 +239,6 @@
   }
 }
 
-
 /* ===================== Calendar Icon ===================== */
 .calendarIcon {
   position: absolute;
@@ -264,4 +271,3 @@
 .container.disabled .calendarIcon {
   color: #9b9b9b;
 }
-
