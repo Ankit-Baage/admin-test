@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-table";
 import classes from "./table.module.css";
 
-export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
+export const Table = ({ data, columns, mobileHiddenColumns = [], loading }) => {
   const table = useReactTable({
     data,
     columns,
@@ -22,7 +22,7 @@ export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   const hideClass = mobileHiddenColumns.includes(
-                    header.column.id
+                    header.column.id,
                   )
                     ? classes.hideMobile
                     : "";
@@ -34,7 +34,7 @@ export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
                     >
                       {flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                     </th>
                   );
@@ -55,7 +55,7 @@ export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
                 >
                   {row.getVisibleCells().map((cell) => {
                     const hideClass = mobileHiddenColumns.includes(
-                      cell.column.id
+                      cell.column.id,
                     )
                       ? classes.hideMobile
                       : "";
@@ -67,13 +67,22 @@ export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </td>
                     );
                   })}
                 </tr>
               ))
+            ) : loading ? (
+              <tr>
+                <td
+                  colSpan={columns.length}
+                  className={classes.box__modelTable__body__row__data__empty}
+                >
+                  Loading...
+                </td>
+              </tr>
             ) : (
               <tr>
                 <td
@@ -90,4 +99,3 @@ export const Table = ({ data, columns, mobileHiddenColumns = [] }) => {
     </div>
   );
 };
-

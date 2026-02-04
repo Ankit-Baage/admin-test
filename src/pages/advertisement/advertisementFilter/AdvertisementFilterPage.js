@@ -1,9 +1,9 @@
 import React, { useEffect, useCallback } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { setAdvertisementFilters } from "../../../store/advertisementFilterSlice";
+import { selectAdvertisementState, setAdvertisementFilters } from "../../../store/advertisementFilterSlice";
 
 import classes from "./advertisementFilterPage.module.css";
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
@@ -24,7 +24,8 @@ export const pageArray = [
   { id: "detail", label: "Detail" },
 ];
 
-export const AdvertisementFilterPage = ({ filters }) => {
+export const AdvertisementFilterPage = () => {
+   const filters = useSelector(selectAdvertisementState);
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
