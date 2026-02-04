@@ -1,12 +1,24 @@
-import React, { useCallback, useMemo,} from "react";
+import React, { useCallback, useMemo } from "react";
 
 import { retailerTableColumnsConfig } from "./retailerTableColumnsConfig";
 import { Table } from "../../../component/table/Table";
 
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { selectRetailerState } from "../../../store/retailer/retailerFilterSlice";
+import {
+  selectRetailers,
+  useGetRetailersListQuery,
+} from "../../../services/retailers/retailersApiSlice";
+import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
 
 export const RetailerTablePage = ({ data }) => {
   const navigate = useNavigate();
+  const appliedFilters = useSelector(selectRetailerState);
+  const { isSuccess, isLoading, isFetching } =
+    useGetRetailersListQuery(appliedFilters);
+
+  const tableData = useSelector(selectRetailers);
 
   const handleNavigateToDetail = useCallback(
     (rowData) => {
@@ -15,12 +27,20 @@ export const RetailerTablePage = ({ data }) => {
       navigate(`${rowData.id}`);
     },
 
-    [navigate]
+    [navigate],
   );
   const columnDefs = useMemo(
     () => retailerTableColumnsConfig(handleNavigateToDetail),
-    [handleNavigateToDetail]
+    [handleNavigateToDetail],
   );
 
-  return <Table data={data} columns={columnDefs} />;
+  return isSuccess ? (
+    <Table
+      data={tableData}
+      columns={columnDefs}
+      loading={isLoading || isFetching}
+    />
+  ) : (
+    <CategoryPageSkeleton />
+  );
 };

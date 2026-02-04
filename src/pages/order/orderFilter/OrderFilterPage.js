@@ -3,7 +3,6 @@ import { useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-
 import {
   setStatusFilter,
   setSearchFilter,
@@ -49,25 +48,23 @@ export const OrderFilterPage = () => {
       if (key === "search")
         dispatch(value ? setSearchFilter(value) : clearSearchFilter());
     },
-    [dispatch, searchParams, setSearchParams]
+    [dispatch, searchParams, setSearchParams],
   );
 
   // 🔹 Debounced search
- 
 
   // 🔹 Fire API automatically whenever filters change
   useGetOrdersListQuery({ status, search });
 
   return (
     <div className={classes.box}>
-       <div className={classes.box__content}>
-              <h1 className={classes.box__content__title}>Orders</h1>
-            </div>
+      <div className={classes.box__content}>
+        <h1 className={classes.box__content__title}>Orders</h1>
+      </div>
       <div className={classes.box__content}>
         <SearchInput
           placeholder="Search by Order Id or Transaction Id"
           value={search}
-         
           onSearch={(text) => updateURLAndStore("search", text)}
           onClear={() => updateURLAndStore("search", "")}
         />

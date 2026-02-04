@@ -5,25 +5,13 @@ import { CategoryPageSkeleton } from "../../component/skeleton/CategoryPageSkele
 import { RefundTablePage } from "./refundTable/RefundTablePage";
 import { RefundFilterPage } from "./refundFilter/RefundFilterPage";
 
-import { selectRefundState } from "../../store/refund/refundFilterSlice";
-import {
-  selectRefunds,
-  useGetRefundListQuery,
-} from "../../services/refund/refundApiSlice";
 import classes from "./refundListPage.module.css";
 
 export const RefundListPage = () => {
-  const appliedFilters = useSelector(selectRefundState);
-  const { isSuccess } = useGetRefundListQuery(appliedFilters);
-
-  const tableData = useSelector(selectRefunds);
-
-  return isSuccess ? (
+  return (
     <div className={classes.box}>
       <RefundFilterPage />
-      <RefundTablePage data={tableData} />
+      <RefundTablePage />
     </div>
-  ) : (
-    <CategoryPageSkeleton />
   );
 };
