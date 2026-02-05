@@ -35,6 +35,7 @@ export const BlogAddFormPage = () => {
       status: "",
       description: "",
       banner_image_url: "",
+      is_featured: null,
     },
     mode: "onChange",
   });
@@ -68,7 +69,7 @@ export const BlogAddFormPage = () => {
 
       const response = await addBlog(payload).unwrap();
       toast.success(
-        response?.message?.displayMessage || "Blog Created Successfully"
+        response?.message?.displayMessage || "Blog Created Successfully",
       );
       navigate("/blogs");
     } catch (err) {
@@ -147,6 +148,20 @@ export const BlogAddFormPage = () => {
               register={register}
               validation={{ required: "Status is required" }}
               error={errors.status?.message}
+              required
+            />
+            <FormCheckboxChips
+              id="is_featured"
+              label="Blog Type"
+              options={[
+                { id: "0", label: "Normal" },
+                { id: "1", label: "Featured" },
+              ]}
+              watch={watch}
+              setValue={setValue}
+              register={register}
+              validation={{ required: "Blog Type is required" }}
+              error={errors.is_featured?.message}
               required
             />
           </div>
