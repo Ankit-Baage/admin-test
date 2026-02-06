@@ -30,8 +30,7 @@ export const FormImagePreviewAndUpload = ({
   const objectUrlRef = useRef(null);
 
   /* ---------- Derived flags ---------- */
-  const hasImage = Boolean(url);
-
+  const hasImage = Boolean(url || selectedFile);
   const isTooSmall =
     dimensions.width > 0 &&
     (dimensions.width < minWidth || dimensions.height < minHeight);
