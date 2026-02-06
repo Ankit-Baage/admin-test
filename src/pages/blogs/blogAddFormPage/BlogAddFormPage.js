@@ -154,8 +154,8 @@ export const BlogAddFormPage = () => {
               id="is_featured"
               label="Blog Type"
               options={[
-                { id: "0", label: "Normal" },
-                { id: "1", label: "Featured" },
+                { id: 0, label: "Normal" },
+                { id: 1, label: "Featured" },
               ]}
               watch={watch}
               setValue={setValue}

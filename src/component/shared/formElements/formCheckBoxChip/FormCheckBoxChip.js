@@ -18,7 +18,9 @@ export const FormCheckboxChips = ({
   const value = watch ? watch(id) : standaloneValue;
 
   const isArray = Array.isArray(value);
-  const selectedValues = isArray ? value : value ? [value] : [];
+  const hasValue = value !== null && value !== undefined;
+
+  const selectedValues = isArray ? value : hasValue ? [value] : [];
 
   const handleClick = (opt) => {
     if (disabled) return;

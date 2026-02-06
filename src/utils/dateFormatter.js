@@ -3,15 +3,20 @@ export const dateFormatter = (timestamp) => {
     return "";
   }
 
-  const date = new Date(Number(timestamp));
+  const ts = Number(timestamp);
+
+  // if 10 digits → seconds, convert to ms
+  const date = new Date(ts < 1e12 ? ts * 1000 : ts);
+
   if (isNaN(date.getTime())) return "Invalid Date";
 
   const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0"); // 0-based
-  const year = date.getFullYear(); // ✅ 4-digit year
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
 
   return `${day}/${month}/${year}`;
 };
+
 export const formatToYYYYMMDD = (dateString) => {
   if (!dateString) return "";
 
