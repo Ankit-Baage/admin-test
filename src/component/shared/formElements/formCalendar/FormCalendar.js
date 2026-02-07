@@ -45,7 +45,7 @@ export const FormCalendar = ({
   })();
 
   const [selectedDates, setSelectedDates] = useState(
-    multiple ? initial : initial ? [initial] : []
+    multiple ? initial : initial ? [initial] : [],
   );
 
   const [isOpen, setIsOpen] = useState(false);
@@ -85,23 +85,28 @@ export const FormCalendar = ({
 
     const yyyyMMdd = `${currentYear}-${String(currentMonth + 1).padStart(
       2,
-      "0"
+      "0",
     )}-${String(day).padStart(2, "0")}`;
 
-    const timestamp = new Date(yyyyMMdd).getTime();
+    const timestamp = Math.floor(new Date(yyyyMMdd).getTime() / 1000);
+
     const formattedDate = dateFormatter(timestamp);
 
     if (multiple) {
       setSelectedDates((prev) =>
         prev.includes(formattedDate)
           ? prev.filter((d) => d !== formattedDate)
-          : [...prev, formattedDate]
+          : [...prev, formattedDate],
       );
     } else {
       setSelectedDates([formattedDate]);
       setIsOpen(false);
     }
   };
+
+  console.log("WATCH VALUE:", watch?.(id));
+  console.log("STANDALONE VALUE:", standaloneValue);
+  console.log("SELECTED DATES STATE:", selectedDates);
 
   const { firstDay, days } = generateMonthDays(currentYear, currentMonth);
 
@@ -136,9 +141,7 @@ export const FormCalendar = ({
           readOnly
           placeholder="Select date"
           className={classes.input}
-          value={
-            multiple ? selectedDates.join(", ") : selectedDates[0] || ""
-          }
+          value={multiple ? selectedDates.join(", ") : selectedDates[0] || ""}
         />
         <span className={classes.calendarIcon}>
           <CalendarDaysIcon />
@@ -198,7 +201,7 @@ export const FormCalendar = ({
 
             {days.map((day) => {
               const yyyyMMdd = `${currentYear}-${String(
-                currentMonth + 1
+                currentMonth + 1,
               ).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
               const isToday = formatDate(today) === yyyyMMdd;
@@ -206,9 +209,7 @@ export const FormCalendar = ({
               return (
                 <div
                   key={day}
-                  className={`${classes.day} ${
-                    isToday ? classes.today : ""
-                  }`}
+                  className={`${classes.day} ${isToday ? classes.today : ""}`}
                   onClick={() => handleDayClick(day)}
                 >
                   {day}

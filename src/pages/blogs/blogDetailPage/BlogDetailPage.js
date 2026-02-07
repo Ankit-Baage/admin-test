@@ -11,7 +11,10 @@ import {
 } from "../../../services/blog/blogMutationAPiSlice";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
 import { toast } from "react-toastify";
-import { ddMMyyyyToSeconds, ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import {
+  ddMMyyyyToSeconds,
+  ddMMyyyyToTimestamp,
+} from "../../../utils/dateFormatter";
 
 export const BlogDetailPage = () => {
   const { blogId } = useParams();
@@ -32,19 +35,18 @@ export const BlogDetailPage = () => {
       const payload = {
         ...values,
         id: blogId,
-        publishing_date: values.publishing_date
+         publishing_date: values.publishing_date
           ? ddMMyyyyToSeconds(values.publishing_date)
           : null,
       };
 
-      console.log(payload);
+     
       const response = await updateBlog(payload).unwrap();
 
       toast.success(
         response?.message?.displayMessage || "Blog Updated Successfully"
       );
       navigate("/blogs");
-      console.log(payload);
     } catch (err) {
       toast.error(
         err?.data?.message?.displayMessage ||
