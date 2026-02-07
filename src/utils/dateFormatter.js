@@ -1,14 +1,9 @@
-export const dateFormatter = (timestamp) => {
-  if (timestamp === null || timestamp === undefined || timestamp === "") {
-    return "";
-  }
+export const dateFormatter = (seconds) => {
+  if (!seconds) return "";
 
-  const ts = Number(timestamp);
+  const date = new Date(Number(seconds) * 1000);
 
-  // if 10 digits → seconds, convert to ms
-  const date = new Date(ts < 1e12 ? ts * 1000 : ts);
-
-  if (isNaN(date.getTime())) return "Invalid Date";
+  if (isNaN(date.getTime())) return "";
 
   const day = String(date.getDate()).padStart(2, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -16,6 +11,7 @@ export const dateFormatter = (timestamp) => {
 
   return `${day}/${month}/${year}`;
 };
+
 
 export const formatToYYYYMMDD = (dateString) => {
   if (!dateString) return "";
@@ -30,14 +26,17 @@ export const convertToTimestamp = (dateString) => {
   return new Date(dateString).getTime(); // returns ms
 };
 
-export const ddMMyyyyToTimestamp = (dateString) => {
+export const ddMMyyyyToSeconds = (dateString) => {
   if (!dateString) return null;
 
   const [day, month, year] = dateString.split("/");
   if (!day || !month || !year) return null;
 
-  // month is 0-based in JS Date
-  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  const date = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
 
-  return date.getTime(); // milliseconds
+  return Math.floor(date.getTime() / 1000); // 🔥 seconds only
 };

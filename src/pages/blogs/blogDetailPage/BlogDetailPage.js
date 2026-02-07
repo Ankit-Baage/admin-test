@@ -11,7 +11,7 @@ import {
 } from "../../../services/blog/blogMutationAPiSlice";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
 import { toast } from "react-toastify";
-import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import { ddMMyyyyToSeconds, ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 
 export const BlogDetailPage = () => {
   const { blogId } = useParams();
@@ -33,21 +33,23 @@ export const BlogDetailPage = () => {
         ...values,
         id: blogId,
         publishing_date: values.publishing_date
-          ? ddMMyyyyToTimestamp(values.publishing_date)
+          ? ddMMyyyyToSeconds(values.publishing_date)
           : null,
       };
+
+      console.log(payload);
       const response = await updateBlog(payload).unwrap();
 
       toast.success(
         response?.message?.displayMessage || "Blog Updated Successfully"
       );
       navigate("/blogs");
-      console.log(payload)
+      console.log(payload);
     } catch (err) {
       toast.error(
         err?.data?.message?.displayMessage ||
           err?.error ||
-          "Failed to update blog"
+          "Failed to update blog",
       );
     }
   };
@@ -56,7 +58,7 @@ export const BlogDetailPage = () => {
     try {
       const response = await deleteBlog(blogId).unwrap();
       toast.success(
-        response?.message?.displayMessage || "Blog Deleted Successfully"
+        response?.message?.displayMessage || "Blog Deleted Successfully",
       );
       navigate("/blogs"); // redirect to blog list after delete
     } catch (err) {
@@ -64,7 +66,7 @@ export const BlogDetailPage = () => {
       toast.error(
         err?.data?.message?.displayMessage ||
           err?.error ||
-          "Failed to delete blog"
+          "Failed to delete blog",
       );
     }
   };

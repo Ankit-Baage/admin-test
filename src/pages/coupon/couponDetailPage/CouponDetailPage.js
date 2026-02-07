@@ -11,7 +11,7 @@ import {
   useDeleteCouponMutation,
   useUpdateCouponMutation,
 } from "../../../services/coupon/couponMutationApiSlice";
-import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import { ddMMyyyyToSeconds, ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 
 const statusconfig = {
   0: {
@@ -48,10 +48,10 @@ export const CouponDetailPage = () => {
 
         // convert back to milliseconds
         start_date: values.start_date
-          ? ddMMyyyyToTimestamp(values.start_date)
+          ? ddMMyyyyToSeconds(values.start_date)
           : null,
 
-        end_date: values.end_date ? ddMMyyyyToTimestamp(values.end_date) : null,
+        end_date: values.end_date ? ddMMyyyyToSeconds(values.end_date) : null,
       };
 
       const response = await updateCoupon(payload).unwrap();

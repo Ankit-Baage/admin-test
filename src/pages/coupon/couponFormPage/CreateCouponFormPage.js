@@ -8,7 +8,7 @@ import { FormInput } from "../../../component/shared/formElements/formInput/Form
 import { FormCalendar } from "../../../component/shared/formElements/formCalendar/FormCalendar";
 import { FormRichText } from "../../../component/shared/formElements/formRichText/FormRichtext";
 import { FormCheckboxChips } from "../../../component/shared/formElements/formCheckBoxChip/FormCheckBoxChip";
-import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import { ddMMyyyyToSeconds, ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
 import { toast } from "react-toastify";
 
 const categories = [
@@ -70,10 +70,10 @@ export const CreateCouponFormPage = () => {
 
         // convert back to milliseconds
         start_date: values.start_date
-          ? ddMMyyyyToTimestamp(values.start_date)
+          ? ddMMyyyyToSeconds(values.start_date)
           : null,
 
-        end_date: values.end_date ? ddMMyyyyToTimestamp(values.end_date) : null,
+        end_date: values.end_date ? ddMMyyyyToSeconds(values.end_date) : null,
       };
 
       const response = await createCoupon(payload).unwrap();

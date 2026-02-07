@@ -12,7 +12,10 @@ import { FormImagePreviewAndUpload } from "../../../component/shared/formElement
 import classes from "./blogFormPage.module.css";
 import { useAddBlogMutation } from "../../../services/blog/blogMutationAPiSlice";
 import { useNavigate } from "react-router-dom";
-import { ddMMyyyyToTimestamp } from "../../../utils/dateFormatter";
+import {
+  ddMMyyyyToSeconds,
+  ddMMyyyyToTimestamp,
+} from "../../../utils/dateFormatter";
 
 export const BlogAddFormPage = () => {
   const navigate = useNavigate();
@@ -61,11 +64,9 @@ export const BlogAddFormPage = () => {
       const payload = {
         ...values,
         publishing_date: values.publishing_date
-          ? Math.floor(ddMMyyyyToTimestamp(values.publishing_date) / 1000)
+          ? ddMMyyyyToSeconds(values.publishing_date)
           : null,
       };
-
-      console.log("Payload", payload);
 
       const response = await addBlog(payload).unwrap();
       toast.success(
