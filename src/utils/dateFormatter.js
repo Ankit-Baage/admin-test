@@ -38,5 +38,5 @@ export const ddMMyyyyToSeconds = (dateString) => {
     Number(day)
   );
 
-  return Math.floor(date.getTime() / 1000); // 🔥 seconds only
+  return Math.floor(date.getTime() / 1000); 
 };

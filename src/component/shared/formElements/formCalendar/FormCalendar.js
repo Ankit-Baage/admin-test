@@ -104,10 +104,6 @@ export const FormCalendar = ({
     }
   };
 
-  console.log("WATCH VALUE:", watch?.(id));
-  console.log("STANDALONE VALUE:", standaloneValue);
-  console.log("SELECTED DATES STATE:", selectedDates);
-
   const { firstDay, days } = generateMonthDays(currentYear, currentMonth);
 
   /* ---------------- RENDER ---------------- */

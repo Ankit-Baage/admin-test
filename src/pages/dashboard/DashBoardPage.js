@@ -5,7 +5,7 @@ import Cookies from "js-cookie";
 
 import { Header } from "../../component/header/Header";
 import { SideBar } from "../../component/sideBar/SideBar";
-import classes from "./dashboard.module.css";
+import classes from "./dashBoard.module.css";
 
 export const DashBoardPage = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
