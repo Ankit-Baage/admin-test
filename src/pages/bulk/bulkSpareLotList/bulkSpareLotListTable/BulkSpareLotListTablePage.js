@@ -9,36 +9,39 @@ import {
   selectBulkSparesLotFilterState,
   setBulkSparesLotFilter,
 } from "../../../../store/bulk/bulkSparesLotFilterSlice";
-import {
-  selectBulkSpareLotItems,
-  useGetBulkSpareLotListQuery,
-} from "../../../../services/bulk/spares/bulkSpareLotListApiSlice";
+
 import { bulkSpareLotListTableColumnsConfig } from "./bulkSpareLotListTableColumnDef";
+import { selectBulkSpareLotItems, useGetBulkSpareLotListQuery } from "../../../../services/bulk/spares/bulkSpareLotListApiSlice";
 
 export const BulkSpareLotListTablePage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { request_id } = useParams();
+  // const { request_id } = useParams();
 
-  /* ✅ Get filters from redux */
-  const {
-    request_id: storedRequestId,
-    seller_id,
-    status,
-  } = useSelector(selectBulkSparesLotFilterState);
+  // const {
+  //   request_id: storedRequestId,
+  //   seller_id,
+  //   status,
+  // } = useSelector(selectBulkSparesLotFilterState);
 
-  console.log("id", request_id);
+  
 
-  /* ✅ Call RTK Query with filters */
-  const { isLoading, isfetching, isError, isSuccess } =
-    useGetBulkSpareLotListQuery(
-      {
-        request_id: storedRequestId,
-        seller_id,
-        status,
-      },
-      { skip: !storedRequestId },
-    );
+const { request_id } = useParams();
+
+const { seller_id, status } = useSelector(
+  selectBulkSparesLotFilterState
+);
+console.log("id", request_id);
+
+const { isLoading, isFetching, isError, isSuccess } =
+  useGetBulkSpareLotListQuery(
+    {
+      request_id,
+      seller_id,
+      status,
+    },
+    { skip: !request_id }
+  );
 
   useEffect(() => {
     if (request_id) {
@@ -74,7 +77,7 @@ export const BulkSpareLotListTablePage = () => {
       data={bulkSpareLotList}
       columns={columnDefs}
       loading={isLoading}
-      isfetching={isfetching}
+      isfetching={isFetching}
     />
   ) : (
     <CategoryPageSkeleton />

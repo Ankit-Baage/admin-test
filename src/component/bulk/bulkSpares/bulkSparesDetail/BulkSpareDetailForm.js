@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import { FormDropdown } from "../../../shared/formElements/formDropdown/FormDropdown";
 import { FormTextarea } from "../../../shared/formElements/formTextarea/FormTextarea";
 import { FormDynamicStringList } from "../../../shared/formElements/formDynamicStringList/FormDynamicStringList";
+import { FormDynamicStringListTemp } from "../../../shared/formElements/formDynamicStringTemp/FormDynamicStringTemp";
 
 export const StatusBadge = ({ status }) => {
   const statusConfig = {
@@ -428,7 +429,7 @@ export const BulkSpareDetailForm = ({
               required
               layout="stacked"
             /> */}
-            <FormDynamicStringList
+            <FormDynamicStringListTemp
               control={control}
               register={register}
               setValue={setValue}

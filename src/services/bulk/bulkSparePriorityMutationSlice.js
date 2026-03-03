@@ -1,18 +1,24 @@
 import { apiSlice } from "../apiSlice";
 
-export const bulkSparePriorityListSlice = apiSlice.injectEndpoints({
+
+
+export const inventorySparePrioritySlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    updateBulkSparePriority: builder.mutation({
-      query: ({ category, seller_id, lot_id }) => ({
-        url: `${category}/priority?seller_id=${seller_id}&lot_id=${lot_id}`,
+    updatePriority: builder.mutation({
+      query: ({ seller_id, lot_id }) => ({
+        url: "inventory/spares/priority",
         method: "PATCH",
+        params: {
+          seller_id,
+          lot_id,
+        },
       }),
+
+      // 🔑 Important: refetch affected data
+      invalidatesTags: ["InventorySellers", "InventoryLots"],
     }),
   }),
-  overrideExisting: false,
 });
 
-/* ✅ Correct Hook Name */
-export const {
-  useUpdateBulkSparePriorityMutation,
-} = bulkSparePriorityListSlice;
+export const { useUpdatePriorityMutation } =
+  inventorySparePrioritySlice;

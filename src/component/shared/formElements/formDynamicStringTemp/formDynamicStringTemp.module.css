@@ -1,0 +1,168 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.inputBox {
+  position: relative;
+  flex: 1; /* both inputs share row space equally */
+  min-width: 120px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 10px 10px 10px;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  outline: none;
+  background: #ffffff;
+  color: #2f3567;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.input:placeholder-shown {
+  border-color: #9b9b9b;
+}
+
+.input:focus {
+  border-color: #2f3567;
+  color: #2f3567;
+}
+
+.input:disabled {
+  background: #ffffff;
+  cursor: not-allowed;
+  color: #9b9b9b;
+}
+
+.input.error {
+  border-color: #ff6f3f;
+  color: #2f3567;
+}
+
+.floatingLabel {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #9b9b9b;
+  pointer-events: none;
+  background: #ffffff;
+  transition: all 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.asterisk {
+  margin-left: 2px;
+  color: inherit;
+}
+
+.input:focus + .floatingLabel,
+.input:not(:placeholder-shown) + .floatingLabel {
+  top: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2f3567;
+}
+
+.input:disabled + .floatingLabel {
+  color: #9b9b9b;
+  background: #ffffff;
+}
+
+.input.error + .floatingLabel {
+  color: #ff6f3f;
+}
+
+.deleteBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  margin-top: 6px;
+}
+
+.deleteBtn__img {
+  width: 100%;
+  height: 100%;
+}
+
+.deleteBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.addBtn {
+  align-self: flex-start;
+  background: #2f3567;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.addBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input {
+    padding: 12px 10px 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .floatingLabel {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .input:focus + .floatingLabel,
+  .input:not(:placeholder-shown) + .floatingLabel {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .deleteBtn {
+    margin-top: 0;
+    align-self: flex-end;
+  }
+}

@@ -7,65 +7,85 @@ import {
   selectBulkSparesFilterState,
 } from "../../../../store/bulk/bulkSparesFilterSlice";
 
-
+import {
+  ArrowUpTrayIcon,
+  ArrowDownTrayIcon,
+} from "@heroicons/react/24/outline";
 
 import classes from "./bulkSparesFilterPage.module.css";
 
+import { useUploadBulkSpareFileMutation } from "../../../../services/bulk/spares/bulkSparesApiSlice";
 import { toast } from "react-toastify";
 import axiosInstance from "../../../../axios/axiosTokenMiddleware";
-import { selectAllSellers, useGetInventorySpareSellerListQuery } from "../../../../services/inventory/spares/inventorySpareSellerApiSlice";
-
-import { selectAllBulkSpareSellers, useGetBulkSpareSellerListQuery } from "../../../../services/bulk/bulkSpareSellerApiSlice";
+import {
+  selectAllBulkSpareSellers,
+  useGetBulkSpareSellerListQuery,
+} from "../../../../services/bulk/spares/bulkSpareSellerApiSlice";
+import {
+  makeSelectBulkSpareLotSelectors,
+  useGetBulkSpareLotQuery,
+} from "../../../../services/bulk/spares/bulkSpareLotApiSlice";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { makeBulkSpareLotSelectors } from "../../../../services/bulk/bulkSpareLotApiSlice";
-import { Modal } from "../../../../component/inventory/spares/modal/Modal";
-import { useUpdateBulkSparePriorityMutation } from "../../../../services/bulk/bulkSparePriorityMutationSlice";
-
+import { useUpdatePriorityMutation } from "../../../../services/bulk/bulkSparePriorityMutationSlice";
 import { useGetBulkSparesPriorityQuery } from "../../../../services/bulk/bulkSparePrioritySlice";
+import { Modal } from "../../../../component/inventory/spares/modal/Modal";
 
+const uploadUrl =
+  "https://dev.backend.mobigarage.com/v1/mp/sellers/bulk_deals/spares/upload_file";
 
+export const uploadImageRequest = async (file) => {
+  const formData = new FormData();
+  formData.append("uploaded_file", file);
 
+  try {
+    const response = await axiosInstance.post(uploadUrl, formData);
 
-const statuses = [
-  { id: "", label: "Select Status" },
-  { id: "pending", label: "Pending" },
-  { id: "approved", label: "Approved" },
-  { id: "rejected", label: "Rejected" },
-];
+    return {
+      success: true,
+      code: response.data.code, // very important
+      data: response.data.data || [],
+      message: response.data.message?.displayMessage,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.response?.data?.message?.displayMessage || "Upload failed",
+    };
+  }
+};
+
+const statuses = [];
 const sellerList = [];
 
 export const BulkSparesFilterPage = () => {
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
-  const filters = useSelector(selectBulkSparesFilterState);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedSellerId, setSelectedSellerId] = useState(null);
-    const [selectedLotId, setSelectedLotId] = useState(null);
-
-
-
+  const [selectedSellerId, setSelectedSellerId] = useState(null);
+  const [selectedLotId, setSelectedLotId] = useState(null);
+  const filters = useSelector(selectBulkSparesFilterState);
   useGetBulkSpareSellerListQuery();
-    const sellerList = useSelector(selectAllBulkSpareSellers);
-  
-    // 1️⃣ Fetch lots ONLY when seller is selected
-    useGetBulkSpareSellerListQuery(
-      selectedSellerId ? { seller_id: selectedSellerId } : skipToken
-    );
-  const lotSelectors = useMemo(() => {
-    if (!selectedSellerId) return null;
-    return makeBulkSpareLotSelectors(selectedSellerId);
-  }, [selectedSellerId]);
+  const sellerList = useSelector(selectAllBulkSpareSellers);
 
- const EMPTY_ARRAY = [];
-
-  const lotList = useSelector(
-    lotSelectors ? lotSelectors.selectAll : () => EMPTY_ARRAY
+  useGetBulkSpareLotQuery(
+    selectedSellerId ? { seller_id: selectedSellerId } : skipToken,
   );
 
-   const [updatePriority, { isLoading }] = useUpdateBulkSparePriorityMutation();
-  
-    const { data, isSuccess } = useGetBulkSparesPriorityQuery();
+  const lotSelectors = useMemo(() => {
+    if (!selectedSellerId) return null;
+    return makeSelectBulkSpareLotSelectors(selectedSellerId);
+  }, [selectedSellerId]);
+
+  // 3️⃣ useSelector with a STABLE selector
+  const EMPTY_ARRAY = [];
+  const lotList = useSelector(
+    lotSelectors ? lotSelectors.selectAll : () => EMPTY_ARRAY,
+  );
+
+  const [updatePriority, { isLoading }] = useUpdatePriorityMutation();
+
+  const { data, isSuccess } = useGetBulkSparesPriorityQuery();
 
   /* ---------- Sync URL → Redux ---------- */
   useEffect(() => {
@@ -90,16 +110,12 @@ export const BulkSparesFilterPage = () => {
     updateFilterParams(key, value);
   };
 
-
-
-  
- const handleOpenModal = () => {
+  const handleOpenModal = () => {
     setIsModalOpen(true);
     setSelectedSellerId(null);
     setSelectedLotId(null);
   };
-
-const handleConfirm = async () => {
+  const handleConfirm = async () => {
     if (!selectedSellerId || !selectedLotId) return;
 
     const toastId = toast.loading("Please wait...");
@@ -131,47 +147,51 @@ const handleConfirm = async () => {
     }
   };
 
-   const handleCloseModal = () => {
+  const handleCloseModal = () => {
     setIsModalOpen(false);
   };
 
   return (
-    <>
-      {/* Filters */}
-      <div className={classes.box}>
-        <div className={classes.box__content}>
-          <CustomDropdown
-            id="seller_id"
-            label="Select Seller"
-            options={sellerList}
-            selectedId={Number(filters.seller_id) || ""}
-            onSelection={handleSelection}
-          />
-        </div>
+    <div className={classes.box}>
+      {/* Hidden input */}
 
-        <div className={classes.box__content}>
-          <CustomDropdown
-            id="status"
-            label="Select Status"
-            options={statuses}
-            selectedId={filters.status || ""}
-            onSelection={handleSelection}
-          />
-        </div>
+      <div className={classes.box__content}>
+        <CustomDropdown
+          id="seller_id"
+          label="Select Seller"
+          options={sellerList}
+          selectedId={Number(filters.seller_id) || ""}
+          onSelection={handleSelection}
+        />
+      </div>
 
+      <div className={classes.box__content}>
+        <CustomDropdown
+          id="status"
+          label="Select Status"
+          options={statuses}
+          selectedId={filters.status || ""}
+          onSelection={handleSelection}
+        />
+      </div>
+
+      <div className={classes.actions}>
         <button className={classes.box__btn} onClick={handleOpenModal}>
           Set Priority
         </button>
       </div>
-
       <Modal
         isOpen={isModalOpen}
         title="Prioritize Seller and their lots"
         onClose={handleCloseModal}
       >
         <div className={classes.modal__head}>
-          <h2 className={classes.modal__head__title}>{`Seller: ${data?.seller}`}</h2>
-          <h2 className={classes.modal__head__title}>{`Lot Id: ${data?.lotId}`}</h2>
+          <h2
+            className={classes.modal__head__title}
+          >{`Seller: ${data?.seller}`}</h2>
+          <h2
+            className={classes.modal__head__title}
+          >{`Lot Id: ${data?.lotId}`}</h2>
         </div>
         <div className={classes.modalContainer}>
           {/* LEFT: Sellers */}
@@ -237,6 +257,6 @@ const handleConfirm = async () => {
           </button>
         </div>
       </Modal>
-    </>
+    </div>
   );
 };

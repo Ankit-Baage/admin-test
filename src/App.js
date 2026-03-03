@@ -121,11 +121,11 @@ const router = createBrowserRouter([
                   },
                   { path: "variants", element: <MasterSparesVariantPage /> },
                   {
-                    path: "variants/:id",
+                    path: "variants/add",
                     element: <MasterSparesVariantDetailPage />,
                   },
                   {
-                    path: "variants/add",
+                    path: "variants/:id",
                     element: <MasterSparesVariantDetailPage />,
                   },
                 ],
@@ -162,7 +162,7 @@ const router = createBrowserRouter([
                 path: "spares",
                 element: <BulkSparesPage />,
                 children: [
-                  { index: true, element: <BulkSparesListPage /> }, 
+                  { index: true, element: <BulkSparesListPage /> },
 
                   {
                     path: ":request_id",

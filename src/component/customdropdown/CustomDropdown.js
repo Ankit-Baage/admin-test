@@ -33,9 +33,7 @@ export const CustomDropdown = ({
         className={`${classes.dropdownBox} ${disabled ? classes.disabled : ""}`}
         onClick={() => !disabled && setOpen((p) => !p)}
       >
-        <div className={classes.displayText}>
-          {selectedOption?.label || ""}
-        </div>
+        <div className={classes.displayText}>{selectedOption?.label || ""}</div>
 
         <label
           className={`${classes.floatingLabel} ${
