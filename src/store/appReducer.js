@@ -32,6 +32,8 @@ import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
 import blogFilterReducer from "./blog/blogFilterSlice";
 import refundInitiationReducer from "./refund_initiation/refundFilterSlice";
+import bulkSparesFilterReducer from "./bulk/bulkSparesFilterSlice";
+import bulkSparesLotFilterReducer from "./bulk/bulkSparesLotFilterSlice";
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -40,6 +42,8 @@ const appReducer = combineReducers({
   inventorySpareFilter: inventorySpareFilterreducer,
   
   inventorySpareLotListFilter: inventorySpareLotListFilterReducer,
+  bulkSparesFilter: bulkSparesFilterReducer,
+  bulkSparesLotFilter:bulkSparesLotFilterReducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
   refundFilter: refundFilterReducer,

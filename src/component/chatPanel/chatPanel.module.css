@@ -1,0 +1,308 @@
+/* ========================================
+   BRAND COLOR SYSTEM
+======================================== */
+:root {
+  --primary: #2f3567;
+  --primary-dark: #232956;
+
+  --accent: #ff6f3f;
+  --accent-dark: #e85c2f;
+
+  --bg-light: #f5f7ff;
+  --white: #ffffff;
+  --text-dark: #1f2937;
+  --border-light: #e5e7eb;
+
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-strong: 0 8px 24px rgba(0,0,0,0.12);
+
+  --radius: 10px;
+  --transition: all 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ========================================
+   ACTION BUTTON
+======================================== */
+.actionContainer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: Poppins, sans-serif;
+}
+
+.chatButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255,111,63,0.25);
+  transition: var(--transition);
+}
+
+.chatButton:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255,111,63,0.35);
+}
+
+.chatButton:active {
+  transform: scale(0.98);
+}
+
+/* Unread Badge */
+.unreadBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.chatButton:hover .unreadBadge {
+  background: var(--primary-dark);
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ========================================
+   OVERLAY
+======================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.35);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  opacity: 0;
+  animation: fadeIn 0.25s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ========================================
+   CHAT PANEL
+======================================== */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%); /* hidden by default */
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  z-index: 1000;
+}
+
+.panel.open {
+  transform: translateX(0); /* visible */
+}
+
+/* Tablet and Desktop widths */
+@media (min-width: 768px) {
+  .panel {
+    width: 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    width: 40%;
+  }
+}
+
+/* ========================================
+   HEADER
+======================================== */
+.header {
+  padding: 18px;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.userStatus {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.closeIcon {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.closeIcon:hover {
+  transform: scale(1.1);
+}
+
+/* ========================================
+   MESSAGES AREA
+======================================== */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--bg-light);
+  scroll-behavior: smooth;
+}
+
+.messageRow {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.myRow { justify-content: flex-end; }
+.otherRow { justify-content: flex-start; }
+
+.messageBubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  max-width: 75%;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.myBubble {
+  background: var(--accent);
+  color: var(--white);
+  border-bottom-right-radius: 6px;
+}
+
+.otherBubble {
+  background: var(--primary);
+  color: var(--white);
+  border-bottom-left-radius: 6px;
+}
+
+.messageTime {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* ========================================
+   INPUT AREA
+======================================== */
+.inputContainer {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  background: var(--white);
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  font-size: 13px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(47,53,103,0.15);
+}
+
+.sendButton {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(47,53,103,0.25);
+  transition: var(--transition);
+}
+
+.sendButton:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(47,53,103,0.35);
+}
+
+.sendButton:active {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+.messages::-webkit-scrollbar { width: 6px; }
+.messages::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 999px;
+}
+.messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.25);
+}
+
+/* ========================================
+   ATTACHMENTS
+======================================== */
+.attachButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--primary);
+  transition: 0.2s;
+}
+
+.attachButton:hover { background: rgba(47,53,103,0.1); }
+
+.attachment { margin-top: 4px; }
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fileName { font-size: 12px; font-weight: 500; }
+.fileSize { font-size: 10px; opacity: 0.7; }
+
+.imagePreview {
+  max-width: 200px;
+  border-radius: 10px;
+  margin-top: 6px;
+  box-shadow: var(--shadow-soft);
+}

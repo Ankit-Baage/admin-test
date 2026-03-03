@@ -1,0 +1,42 @@
+.box {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box__content {
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
+  width: 30%;
+}
+
+.actions {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: linear-gradient(135deg, #2f3567 0%, #5561a0 100%);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(47,53,103,0.3);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}

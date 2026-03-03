@@ -51,6 +51,14 @@ import { CreateAdvertisementPage } from "./pages/advertisement/createAdvertiseme
 import { RefundInitiationOutlet } from "./pages/refund_Initiation/RefundInitiationOutlet";
 import { RefundInitiationListPage } from "./pages/refund_Initiation/RefundInitiationListPage";
 import { RefundInitiationDetailPage } from "./pages/refund_Initiation/refundInitiationDetail/RefundInitiationDetailPage";
+import { BulkOutlet } from "./pages/bulk/BulkOutLet";
+import { BulkSparesPage } from "./pages/bulk/bulkSpares/BulkSparesPage";
+import { BulkSparesListPage } from "./pages/bulk/bulkSpares/bulkSparesList/BulkSparesListPage";
+import { BulkSpareHelperOutlet } from "./pages/bulk/bulkSpareDetail/BulkSpareHelperOutlet";
+import { BulkSpareDetailPage } from "./pages/bulk/bulkSpareDetail/BulkSpareDetailPage";
+import { BulkSpareLotListOutlet } from "./pages/bulk/bulkSpareLotList/BulkSpareLotListOutlet";
+import { BulkSpareLotListPage } from "./pages/bulk/bulkSpareLotList/BulkSpareLotListPage";
+import { BulkSpareLotListItemDetailPage } from "./pages/bulk/bulkSpareLotList/bulkSpareLotListItemDetail/BulkSpareLotListItemDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -141,6 +149,38 @@ const router = createBrowserRouter([
                   {
                     path: ":inventoryId/:lotItemId",
                     element: <InventorySparesLotItemDetailPage />,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: "bulk_deals",
+            element: <BulkOutlet />,
+            children: [
+              {
+                path: "spares",
+                element: <BulkSparesPage />,
+                children: [
+                  { index: true, element: <BulkSparesListPage /> }, 
+
+                  {
+                    path: ":request_id",
+                    element: <BulkSpareHelperOutlet />,
+                    children: [
+                      { index: true, element: <BulkSpareDetailPage /> },
+                      {
+                        path: "items",
+                        element: <BulkSpareLotListOutlet />, // optional outlet for items
+                        children: [
+                          { index: true, element: <BulkSpareLotListPage /> }, // /bulk_deals/spares/:request_id/items
+                          {
+                            path: ":item_id",
+                            element: <BulkSpareLotListItemDetailPage />, // /bulk_deals/spares/:request_id/items/:item_id
+                          },
+                        ],
+                      },
+                    ],
                   },
                 ],
               },

@@ -52,6 +52,22 @@ export const dropdowns = [
       // { id: "prexo", image: prexo, name: "Prexo", path: "masters/prexo" },
     ],
   },
+  {
+    id: "bulk_deals",
+    title: "Manage Bulk Deals",
+    options: [
+      { id: "spares", image: spare, name: "Spares", path: "bulk_deals/spares" },
+      { id: "vrp", image: vrp, name: "VRP", path: "bulk_deals/vrp" },
+      {
+        id: "new_phones",
+        image: new_phone,
+        name: "New Phones",
+        path: "bulk_deals/new_phones",
+      },
+      { id: "openBox", image: openBox, name: "Open Box", path: "bulk_deals/open_box" },
+      // { id: "prexo", image: prexo, name: "Prexo", path: "prexo" },
+    ],
+  },
 ];
 
 export const withoutDropdowns = [
