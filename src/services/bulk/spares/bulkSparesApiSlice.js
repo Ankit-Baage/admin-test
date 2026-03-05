@@ -60,7 +60,18 @@ export const bulkSpareListSlice = apiSlice.injectEndpoints({
         { type: "BulkSpare", id: "LIST" },
       ],
     }),
+    /* -------- UPDATE HOT SELLING -------- */
+    updateHotSellingStatus: builder.mutation({
+      query: ({ request_id }) => ({
+        url: `/bulk_deals/spares/${request_id}/hot_selling`,
+        method: "PATCH",
+      }),
 
+      invalidatesTags: (result, error, { request_id }) => [
+        { type: "BulkSpare", id: request_id },
+        { type: "BulkSpare", id: "LIST" },
+      ],
+    }),
     /* -------- FILE UPLOAD -------- */
     uploadBulkSpareFile: builder.mutation({
       query: (file) => {
@@ -86,6 +97,7 @@ export const {
   useGetBulkSpareByIdQuery,
   useUpdateBulkSpareByIdMutation, // ✅ added
   useUploadBulkSpareFileMutation,
+  useUpdateHotSellingStatusMutation,
 } = bulkSpareListSlice;
 
 /* ------------------ Selectors ------------------ */

@@ -1,6 +1,6 @@
 import { apiSlice } from "../apiSlice";
 
-export const inventorySparesPriorityApi = apiSlice.injectEndpoints({
+export const bulkDealSparesPriorityApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getBulkSparesPriority: builder.query({
       query: () => "bulk_deals/spares/priority",
@@ -17,4 +17,4 @@ export const inventorySparesPriorityApi = apiSlice.injectEndpoints({
 /* ✅ Correct hook export */
 export const {
   useGetBulkSparesPriorityQuery,
-} = inventorySparesPriorityApi;
+} = bulkDealSparesPriorityApi;

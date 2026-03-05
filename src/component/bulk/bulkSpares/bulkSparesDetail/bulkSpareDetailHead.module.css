@@ -79,3 +79,69 @@
     gap: 14px;
   }
 }
+
+
+.hotSellingToggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Track */
+.toggleTrack {
+  width: 70px;
+  height: 32px;
+  border-radius: 16px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+/* HOT → Orange track */
+.toggleTrack.hot {
+  background-color: #2f3567;
+}
+
+/* NORMAL → Grey track */
+.toggleTrack.normal {
+  background-color: #d1d5db;
+}
+
+/* Thumb base */
+.toggleThumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: left 0.3s ease, background-color 0.3s ease, filter 0.3s ease;
+}
+
+/* Thumb positions */
+.left {
+  left: 2px;
+}
+
+.right {
+  left: 40px;
+}
+
+/* HOT → Blue thumb */
+.thumbHot {
+  background-color: #40478f; /* even lighter */
+  color: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(47, 53, 103, 0.35),
+    0 0 8px rgba(47, 53, 103, 0.25);
+}
+
+/* NORMAL → Dark grey thumb + grey fire */
+.thumbNormal {
+  background-color: #9ca3af;
+  color: #6b7280;
+  filter: grayscale(100%) brightness(0.85);
+}

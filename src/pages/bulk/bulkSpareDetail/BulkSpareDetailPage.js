@@ -1,10 +1,11 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import classes from "./bulkSpareDetailPage.module.css";
 import { useParams } from "react-router-dom";
 
 import {
   useGetBulkSpareByIdQuery,
   useUpdateBulkSpareByIdMutation,
+  useUpdateHotSellingStatusMutation,
 } from "../../../services/bulk/spares/bulkSparesApiSlice";
 
 import { BulkSpareDetailForm } from "../../../component/bulk/bulkSpares/bulkSparesDetail/BulkSpareDetailForm";
@@ -16,29 +17,46 @@ import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSk
 export const BulkSpareDetailPage = () => {
   const { request_id } = useParams();
 
+  const [isHotSelling, setIsHotSelling] = useState(false);
+
   const { data: bulkSpareData, isSuccess: isBulkSpareDataSuccess } =
     useGetBulkSpareByIdQuery(request_id);
+
   const [updateBulkSpare] = useUpdateBulkSpareByIdMutation();
+  const [updateBulkSPareLot] = useUpdateHotSellingStatusMutation();
 
   const initialValues = useMemo(() => {
     if (!bulkSpareData) return null;
     return { ...bulkSpareData.data };
   }, [bulkSpareData]);
 
+  useEffect(() => {
+    if (initialValues) {
+      setIsHotSelling(initialValues.is_hot_selling === 1);
+    }
+  }, [initialValues]);
+
+  const toggleHotSelling = useCallback(async () => {
+    if (!request_id) return;
+
+    const newStatus = !isHotSelling;
+
+    try {
+      await updateBulkSPareLot({ request_id }).unwrap();
+
+      setIsHotSelling(newStatus);
+
+      toast.success("Hot selling status updated!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to update hot selling status.");
+    }
+  }, [isHotSelling, request_id, updateBulkSPareLot]);
+
   const handleSubmit = useCallback(
     async (formData) => {
-      const payload = {
-        lot_name: formData.lot_name,
-        unit_type: formData.unit_type,
-        state: formData.state,
-        city: formData.city,
-        sale_type: formData.sale_type,
-        comments: formData.comments,
-        features: formData.features,
-        inspection_available: formData.inspection_available,
-      };
+      const payload = { ...formData };
 
-      // Show a pending toast
       const toastId = toast.loading("Updating bulk spare...");
 
       try {
@@ -69,7 +87,8 @@ export const BulkSpareDetailPage = () => {
     },
     [request_id, updateBulkSpare],
   );
-  if (!initialValues) return null;
+
+  if (!initialValues) return <CategoryPageSkeleton />;
 
   return isBulkSpareDataSuccess ? (
     <div className={classes.wrapper}>
@@ -77,7 +96,10 @@ export const BulkSpareDetailPage = () => {
         lot_name={initialValues?.lot_name}
         uploaded_on={initialValues?.uploaded_on}
         approval_status={initialValues?.approval_status}
+        isHotSelling={isHotSelling}
+        onChange={toggleHotSelling}
       />
+
       <div className={classes.box}>
         <div className={classes.box__section}>
           <BulkSpareDetailForm
@@ -85,6 +107,7 @@ export const BulkSpareDetailPage = () => {
             onSubmit={handleSubmit}
           />
         </div>
+
         <div className={classes.box__section}>
           <BulkSpareGalleryPage />
         </div>

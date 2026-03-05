@@ -26,36 +26,16 @@ import {
   useGetBulkSpareLotQuery,
 } from "../../../../services/bulk/spares/bulkSpareLotApiSlice";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { useUpdatePriorityMutation } from "../../../../services/bulk/bulkSparePriorityMutationSlice";
-import { useGetBulkSparesPriorityQuery } from "../../../../services/bulk/bulkSparePrioritySlice";
+
+
 import { Modal } from "../../../../component/inventory/spares/modal/Modal";
+import { useGetBulkSparesPriorityQuery } from "../../../../services/bulk/bulkSparePrioritySlice";
+import { useUpdateBulkSparesPriorityMutation } from "../../../../services/bulk/bulkSparePriorityMutationSlice";
 
-const uploadUrl =
-  "https://dev.backend.mobigarage.com/v1/mp/sellers/bulk_deals/spares/upload_file";
 
-export const uploadImageRequest = async (file) => {
-  const formData = new FormData();
-  formData.append("uploaded_file", file);
-
-  try {
-    const response = await axiosInstance.post(uploadUrl, formData);
-
-    return {
-      success: true,
-      code: response.data.code, // very important
-      data: response.data.data || [],
-      message: response.data.message?.displayMessage,
-    };
-  } catch (error) {
-    return {
-      success: false,
-      error: error.response?.data?.message?.displayMessage || "Upload failed",
-    };
-  }
-};
 
 const statuses = [];
-const sellerList = [];
+
 
 export const BulkSparesFilterPage = () => {
   const dispatch = useDispatch();
@@ -83,7 +63,7 @@ export const BulkSparesFilterPage = () => {
     lotSelectors ? lotSelectors.selectAll : () => EMPTY_ARRAY,
   );
 
-  const [updatePriority, { isLoading }] = useUpdatePriorityMutation();
+  const [updatePriority, { isLoading }] = useUpdateBulkSparesPriorityMutation();
 
   const { data, isSuccess } = useGetBulkSparesPriorityQuery();
 

@@ -8,6 +8,7 @@ import {
 const columnHelper = createColumnHelper();
 
 export const bulkSparesTableColumnsConfig = (
+  handleOpenModal,
   handleDownload,
   handleNavigate,
 ) => [
@@ -104,7 +105,7 @@ export const bulkSparesTableColumnsConfig = (
             whiteSpace: "nowrap",
             cursor: "pointer",
           }}
-          // onClick={() => handleOpenModal(row.original)}
+          onClick={() => handleOpenModal(row.original)}
         >
           <Icon style={{ width: 14, height: 14 }} />
           {label}
