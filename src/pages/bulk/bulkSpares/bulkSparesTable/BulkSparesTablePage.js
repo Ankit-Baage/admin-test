@@ -19,6 +19,7 @@ import {
 import { toast } from "react-toastify";
 import { InventorySpareForm } from "../../../../component/inventory/spares/inventorySpareForm/InventorySpareForm";
 import { Modal } from "../../../../component/inventory/spares/modal/Modal";
+import { bulkDealDownloadRequest } from "../../../../http-request/bulk_deals/bulkDealsDownloadFie";
 
 export const BulkSparesTablePage = () => {
   const navigate = useNavigate();
@@ -50,8 +51,29 @@ export const BulkSparesTablePage = () => {
     [navigate],
   );
 
-  const handleDownload = useCallback(() => {
-    // handle download logic here
+  const handleDownload = useCallback(async (requestId) => {
+    try {
+      toast.success("downloading...");
+      const fileData = await bulkDealDownloadRequest({
+        category: "spares",
+        requestId: requestId,
+      });
+
+      const contentType =
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+      const blob = new Blob([fileData], { type: contentType });
+
+      // Create a temporary link element
+      const link = document.createElement("a");
+      link.href = window.URL.createObjectURL(blob);
+      link.download = `mobiGarage_${requestId}.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (err) {
+      console.error("Error occurred during download:", err);
+      toast.success("error while downloading");
+    }
   }, []);
 
   const handleOpenModal = useCallback((rowData) => {

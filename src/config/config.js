@@ -15,6 +15,7 @@ export const login = "login/";
 export const retailers = "retailers/"
 export const orders = "orders/"
 export const inventory = "inventory/"
+export const bulk_deals = "bulk_deals/"
 
 const uploadImageEndPoint = "upload?file_name=hmmm.zip";
 
