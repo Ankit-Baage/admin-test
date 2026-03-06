@@ -22,7 +22,7 @@ export const BulkSpareDetailPage = () => {
   const { data: bulkSpareData, isSuccess: isBulkSpareDataSuccess } =
     useGetBulkSpareByIdQuery(request_id);
 
-  const [updateBulkSpare] = useUpdateBulkSpareByIdMutation();
+  const [updateBulkSpare, { isLoading }] = useUpdateBulkSpareByIdMutation();
   const [updateBulkSPareLot] = useUpdateHotSellingStatusMutation();
 
   const initialValues = useMemo(() => {
@@ -105,6 +105,7 @@ export const BulkSpareDetailPage = () => {
           <BulkSpareDetailForm
             initialValues={initialValues}
             onSubmit={handleSubmit}
+            isSubmitting={isLoading}
           />
         </div>
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 import {
   CheckCircleIcon,
@@ -69,7 +69,7 @@ export const StatusBadge = ({ status }) => {
 export const BulkSpareDetailForm = ({
   initialValues,
   onSubmit,
-  isSubmitting = false,
+  isSubmitting,
 }) => {
   /* =========================
      FORM SETUP
@@ -82,15 +82,10 @@ export const BulkSpareDetailForm = ({
     watch,
     setValue,
     control,
-    formState: { isValid, errors,dirtyFields },
+    reset,
+    formState: { isValid, errors, isDirty },
   } = useForm({
-    defaultValues: {
-      ...initialValues,
-      features:
-        initialValues?.features?.length > 0
-          ? initialValues.features
-          : [{ name: "", value: "" }],
-    },
+    defaultValues: {},
     mode: "onChange",
   });
 
@@ -98,21 +93,26 @@ export const BulkSpareDetailForm = ({
      SUBMIT HANDLER
   ========================= */
 
-   const hasChanges = Object.keys(dirtyFields).length > 0;
-
   const submitHandler = (data) => {
     if (!onSubmit) return;
     onSubmit(data);
   };
 
-  /* =========================
-     RENDER
-  ========================= */
-  console.log(initialValues);
-
   const handleNavigateToList = () => {
     navigate(`/bulk_deals/spares/${initialValues?.request_id}/items`);
   };
+
+  useEffect(() => {
+    if (initialValues) {
+      reset({
+        ...initialValues,
+        features:
+          initialValues?.features?.length > 0
+            ? initialValues.features
+            : [{ name: "", value: "" }],
+      });
+    }
+  }, [initialValues, reset]);
 
   return (
     <div className={classes.box}>
@@ -286,149 +286,9 @@ export const BulkSpareDetailForm = ({
             </div>
           </div>
 
-          {/* <div className={`${classes.box__section} ${classes.box__lot__info}`}>
-            <div className={classes.box__section__head}>
-              <h3 className={classes.box__section__head__title}>Location</h3>
-            </div>
-
-            <div className={classes.box__grid}>
-              <FormInput
-                id="city"
-                label="City"
-                register={register}
-                validation={{
-                  required: "City is required",
-                }}
-                error={errors.city?.message}
-                required
-              />
-              <FormInput
-                id="state"
-                label="State"
-                register={register}
-                validation={{
-                  required: "State is required",
-                }}
-                error={errors.state?.message}
-                required
-              />
-            </div>
-          </div> */}
-
-          {/* <div className={`${classes.box__section} ${classes.box__lot__info}`}>
-            <div className={classes.box__section__head}>
-              <h3 className={classes.box__section__head__title}>
-                Sale & Stock
-              </h3>
-            </div>
-
-            <div className={classes.box__grid}>
-              <FormCheckboxChips
-                id="sale_type"
-                label="Sale Type"
-                floatingLabel // optional (remove if you don’t want floating)
-                options={[
-                  { id: "Featured", label: "Featured" },
-                  { id: "Normal", label: "Normal" },
-                ]}
-                watch={watch}
-                setValue={setValue}
-                register={register}
-                validation={{ required: "Status is required" }}
-                error={errors.sale_type?.message}
-                required
-              />
-              <FormCheckboxChips
-                id="stock_status"
-                label="Stock Status"
-                floatingLabel // optional (remove if you don’t want floating)
-                options={[
-                  { id: "in stock", label: "In Stock" },
-                  { id: "out of stock", label: "Out Of Stock" },
-                ]}
-                watch={watch}
-                setValue={setValue}
-                register={register}
-                validation={{ required: "Status is required" }}
-                error={errors.sale_type?.message}
-                required
-              />
-              <FormCheckboxChips
-                id="inspection_available"
-                label="Inspection"
-                floatingLabel // optional (remove if you don’t want floating)
-                options={[
-                  { id: "yes", label: "Yes" },
-                  { id: "no", label: "No" },
-                ]}
-                watch={watch}
-                setValue={setValue}
-                register={register}
-                validation={{ required: "Status is required" }}
-                error={errors.sale_type?.message}
-                required
-              />
-            </div>
-          </div> */}
-          {/* <div className={`${classes.box__section} ${classes.box__lot__info}`}>
-            <div className={classes.box__section__head}>
-              <h3 className={classes.box__section__head__title}>
-                Pricing & Quantity
-              </h3>
-            </div>
-
-            <div className={classes.box__grid}>
-              <FormInput
-                id="lot_price"
-                label="Price"
-                register={register}
-                validation={{
-                  required: "Request Id is required",
-                }}
-                error={errors.lot_price?.message}
-                required
-                disabled
-              />
-              <FormInput
-                id="quantity"
-                label="Quantity"
-                register={register}
-                validation={{
-                  required: "Request Id is required",
-                }}
-                error={errors.quantity?.message}
-                required
-                disabled
-              />
-              <FormCheckboxChips
-                id="unit_type"
-                label="Unit Type"
-                floatingLabel // optional (remove if you don’t want floating)
-                options={[
-                  { id: "pieces", label: "Pieces" },
-                  { id: "kg", label: "Kg" },
-                ]}
-                watch={watch}
-                setValue={setValue}
-                register={register}
-                validation={{ required: "Status is required" }}
-                error={errors.status?.message}
-                required
-              />
-            </div>
-          </div> */}
-
           <div className={`${classes.box__section} ${classes.box__feature}`}>
             <h3 className={classes.box__section__head__title}>Lot Features</h3>
-            {/* <FormDynamicKeyValueList
-              control={control}
-              register={register}
-              setValue={setValue}
-              fieldName="features"
-              errors={errors?.features}
-              required
-              layout="stacked"
-            /> */}
+
             <FormDynamicStringListTemp
               control={control}
               register={register}
@@ -457,10 +317,10 @@ export const BulkSpareDetailForm = ({
               required
             />
           </div>
-           <button
+          <button
             type="submit"
             className={classes.box__form__submitBtn}
-            disabled={!isValid || !hasChanges || isSubmitting}
+            disabled={!isValid || !isDirty || isSubmitting}
           >
             {isSubmitting ? "Updating..." : "Update Lot"}
           </button>

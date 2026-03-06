@@ -12,6 +12,8 @@ export const FormTextarea = ({
   onChange,
   required = false,
 }) => {
+  const isRHF = !!register;
+
   return (
     <div className={classes.wrapper}>
       <div
@@ -24,11 +26,13 @@ export const FormTextarea = ({
           disabled={disabled}
           className={classes.textarea}
           placeholder=" "
-          // Use react-hook-form registration if provided, else normal value/onChange
-          {...(register ? register(id, validation) : {})}
-          value={register ? undefined : value}
-          onChange={register ? undefined : onChange}
+          {...(isRHF ? register(id, validation) : {})}
+          {...(!isRHF && {
+            value: value ?? "",
+            onChange,
+          })}
         />
+
         <label htmlFor={id} className={classes.floatingLabel}>
           {label}
           {required && <span className={classes.asterisk}>*</span>}
