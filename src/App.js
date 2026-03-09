@@ -59,6 +59,10 @@ import { BulkSpareDetailPage } from "./pages/bulk/bulkSpareDetail/BulkSpareDetai
 import { BulkSpareLotListOutlet } from "./pages/bulk/bulkSpareLotList/BulkSpareLotListOutlet";
 import { BulkSpareLotListPage } from "./pages/bulk/bulkSpareLotList/BulkSpareLotListPage";
 import { BulkSpareLotListItemDetailPage } from "./pages/bulk/bulkSpareLotList/bulkSpareLotListItemDetail/BulkSpareLotListItemDetailPage";
+import { TermsAndConditionsPage } from "./pages/termsAndConditions/termsAndConditionsPage";
+import { TermsAndConditionsListPage } from "./pages/termsAndConditions/TermsAndConditionsListPage";
+import { TermsAndConditionsDetailPage } from "./pages/termsAndConditions/termsAndConditionsDetail/TermsAndConditionsDetailPage";
+import { CreateTermsAndConditionsPage } from "./pages/termsAndConditions/createTermsAndConditions/CreateTermsAndConditionsPage";
 
 const router = createBrowserRouter([
   {
@@ -84,6 +88,18 @@ const router = createBrowserRouter([
                 element: <AdvertisementDetailPage />,
               },
               { path: "create", element: <CreateAdvertisementPage /> },
+            ],
+          },
+          {
+            path: "terms_and_conditions",
+            element: <TermsAndConditionsPage />,
+            children: [
+              { index: true, element: <TermsAndConditionsListPage /> },
+              {
+                path: ":termsAndConditionsId",
+                element: <TermsAndConditionsDetailPage />,
+              },
+              { path: "create", element: <CreateTermsAndConditionsPage /> },
             ],
           },
           {

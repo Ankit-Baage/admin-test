@@ -1,15 +1,47 @@
 .box {
-  height: 100vh;;
-  background-color: #FFFF;
-  padding: 64px;
+  background-color: #ffff;
+  height: 100vh;
+  padding: 40px;
 }
 
-.box__form {
-  max-width: 40vw;
-  height: 100%;
+.box__section {
   display: flex;
   flex-direction: column;
-  row-gap: 40px;
-  margin: 0 auto;
-  
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+
+.box__section__form {
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.box__section__form__submitBtn {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background-color: #ff6f3f;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+.box__section__form__submitBtn__disabled {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background-color: #ff6f3f;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: not-allowed;
+  opacity: 0.5;
+  border: none;
 }

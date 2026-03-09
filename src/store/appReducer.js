@@ -27,13 +27,13 @@ import productListReducer from "./productListFilterSlice";
 import masterSpareFilterreducer from "./master/masterSpareSlice";
 import inventorySpareFilterreducer from "./inventory/inventorySparesSlice";
 
-
-
 import inventorySpareLotListFilterReducer from "./inventory/inventorySpareLotListSlice";
 import blogFilterReducer from "./blog/blogFilterSlice";
 import refundInitiationReducer from "./refund_initiation/refundFilterSlice";
 import bulkSparesFilterReducer from "./bulk/bulkSparesFilterSlice";
 import bulkSparesLotFilterReducer from "./bulk/bulkSparesLotFilterSlice";
+import termsAndConditionsFilterReducer from "./termsAndConditions/termsAndConditionsFilterSlice";
+
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -41,9 +41,10 @@ const appReducer = combineReducers({
   masterSpareFilter: masterSpareFilterreducer,
   inventorySpareFilter: inventorySpareFilterreducer,
   
+
   inventorySpareLotListFilter: inventorySpareLotListFilterReducer,
   bulkSparesFilter: bulkSparesFilterReducer,
-  bulkSparesLotFilter:bulkSparesLotFilterReducer,
+  bulkSparesLotFilter: bulkSparesLotFilterReducer,
   orderFilter: orderFilterReducer,
   cancellationFilter: cancellationFilterReducer,
   refundFilter: refundFilterReducer,
@@ -57,6 +58,9 @@ const appReducer = combineReducers({
 
   actionModal: actionModalReducer,
   advertisementActionModal: advertisementActionModalReducer,
+
+  termsAndConditionsFilter: termsAndConditionsFilterReducer,
+
   mastersVrpFilter: mastersVrpFilterReducer,
   mastersCategoryFilter: mastersCategoryFilterReducer,
   mastersVariantFilter: mastersVariantFilterReducer,
