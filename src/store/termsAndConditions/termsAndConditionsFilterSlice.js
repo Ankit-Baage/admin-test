@@ -2,18 +2,35 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const termsAndConditionsFilterSlice = createSlice({
   name: "termsAndConditionsFilter",
+
   initialState: {
-    category: null,
-    subCategory: null,
+    main_category_id: null,
+    category_id: null,
+    sub_category_id: null,
   },
+
   reducers: {
     setTermsAndConditionsFilters: (state, action) => {
-      state.category = action.payload.category;
-      state.subCategory = action.payload.subCategory;
+      const {
+        main_category_id,
+        category_id,
+        sub_category_id,
+      } = action.payload;
+
+      if (main_category_id !== undefined)
+        state.main_category_id = main_category_id;
+
+      if (category_id !== undefined)
+        state.category_id = category_id;
+
+      if (sub_category_id !== undefined)
+        state.sub_category_id = sub_category_id;
     },
+
     clearTermsAndConditionsFilters: (state) => {
-      state.category = null;
-      state.subCategory = null;
+      state.main_category_id = null;
+      state.category_id = null;
+      state.sub_category_id = null;
     },
   },
 });

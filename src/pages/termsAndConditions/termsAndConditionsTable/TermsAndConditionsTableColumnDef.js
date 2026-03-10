@@ -14,11 +14,7 @@ export const termsAndConditionsTableColumnsConfig = (
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,
   }),
-  columnHelper.accessor("content", {
-    header: "Content",
-    cell: (info) => info.getValue(),
-    footer: (props) => props.column.id,
-  }),
+
   columnHelper.accessor("main_category_id", {
     header: "Main Category",
     cell: (info) => info.getValue(),
@@ -29,7 +25,7 @@ export const termsAndConditionsTableColumnsConfig = (
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,
   }),
-   columnHelper.accessor("sub_category_id", {
+  columnHelper.accessor("sub_category_id", {
     header: "Sub Category",
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,

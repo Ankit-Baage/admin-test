@@ -1,8 +1,21 @@
 .box {
   display: flex;
-  column-gap: 20px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box__head {
+  display: flex;
+  column-gap: 60px;
   align-items: center;
   justify-content: space-between;
+
+}
+
+.box__filters {
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
 }
 
 .box__content {
@@ -30,4 +43,33 @@
   padding: 12px;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.box__applyBtn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  background-color: #2f3567;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover (slightly darker) */
+.box__applyBtn:hover {
+  background-color: #242957;
+}
+
+/* Disabled state */
+.box__applyBtnDisabled {
+  background-color: #c3c6d6;
+  color: #6c6f82;
+  cursor: not-allowed;
+}
+
+/* Prevent hover when disabled */
+.box__applyBtnDisabled:hover {
+  background-color: #c3c6d6;
 }

@@ -141,7 +141,7 @@ export const TermsAndConditionsDetail = ({
           className={classes.submitBtn}
           disabled={!isValid || isSubmitting}
         >
-          {isSubmitting ? "Updating..." : "Update Blog"}
+          {isSubmitting ? "Updating..." : "Update"}
         </button>
       </div>
     </form>

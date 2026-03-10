@@ -52,7 +52,7 @@ export const CreateTermsAndConditionsPage = () => {
           "Terms & Conditions created successfully"
       );
 
-      navigate("/terms-and-conditions");
+      navigate("/terms_and_conditions");
     } catch (err) {
       toast.error("Failed to create Terms & Conditions");
     }
