@@ -43,8 +43,6 @@ const modalVariants = {
 //                    MAIN COMPONENT
 // ==========================================================
 export const MastersFiltersPage = () => {
-
-  
   const dispatch = useDispatch();
   const filterRefs = useRef({});
   const [searchParams, setSearchParams] = useSearchParams();
@@ -59,12 +57,12 @@ export const MastersFiltersPage = () => {
 
   // -------------- Fetch Filters Using RTK Query --------------
   const { data, isSuccess } = useGetMasterFiltersQuery({ category });
-  const filters = isSuccess ? selectAllMasterFilters(data) : [];
+  const filters = useMemo(() => selectAllMasterFilters(data), [data]);
 
   // Quick access filters
   const quickTrayFilters = useMemo(
     () => filters.filter((f) => f.is_quick_access),
-    [filters]
+    [filters],
   );
 
   // --------------------- UTILS ---------------------
@@ -133,7 +131,7 @@ export const MastersFiltersPage = () => {
     setIsOpen(true);
   };
 
-   const handleApply = () => {
+  const handleApply = () => {
     // 1️⃣ Write MODAL selections into Redux
     dispatch(setFilters(modalFilters));
 
@@ -170,7 +168,7 @@ export const MastersFiltersPage = () => {
         part_name: null,
         price: null,
         original_price: null,
-      })
+      }),
     );
   };
 
@@ -192,7 +190,6 @@ export const MastersFiltersPage = () => {
   }, [isOpen]);
 
   // --------------------- APPLY FILTERS ---------------------
- 
 
   // ==========================================================
   //                    UI STRUCTURE (UNCHANGED)
@@ -333,8 +330,8 @@ export const MastersFiltersPage = () => {
                             isActive
                               ? classes.box__filters__modal__content__left__btn__active
                               : isFilterActive(filter)
-                              ? classes.box__filters__modal__content__left__btn__applied
-                              : ""
+                                ? classes.box__filters__modal__content__left__btn__applied
+                                : ""
                           }`}
                         >
                           {filter.label}
@@ -351,7 +348,7 @@ export const MastersFiltersPage = () => {
                   {selectedFilterKey ? (
                     renderOptions(
                       filters.find((f) => f.filter === selectedFilterKey) ||
-                        null
+                        null,
                     )
                   ) : (
                     <p className={classes.box__filters__modal__placeholder}>

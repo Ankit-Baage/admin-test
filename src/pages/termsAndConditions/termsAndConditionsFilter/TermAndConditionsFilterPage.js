@@ -174,7 +174,7 @@ export const TermAndConditionsFilterPage = () => {
         <button
           className={classes.box__applyBtn}
           onClick={handleFilterApply}
-          // disabled={!isFilterSelected}
+          disabled={!isFilterSelected}
         >
           Apply
         </button>

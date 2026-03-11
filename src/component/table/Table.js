@@ -1,25 +1,45 @@
-import React from "react";
 import {
-  useReactTable,
   flexRender,
   getCoreRowModel,
+  useReactTable,
 } from "@tanstack/react-table";
+
+import { TableSkeleton } from "../skeleton/tableSkeleton/TableSkeleton";
 import classes from "./table.module.css";
 
-export const Table = ({ data, columns, mobileHiddenColumns = [], loading }) => {
+export const Table = ({
+  columns = [],
+  data = [],
+  loading = false,
+  isFetching = false,
+  mobileHiddenColumns = [],
+}) => {
   const table = useReactTable({
-    data,
     columns,
+    data,
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const rows = table.getRowModel().rows;
+
   return (
-    <div className={classes.box}>
-      <div className={classes.box__table}>
+    <div className={classes.wrapper}>
+      {/* Fetch indicator (refetch only) */}
+      {isFetching && !loading && (
+        <div className={classes.fetchIndicator}>
+          <div className={classes.spinner}></div>
+        </div>
+      )}
+
+      <div className={classes.tableContainer}>
         <table className={classes.box__modelTable}>
-          <thead className={classes.box__modelTable__head}>
+          {/* Header */}
+          <thead>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
+              <tr
+                key={headerGroup.id}
+                className={classes.box__modelTable__header__row}
+              >
                 {headerGroup.headers.map((header) => {
                   const hideClass = mobileHiddenColumns.includes(
                     header.column.id,
@@ -30,12 +50,14 @@ export const Table = ({ data, columns, mobileHiddenColumns = [], loading }) => {
                   return (
                     <th
                       key={header.id}
-                      className={`${classes.box__modelTable__head__row__cell} ${hideClass}`}
+                      className={`${classes.box__modelTable__header__row__cell} ${hideClass}`}
                     >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
                     </th>
                   );
                 })}
@@ -43,16 +65,30 @@ export const Table = ({ data, columns, mobileHiddenColumns = [], loading }) => {
             ))}
           </thead>
 
+          {/* Body */}
           <tbody>
-            {data.length > 0 ? (
-              table.getRowModel().rows.map((row, i) => (
-                <tr
-                  key={row.id}
-                  className={classes.box__modelTable__body__row}
-                  style={{
-                    backgroundColor: i % 2 === 0 ? "#f9f9f9" : "#ffffff",
-                  }}
-                >
+            {/* Skeleton */}
+            {loading && rows.length === 0 && (
+              <TableSkeleton
+                columns={columns}
+                rows={6}
+                mobileHiddenColumns={mobileHiddenColumns}
+              />
+            )}
+
+            {/* Empty state */}
+            {!loading && rows.length === 0 && (
+              <tr>
+                <td colSpan={columns.length} className={classes.stateCell}>
+                  No Data Available
+                </td>
+              </tr>
+            )}
+
+            {/* Actual rows */}
+            {!loading &&
+              rows.map((row) => (
+                <tr key={row.id} className={classes.box__modelTable__body__row}>
                   {row.getVisibleCells().map((cell) => {
                     const hideClass = mobileHiddenColumns.includes(
                       cell.column.id,
@@ -73,26 +109,7 @@ export const Table = ({ data, columns, mobileHiddenColumns = [], loading }) => {
                     );
                   })}
                 </tr>
-              ))
-            ) : loading ? (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className={classes.box__modelTable__body__row__data__empty}
-                >
-                  Loading...
-                </td>
-              </tr>
-            ) : (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className={classes.box__modelTable__body__row__data__empty}
-                >
-                  No Data Available
-                </td>
-              </tr>
-            )}
+              ))}
           </tbody>
         </table>
       </div>

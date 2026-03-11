@@ -1,0 +1,57 @@
+/* Match your table cell spacing */
+.cell {
+  padding: 10px;
+  text-align: center;
+}
+
+/* Skeleton base */
+.skeleton {
+  height: 14px;
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    #f1f3f5 25%,
+    #e9ecef 37%,
+    #f1f3f5 63%
+  );
+
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+
+  display: inline-block;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Hide mobile columns */
+.hideMobile {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .hideMobile {
+    display: table-cell;
+  }
+}
+
+/* Responsive spacing */
+@media (min-width: 768px) {
+  .cell {
+    padding: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cell {
+    padding: 14px;
+  }
+}

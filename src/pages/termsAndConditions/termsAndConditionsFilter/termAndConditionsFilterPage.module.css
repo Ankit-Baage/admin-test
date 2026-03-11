@@ -16,7 +16,10 @@
   display: flex;
   column-gap: 60px;
   align-items: center;
+  justify-content: space-between;
 }
+
+
 
 .box__content {
   display: flex;
@@ -44,6 +47,8 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+
 
 .box__applyBtn {
   padding: 10px 18px;

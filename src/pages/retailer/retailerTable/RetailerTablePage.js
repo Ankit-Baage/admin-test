@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 
 import { retailerTableColumnsConfig } from "./retailerTableColumnsConfig";
-import { Table } from "../../../component/table/Table";
+
 
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -11,6 +11,8 @@ import {
   useGetRetailersListQuery,
 } from "../../../services/retailers/retailersApiSlice";
 import { CategoryPageSkeleton } from "../../../component/skeleton/CategoryPageSkeleton";
+import { Table } from "../../../component/table/Table";
+
 
 export const RetailerTablePage = ({ data }) => {
   const navigate = useNavigate();
