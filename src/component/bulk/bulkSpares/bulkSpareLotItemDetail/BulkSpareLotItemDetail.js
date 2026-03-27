@@ -72,7 +72,6 @@ export const BulkSpareLotItemDetailForm = ({
   /* =========================
      FORM SETUP
   ========================= */
-  
 
   const {
     register,
@@ -118,9 +117,13 @@ export const BulkSpareLotItemDetailForm = ({
             Item Id: {initialValues?.id}
           </h1>
 
-          <h2 className={classes.box__section__head__subtitle}>
+          {/* <h2 className={classes.box__section__head__subtitle}>
             Uploaded Via CSV on {dateFormatter(initialValues.uploaded_on)}
-          </h2>
+          </h2> */}
+
+          <h1 className={classes.box__section__head__title}>
+            Lot Id: {initialValues?.request_id}
+          </h1>
         </div>
       </div>
 
@@ -209,6 +212,7 @@ export const BulkSpareLotItemDetailForm = ({
                 <FormInput
                   id="price"
                   label="Price"
+                  type="number"
                   register={register}
                   validation={{
                     required: "Price is required",
@@ -219,6 +223,7 @@ export const BulkSpareLotItemDetailForm = ({
                 <FormInput
                   id="quantity"
                   label="Quantity"
+                  type="number"
                   register={register}
                   validation={{
                     required: "Request Id is required",
@@ -229,6 +234,7 @@ export const BulkSpareLotItemDetailForm = ({
                 <FormInput
                   id="retail_price_per_piece"
                   label="Price Per Piece"
+                  type="number"
                   register={register}
                   validation={{
                     required: "Request Id is required",
