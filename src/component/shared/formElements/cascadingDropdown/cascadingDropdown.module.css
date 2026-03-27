@@ -1,0 +1,183 @@
+/* ===================== Container ===================== */
+.container {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+.dropdownRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===================== Wrapper ===================== */
+.wrapper {
+  flex: 1;
+  min-width: 140px;
+  position: relative;
+}
+
+/* ===================== Dropdown Box ===================== */
+.dropdownBox {
+  position: relative;
+  width: 100%;
+  padding: 14px 28px 10px 10px;
+  border: 1px solid #9b9b9b;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #ffffff;
+  cursor: pointer;
+  color: #2f3567;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dropdownBox:hover {
+  border-color: #2f3567;
+}
+
+.dropdownBox.selected {
+  border-color: #2f3567;
+}
+
+.dropdownBox.error {
+  border-color: #ff6f3f;
+}
+
+.dropdownBox.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ===================== Display Text ===================== */
+.displayText {
+  height: 20px;
+  line-height: 20px;
+  color: #2f3567;
+}
+
+/* ===================== Floating Label ===================== */
+.floatingLabel {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #9b9b9b;
+  background: #ffffff;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.labelActive {
+  top: 0px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2f3567;
+}
+
+.labelError {
+  color: #ff6f3f;
+}
+
+.asterisk {
+  margin-left: 2px;
+  color: inherit;
+}
+
+/* ===================== Arrow ===================== */
+.arrow {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* ===================== Error Icon ===================== */
+.errorIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff6f3f;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.errorIcon:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -28px;
+  right: 0;
+  background: #ff6f3f;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ===================== Options List ===================== */
+.optionsList {
+  list-style: none;
+  margin-top: 4px;
+  border: 1px solid #c5c5c5;
+  border-radius: 6px;
+  background: #ffffff;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 4px 0;
+  animation: fadeIn 0.15s ease;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.option {
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #2f3567;
+  transition: background 0.15s ease;
+}
+
+.option:hover {
+  background-color: #f5f6fa;
+}
+
+.selectedOption {
+  background-color: #e8ecf3;
+  font-weight: 600;
+}
+
+.optionEmpty {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #9b9b9b;
+}
+
+/* ===================== Error Text ===================== */
+.errorText {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #ff6f3f;
+}
+
+/* ===================== Animation ===================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}

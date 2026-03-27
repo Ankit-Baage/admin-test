@@ -3,8 +3,43 @@ import { useForm } from "react-hook-form";
 
 import classes from "./termsAndConditionsDetail.module.css";
 import { FormInput } from "../shared/formElements/formInput/FormInput";
-import { FormCheckboxChips } from "../shared/formElements/formCheckBoxChip/FormCheckBoxChip";
 import { FormRichText } from "../shared/formElements/formRichText/FormRichtext";
+import { CascadingDropdowns } from "../shared/formElements/cascadingDropdown/CascadingDropdown";
+
+const CATEGORY_ITEMS = [
+  {
+    id: 1,
+    menu_id: 1,
+    name: "Electronics",
+    parent_id: null,
+    level: 1,
+    is_bulk: 0,
+  },
+  {
+    id: 2,
+    menu_id: 2,
+    name: "Smartphones",
+    parent_id: 1,
+    level: 2,
+    is_bulk: 0,
+  },
+  {
+    id: 3,
+    menu_id: 6,
+    name: "Spares",
+    parent_id: 2,
+    level: 3,
+    is_bulk: 0,
+  },
+  {
+    id: 4,
+    menu_id: 9,
+    name: "Spares",
+    parent_id: 2,
+    level: 3,
+    is_bulk: 1,
+  },
+];
 
 export const TermsAndConditionsDetail = ({
   initialValues,
@@ -25,26 +60,48 @@ export const TermsAndConditionsDetail = ({
     mode: "onChange",
   });
 
-  // Register ReactQuill manually for required validation
+  // Register custom fields once on mount — validators are preserved
   useEffect(() => {
-    reset(initialValues);
     register("content", {
       required: "Content is required",
       validate: (val) => {
-        const text = new DOMParser().parseFromString(val || "", "text/html")
+        const text = new DOMParser()
+          .parseFromString(val || "", "text/html")
           .body.textContent.trim();
         return text.length > 0 || "Content is required";
       },
     });
-  }, [initialValues, reset, register]);
 
+    register("category_id", {
+      required: "Category is required",
+    });
+  }, [register]);
+
+  // Sync values when data loads — keepIsValid preserves validation state
+  useEffect(() => {
+    if (!initialValues) return;
+
+    // keepValues: false → full reset; keepErrors: false → revalidate
+    reset(initialValues, { keepDefaultValues: false });
+
+    // Override category_id with the leaf node after reset
+    if (initialValues.sub_category_id) {
+      setValue("category_id", initialValues.sub_category_id, {
+        shouldValidate: true,
+      });
+    }
+
+    // Re-sync content since reset will have set it correctly already,
+    // but trigger validation so the editor error clears
+    if (initialValues.content) {
+      setValue("content", initialValues.content, { shouldValidate: true });
+    }
+  }, [initialValues, reset, setValue]);
 
   return (
     <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
-      {/* -------------------- BASIC INFO -------------------- */}
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Terms & Conditions</h3>
-
         <div className={classes.grid}>
           <FormInput
             id="title"
@@ -54,78 +111,39 @@ export const TermsAndConditionsDetail = ({
             error={errors.title?.message}
             required
           />
-          <FormInput
-            id="main_category_id"
-            label="Mian Category"
-            register={register}
-            validation={{ required: "Main Category is required" }}
-            error={errors.main_category_id?.message}
-            required
-          />
-         
-          <FormInput
-            id="category_id"
-            label="Category"
-            register={register}
-            validation={{ required: "Category is required" }}
-            error={errors.category_id?.message}
-            required
-          />
-          <FormInput
-            id="sub_category_id"
-            label="Sub Category"
-            register={register}
-            validation={{ required: "Sub Category is required" }}
-            error={errors.sub_category_id?.message}
-            required
-          />
-          {/* <FormCheckboxChips
-            id="status"
-            label="Status"
-            options={[
-              { id: "Published", label: "Published" },
-              { id: "Draft", label: "Draft" },
-            ]}
-            watch={watch}
-            setValue={setValue}
-            register={register}
-            validation={{ required: "Status is required" }}
-            error={errors.status?.message}
-            required
-          />
-          <FormCheckboxChips
-            id="is_featured"
-            label="Blog Type"
-            options={[
-              { id: 0, label: "Normal" },
-              { id: 1, label: "Featured" },
-            ]}
-            watch={watch}
-            setValue={setValue}
-            register={register}
-            validation={{ required: "Status is required" }}
-            error={errors.status?.message}
-            required
-          /> */}
         </div>
-        
       </div>
 
-      {/* -------------------- DESCRIPTION -------------------- */}
+      <div className={classes.section}>
+        <h3 className={classes.sectionTitle}>Category</h3>
+        <CascadingDropdowns
+          items={CATEGORY_ITEMS}
+          name="category_id"
+          setValue={setValue}
+          error={errors.category_id?.message}
+          initialIds={
+            initialValues
+              ? {
+                  main_category_id: initialValues.main_category_id,
+                  category_id: initialValues.category_id,
+                  sub_category_id: initialValues.sub_category_id,
+                }
+              : null
+          }
+        />
+      </div>
+
       <div className={classes.section}>
         <FormRichText
           id="content"
           label="Content"
           value={watch("content")}
-          onChange={(val) =>
-            setValue("content", val, { shouldValidate: true })
-          }
+          onChange={(val) => setValue("content", val, { shouldValidate: true })}
           required
           error={errors.content?.message}
         />
       </div>
 
-     
       <div className={classes.actions}>
         <button
           type="button"
@@ -135,7 +153,6 @@ export const TermsAndConditionsDetail = ({
         >
           {isDeleting ? "Deleting..." : "Delete"}
         </button>
-
         <button
           type="submit"
           className={classes.submitBtn}
@@ -147,4 +164,3 @@ export const TermsAndConditionsDetail = ({
     </form>
   );
 };
-

@@ -4,15 +4,18 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import { useCreateTermsAndConditionsMutation } from "../../../services/termsAndConditions/termsAndConditionsApiSlice";
-
+import { useGetTermsAndConditionsMenuQuery } from "../../../services/termsAndConditions/termsAndConditionsMenuApiSlice";
 import { FormInput } from "../../../component/shared/formElements/formInput/FormInput";
 import { FormRichText } from "../../../component/shared/formElements/formRichText/FormRichtext";
-
+import { CascadingDropdowns } from "../../../component/shared/formElements/cascadingDropdown/CascadingDropdown";
 import classes from "./createTermsAndConditionsPage.module.css";
 
 export const CreateTermsAndConditionsPage = () => {
   const navigate = useNavigate();
   const [createTerms, { isLoading }] = useCreateTermsAndConditionsMutation();
+
+  const { data: categoryItems = [], isLoading: isMenuLoading } =
+    useGetTermsAndConditionsMenuQuery();
 
   const {
     register,
@@ -23,50 +26,50 @@ export const CreateTermsAndConditionsPage = () => {
   } = useForm({
     defaultValues: {
       title: "",
-      main_category_id: "",
-      category_id: "",
-      sub_category_id: "",
+      category_id: null,
       content: "",
     },
     mode: "onChange",
   });
 
-  // Register ReactQuill validation
   useEffect(() => {
     register("content", {
       required: "Content is required",
       validate: (val) => {
-        const text = new DOMParser().parseFromString(val || "", "text/html")
+        const text = new DOMParser()
+          .parseFromString(val || "", "text/html")
           .body.textContent.trim();
         return text.length > 0 || "Content is required";
       },
+    });
+
+    register("category_id", {
+      required: "Category is required",
     });
   }, [register]);
 
   const onSubmit = async (data) => {
     try {
       const response = await createTerms(data).unwrap();
-
       toast.success(
         response?.message?.displayMessage ||
-          "Terms & Conditions created successfully"
+          "Terms & Conditions created successfully",
       );
-
       navigate("/terms_and_conditions");
     } catch (err) {
       toast.error("Failed to create Terms & Conditions");
     }
   };
 
+  if (isMenuLoading) return <p>Loading...</p>;
+
   return (
     <div className={classes.wrapper}>
       <h2 className={classes.pageTitle}>Create Terms & Conditions</h2>
 
       <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
-        {/* -------------------- BASIC INFO -------------------- */}
         <div className={classes.section}>
           <h3 className={classes.sectionTitle}>Terms & Conditions</h3>
-
           <div className={classes.grid}>
             <FormInput
               id="title"
@@ -76,37 +79,19 @@ export const CreateTermsAndConditionsPage = () => {
               error={errors.title?.message}
               required
             />
-
-            <FormInput
-              id="main_category_id"
-              label="Main Category"
-              register={register}
-              validation={{ required: "Main Category is required" }}
-              error={errors.main_category_id?.message}
-              required
-            />
-
-            <FormInput
-              id="category_id"
-              label="Category"
-              register={register}
-              validation={{ required: "Category is required" }}
-              error={errors.category_id?.message}
-              required
-            />
-
-            <FormInput
-              id="sub_category_id"
-              label="Sub Category"
-              register={register}
-              validation={{ required: "Sub Category is required" }}
-              error={errors.sub_category_id?.message}
-              required
-            />
           </div>
         </div>
 
-        {/* -------------------- CONTENT -------------------- */}
+        <div className={classes.section}>
+          <h3 className={classes.sectionTitle}>Category</h3>
+          <CascadingDropdowns
+            items={categoryItems}
+            name="category_id"
+            setValue={setValue}
+            error={errors.category_id?.message}
+          />
+        </div>
+
         <div className={classes.section}>
           <FormRichText
             id="content"
@@ -120,7 +105,6 @@ export const CreateTermsAndConditionsPage = () => {
           />
         </div>
 
-        {/* -------------------- ACTIONS -------------------- */}
         <div className={classes.actions}>
           <button
             type="submit"
