@@ -18,14 +18,16 @@ export const MasterSpareform = () => {
   const isEditMode = Boolean(id);
 
   const { data, isLoading } = useGetMasterSparesVariantByIdQuery(id, {
-    skip: !isEditMode,
-  });
+  skip: !id,
+});
 
   const [addVariant, addState] = useAddMasterSparesVariantMutation();
   const [updateVariant, updateState] = useUpdateMasterSparesVariantMutation();
   const [deleteVariant, deleteState] = useDeleteMasterSparesVariantMutation();
 
-  const initialValues = data || {
+  const initialValues =  isEditMode && data
+  ? data
+  :  {
     brand: "",
     model: "",
     color: "",

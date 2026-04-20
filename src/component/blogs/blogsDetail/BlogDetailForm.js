@@ -127,6 +127,14 @@ export const BlogDetailForm = ({
           error={errors.seo_description?.message}
           required
         />
+        <FormTextarea
+          id="short_desc"
+          label="Short Description"
+          register={register}
+          validation={{ required: "Short Description is required" }}
+          error={errors.short_desc?.message}
+          required
+        />
       </div>
 
       {/* -------------------- DESCRIPTION -------------------- */}

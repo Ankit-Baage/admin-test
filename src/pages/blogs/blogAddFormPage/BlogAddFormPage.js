@@ -12,10 +12,7 @@ import { FormImagePreviewAndUpload } from "../../../component/shared/formElement
 import classes from "./blogFormPage.module.css";
 import { useAddBlogMutation } from "../../../services/blog/blogMutationAPiSlice";
 import { useNavigate } from "react-router-dom";
-import {
-  ddMMyyyyToSeconds,
-  ddMMyyyyToTimestamp,
-} from "../../../utils/dateFormatter";
+import { ddMMyyyyToSeconds } from "../../../utils/dateFormatter";
 
 export const BlogAddFormPage = () => {
   const navigate = useNavigate();
@@ -39,6 +36,7 @@ export const BlogAddFormPage = () => {
       description: "",
       banner_image_url: "",
       is_featured: null,
+      short_desc: "",
     },
     mode: "onChange",
   });
@@ -173,6 +171,14 @@ export const BlogAddFormPage = () => {
             register={register}
             validation={{ required: "SEO Description is required" }}
             error={errors.seo_description?.message}
+            required
+          />
+          <FormTextarea
+            id="short_desc"
+            label="Short Description"
+            register={register}
+            validation={{ required: "Short Description is required" }}
+            error={errors.short_desc?.message}
             required
           />
         </div>
