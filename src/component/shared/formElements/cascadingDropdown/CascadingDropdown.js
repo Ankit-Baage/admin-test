@@ -2,11 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { ExclamationCircleIcon } from "@heroicons/react/24/solid";
 import classes from "./cascadingDropdown.module.css";
 
-function getChildren(items, parentId, childLevel) {
-  return items.filter(
-    (item) =>
-      item.parent_id === parentId && (childLevel <= 2 || item.is_bulk === 1),
-  );
+function getChildren(items, parentId) {
+  return items.filter((item) => item.parent_id === parentId);
 }
 
 function buildSelectionChain(items, initialIds) {
@@ -28,10 +25,7 @@ function buildSelectionChain(items, initialIds) {
   chain.push(mid.id);
 
   const leaf = items.find(
-    (i) =>
-      i.menu_id === sub_category_id &&
-      i.parent_id === category_id &&
-      i.is_bulk === 1,
+    (i) => i.id === sub_category_id && i.parent_id === category_id,
   );
   if (leaf) chain.push(leaf.id);
 
@@ -138,8 +132,7 @@ export function CascadingDropdowns({
     setSelections(next);
 
     const selectedItem = items.find((i) => i.id === selectedId);
-    const childLevel = (selectedItem?.level ?? 0) + 1;
-    const children = getChildren(items, selectedId, childLevel);
+    const children = getChildren(items, selectedId);
     const isLeaf = children.length === 0;
 
     if (isLeaf) {
@@ -166,12 +159,11 @@ export function CascadingDropdowns({
     if (selectedId == null) return;
     const selectedItem = items.find((i) => i.id === selectedId);
     if (!selectedItem) return;
-    const childLevel = selectedItem.level + 1;
-    const children = getChildren(items, selectedId, childLevel);
+    const children = getChildren(items, selectedId);
     if (children.length === 0) return;
 
     levels.push({
-      label: childLevel === 2 ? "Category" : "Sub Category",
+      label: selectedItem.level === 1 ? "Category" : "Sub Category",
       options: children.map((i) => ({ value: i.id, label: i.name })),
       levelIndex: idx + 1,
     });

@@ -6,43 +6,9 @@ import { FormInput } from "../shared/formElements/formInput/FormInput";
 import { FormRichText } from "../shared/formElements/formRichText/FormRichtext";
 import { CascadingDropdowns } from "../shared/formElements/cascadingDropdown/CascadingDropdown";
 
-const CATEGORY_ITEMS = [
-  {
-    id: 1,
-    menu_id: 1,
-    name: "Electronics",
-    parent_id: null,
-    level: 1,
-    is_bulk: 0,
-  },
-  {
-    id: 2,
-    menu_id: 2,
-    name: "Smartphones",
-    parent_id: 1,
-    level: 2,
-    is_bulk: 0,
-  },
-  {
-    id: 3,
-    menu_id: 6,
-    name: "Spares",
-    parent_id: 2,
-    level: 3,
-    is_bulk: 0,
-  },
-  {
-    id: 4,
-    menu_id: 9,
-    name: "Spares",
-    parent_id: 2,
-    level: 3,
-    is_bulk: 1,
-  },
-];
-
 export const TermsAndConditionsDetail = ({
   initialValues,
+  categoryItems = [],
   onSubmit,
   onDelete,
   isSubmitting,
@@ -117,7 +83,7 @@ export const TermsAndConditionsDetail = ({
       <div className={classes.section}>
         <h3 className={classes.sectionTitle}>Category</h3>
         <CascadingDropdowns
-          items={CATEGORY_ITEMS}
+          items={categoryItems}
           name="category_id"
           setValue={setValue}
           error={errors.category_id?.message}

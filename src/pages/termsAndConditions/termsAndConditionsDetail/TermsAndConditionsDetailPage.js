@@ -8,6 +8,7 @@ import {
   useGetTermsAndConditionsByIdQuery,
   useUpdateTermsAndConditionsMutation,
 } from "../../../services/termsAndConditions/termsAndConditionsApiSlice";
+import { useGetTermsAndConditionsMenuQuery } from "../../../services/termsAndConditions/termsAndConditionsMenuApiSlice";
 
 import { TermsAndConditionsDetail } from "../../../component/termsAndConditions/TermsAndConditionsDetail";
 
@@ -19,6 +20,9 @@ export const TermsAndConditionsDetailPage = () => {
     termsAndConditionsId,
     { skip: !termsAndConditionsId }
   );
+
+  const { data: categoryItems = [], isLoading: isMenuLoading } =
+    useGetTermsAndConditionsMenuQuery();
 
   const [updateTerms] = useUpdateTermsAndConditionsMutation();
   const [deleteTerms] = useDeleteTermsAndConditionsMutation();
@@ -64,7 +68,7 @@ export const TermsAndConditionsDetailPage = () => {
     navigate("/terms_and_conditions");
   };
 
-  if (isLoading) return null;
+  if (isLoading || isMenuLoading) return null;
 
   return (
     <div className={classes.wrapper}>
@@ -74,6 +78,7 @@ export const TermsAndConditionsDetailPage = () => {
 
       <TermsAndConditionsDetail
         initialValues={termsData}
+        categoryItems={categoryItems}
         onSubmit={handleSubmit}
         onDelete={handleDelete}
       />
