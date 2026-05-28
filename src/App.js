@@ -31,8 +31,8 @@ import { InventorySparesLotItemDetailPage } from "./pages/inventory/inventorySpa
 import { BlogsOutlet } from "./pages/blogs/BlogsOutlet";
 import { BlogsListPage } from "./pages/blogs/BlogsListPage";
 import { BlogDetailPage } from "./pages/blogs/blogDetailPage/BlogDetailPage";
-
 import { BlogAddFormPage } from "./pages/blogs/blogAddFormPage/BlogAddFormPage";
+import { BlogPreviewPage } from "./pages/blogs/blogPreviewPage/BlogPreviewPage";
 import { OrderOutlet } from "./pages/order/OrderOulet";
 
 import { OrderListPage } from "./pages/order/OrderListPage";
@@ -108,7 +108,9 @@ const router = createBrowserRouter([
             children: [
               { index: true, element: <BlogsListPage /> },
               { path: ":blogId", element: <BlogDetailPage /> },
+              { path: ":blogId/preview", element: <BlogPreviewPage /> },
               { path: "add", element: <BlogAddFormPage /> },
+              { path: "add/preview", element: <BlogPreviewPage /> },
             ],
           },
 

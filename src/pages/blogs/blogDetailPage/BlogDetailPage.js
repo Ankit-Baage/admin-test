@@ -73,9 +73,16 @@ export const BlogDetailPage = () => {
     }
   };
 
+  const handlePreview = () => navigate(`/blogs/${blogId}/preview`);
+
   return isSuccess ? (
     <div className={classes.wrapper}>
-      <h2 className={classes.pageTitle}>{`Edit Blog ID:  ${blogId}`}</h2>
+      <div className={classes.pageHeader}>
+        <h2 className={classes.pageTitle}>{`Edit Blog ID:  ${blogId}`}</h2>
+        <button className={classes.previewBtn} type="button" onClick={handlePreview}>
+          Preview
+        </button>
+      </div>
       <BlogDetailForm
         initialValues={blogDetail}
         onSubmit={handleUpdate}

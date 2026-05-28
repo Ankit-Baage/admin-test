@@ -10,6 +10,15 @@
   gap: 12px;
 }
 
+/* ---------- PAGE HEADER ---------- */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- PAGE TITLE ---------- */
 .pageTitle {
   font-family: "Poppins", sans-serif;
@@ -17,6 +26,26 @@
   line-height: 28px;
   font-weight: 600;
   color: #2f3567;
+}
+
+/* ---------- PREVIEW BUTTON ---------- */
+.previewBtn {
+  padding: 8px 18px;
+  cursor: pointer;
+  color: #2f3567;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  background-color: #e8eaf6;
+  border-radius: 6px;
+  border: 1.5px solid #2f3567;
+  outline: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.previewBtn:hover {
+  background-color: #d1d5f0;
+  transform: translateY(-1px);
 }
 
 /* ---------- FORM ---------- */

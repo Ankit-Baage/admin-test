@@ -11,33 +11,39 @@ import { FormImagePreviewAndUpload } from "../../../component/shared/formElement
 
 import classes from "./blogFormPage.module.css";
 import { useAddBlogMutation } from "../../../services/blog/blogMutationAPiSlice";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { ddMMyyyyToSeconds } from "../../../utils/dateFormatter";
+
+const emptyDefaults = {
+  title: "",
+  category: "",
+  publishing_date: "",
+  slug: "",
+  seo_title: "",
+  seo_description: "",
+  status: "",
+  description: "",
+  banner_image_url: "",
+  is_featured: null,
+  short_desc: "",
+};
 
 export const BlogAddFormPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [addBlog, { isLoading: isSubmitting }] = useAddBlogMutation();
+
+  const restoredData = location.state?.blogData;
 
   const {
     register,
     handleSubmit,
     watch,
     setValue,
+    getValues,
     formState: { isValid, errors },
   } = useForm({
-    defaultValues: {
-      title: "",
-      category: "",
-      publishing_date: "",
-      slug: "",
-      seo_title: "",
-      seo_description: "",
-      status: "",
-      description: "",
-      banner_image_url: "",
-      is_featured: null,
-      short_desc: "",
-    },
+    defaultValues: restoredData || emptyDefaults,
     mode: "onChange",
   });
 
@@ -55,6 +61,11 @@ export const BlogAddFormPage = () => {
   }, [register]);
 
   const bannerUrl = watch("banner_image_url");
+
+  /* ---------- PREVIEW ---------- */
+  const handlePreview = () => {
+    navigate("/blogs/add/preview", { state: { blogData: getValues() } });
+  };
 
   /* ---------- SUBMIT ---------- */
   const onSubmit = async (values) => {
@@ -214,6 +225,13 @@ export const BlogAddFormPage = () => {
 
         {/* -------------------- ACTION -------------------- */}
         <div className={classes.actions}>
+          <button
+            type="button"
+            className={classes.previewBtn}
+            onClick={handlePreview}
+          >
+            Preview
+          </button>
           <button
             type="submit"
             className={classes.submitBtn}
