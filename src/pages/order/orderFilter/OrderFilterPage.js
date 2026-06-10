@@ -15,7 +15,7 @@ import { useGetOrdersListQuery } from "../../../services/order/orderApiSlice";
 import classes from "./orderFilterPage.module.css";
 
 const approvalStatusArray = [
-  { id: "", label: "Select Approval Status" },
+  { id: "", label: "Approval Status" },
   { id: "0", label: "Pending" },
   { id: "1", label: "Approved" },
   { id: "2", label: "Rejected" },
@@ -73,7 +73,7 @@ export const OrderFilterPage = () => {
       <div className={classes.box__content}>
         <CustomDropdown
           id="status"
-          label="Select Approval Status"
+          label="Approval Status"
           options={approvalStatusArray}
           selectedId={status ?? ""} // <-- FIX
           onSelection={(_, value) => updateURLAndStore("status", value)}

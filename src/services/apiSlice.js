@@ -22,6 +22,8 @@ export const apiSlice = createApi({
   tagTypes: [
     "login",
     "user",
+    "Orders",
+    "orderDetail",
     "prexo",
     "vrp",
     "spares",

@@ -9,10 +9,22 @@ export const orderMutationApiSlice = apiSlice.injectEndpoints({
         method: "PATCH",
         body: patchData,
       }),
-      // Invalidate the specific order tag so queries refetch
       invalidatesTags: (result, error, { id }) => [{ type: "Orders", id }],
+    }),
+    updateShipmentStatus: builder.mutation({
+      query: ({ orderId, id, status }) => ({
+        url: `orders/${orderId}`,
+        method: "PATCH",
+        body: { id, status },
+      }),
+      invalidatesTags: (result, error, { orderId }) => [
+        { type: "Orders", id: orderId },
+      ],
     }),
   }),
 });
 
-export const { useUpdateOrderMutation } = orderMutationApiSlice;
+export const {
+  useUpdateOrderMutation,
+  useUpdateShipmentStatusMutation,
+} = orderMutationApiSlice;

@@ -41,10 +41,18 @@ export const ordersListSlice = apiSlice.injectEndpoints({
       },
       providesTags: (result, error, id) => [{ type: "Orders", id }],
     }),
+    downloadInvoice: builder.query({
+      query: ({ orderId, shipment_id }) =>
+        `orders/${orderId}/${shipment_id}/invoice`,
+    }),
   }),
 });
 
-export const { useGetOrdersListQuery, useGetOrderByIdQuery } = ordersListSlice;
+export const {
+  useGetOrdersListQuery,
+  useGetOrderByIdQuery,
+  useLazyDownloadInvoiceQuery,
+} = ordersListSlice;
 
 // ---------------- Filter → Query Arg ----------------
 const selectOrderFilter = (state) => state.orderFilter;

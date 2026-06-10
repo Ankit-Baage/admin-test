@@ -161,7 +161,7 @@
 /* ---------- TABLET: 601px and above ---------- */
 @media (min-width: 601px) {
   .wrapper {
-    max-width: 720px;
+    /* max-width: 720px; */
     padding: 0 20px 20px;
     gap: 16px;
   }
@@ -206,7 +206,7 @@
 /* ---------- DESKTOP: 1025px and above ---------- */
 @media (min-width: 1025px) {
   .wrapper {
-    max-width: 1024px;
+    /* max-width: 1024px; */
     padding: 0 24px 48px;
     gap: 24px;
   }
