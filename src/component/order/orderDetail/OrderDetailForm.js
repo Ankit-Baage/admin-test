@@ -175,7 +175,6 @@ export const OrderDetailForm = ({
                   key={shipment.shipment_id}
                   shipment={shipment}
                   orderId={orderId}
-                  onChange={onShipmentChange}
                 />
               ))}
             </div>

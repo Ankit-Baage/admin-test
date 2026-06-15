@@ -1,47 +1,31 @@
 
-import { useMemo, useCallback } from "react";
+import { useMemo, useRef, useState } from "react";
 import classes from "./shipment.module.css";
 
-import { CustomSelectDropdown } from "../../../../component/customSelect/CustomSelectDropdown";
 import { shipmentDetailTableColumnsConfig } from "./shipmentDetailTableColumnsConfig";
 import { Table } from "../../../../component/table/Table";
 import { ShipmentStatusBadge } from "../OrderDetailPage";
-import { ArrowDownTrayIcon, ArrowUpTrayIcon } from "@heroicons/react/24/outline";
-import { useLazyDownloadInvoiceQuery } from "../../../../services/order/orderApiSlice";
+import { ArrowDownTrayIcon, ArrowUpTrayIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import {
+  useLazyDownloadInvoiceQuery,
+  useUploadInvoiceMutation,
+} from "../../../../services/order/orderApiSlice";
+import { toast } from "react-toastify";
 
-export const Shipment = ({ shipment, orderId, onChange }) => {
-  const [triggerDownload, { isFetching }] = useLazyDownloadInvoiceQuery();
-  const hasInvoice = useMemo(() => {
-    if (shipment?.invoice_url) return true;
+export const Shipment = ({ shipment, orderId }) => {
+  const [triggerDownload, { isFetching: isDownloading }] = useLazyDownloadInvoiceQuery();
+  const [uploadInvoice, { isLoading: isUploading }] = useUploadInvoiceMutation();
+  const fileInputRef = useRef(null);
+  const [isUploaded, setIsUploaded] = useState(false);
 
-    return shipment?.items?.some((item) => item?.invoice_url);
-  }, [shipment]);
+  const hasInvoice = !!shipment?.invoice_url;
+
   const columnDefs = useMemo(() => {
     if (!shipment?.category) return [];
-
     const hasVrp = shipment.category === "VRP";
-
     return shipmentDetailTableColumnsConfig.shipmentDetail(null, null, hasVrp);
   }, [shipment?.category]);
 
-  // 🔥 FIXED FUNCTION (UI same, logic updated)
-  const handleStatusSelect = useCallback(
-    (statusId) => {
-      if (!statusId || statusId === shipment.status_id) return;
-
-      const selectedStatus = shipment.shipment_valid_status.find(
-        (s) => Number(s.id) === Number(statusId),
-      );
-      
-      onChange({
-        shipment_id: shipment.shipment_id,
-        status: Number(statusId),
-        statusLabel: selectedStatus?.label,
-        currentStatus: shipment.status,
-      });
-    },
-    [shipment, onChange],
-  );
   const handleDownloadInvoice = async () => {
     try {
       const res = await triggerDownload({
@@ -50,16 +34,12 @@ export const Shipment = ({ shipment, orderId, onChange }) => {
       }).unwrap();
 
       const url = res?.data?.invoice_url;
-
       if (!url) return;
 
-    
-      window.open(url, "_blank");
-
-      // ✅ DOWNLOAD as PDF
       const link = document.createElement("a");
       link.href = url;
-      link.download = "invoice.pdf"; // force .pdf name
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -67,25 +47,30 @@ export const Shipment = ({ shipment, orderId, onChange }) => {
       console.error("Download failed", err);
     }
   };
-  // const handleDownloadInvoice = () => {
-  //   const url =
-  //     shipment?.invoice_url ||
-  //     shipment?.items?.find((i) => i?.invoice_url)?.invoice_url;
 
-  //   if (!url) return;
+  const handleUploadClick = () => {
+    fileInputRef.current?.click();
+  };
 
-  //   const link = document.createElement("a");
-  //   link.href = url;
-  //   link.target = "_blank";
-  //   link.download = "invoice.pdf";
-  //   link.click();
-  // };
-  const validStatuses = shipment?.shipment_valid_status || [];
-  const hasMultipleStatuses = validStatuses.length > 1;
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = "";
+
+    try {
+      await uploadInvoice({
+        orderId,
+        shipment_id: shipment.shipment_id,
+        file,
+      }).unwrap();
+      setIsUploaded(true);
+    } catch (err) {
+      toast.error(err?.data?.message?.displayMessage || "Upload failed");
+    }
+  };
 
   return (
     <div className={classes.box}>
-      {/* HEADER + ACTIONS — one row on md+ */}
       <div className={classes.topBar}>
         <div className={classes.topBar__left}>
           <h2 className={classes.title}>{shipment?.title}</h2>
@@ -93,31 +78,36 @@ export const Shipment = ({ shipment, orderId, onChange }) => {
         </div>
 
         <div className={classes.topBar__right}>
-          <div className={classes.actions__wrapper}>
-            <CustomSelectDropdown
-              placeholder="Change Status"
-              options={validStatuses}
-              value={shipment.status_id}
-              onChange={handleStatusSelect}
-              disabled={!hasMultipleStatuses}
-            />
-          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/pdf"
+            hidden
+            onChange={handleFileChange}
+          />
 
           <button
-            className={classes.uploadBtn}
-            disabled={hasInvoice || isFetching}
+            type="button"
+            className={isUploaded ? classes.uploadBtn__success : classes.uploadBtn}
+            onClick={isUploaded ? undefined : handleUploadClick}
+            disabled={isUploading}
           >
-            <ArrowUpTrayIcon className={classes.btnIcon} />
-            <span>Upload Invoice</span>
+            {isUploaded ? (
+              <CheckCircleIcon className={classes.btnIcon} />
+            ) : (
+              <ArrowUpTrayIcon className={classes.btnIcon} />
+            )}
+            <span>{isUploading ? "Uploading..." : isUploaded ? "Uploaded" : "Upload Invoice"}</span>
           </button>
 
           <button
+            type="button"
             className={classes.downloadBtn}
             onClick={handleDownloadInvoice}
-            disabled={!hasInvoice || isFetching}
+            disabled={!hasInvoice || isDownloading}
           >
             <ArrowDownTrayIcon className={classes.btnIcon} />
-            <span>{isFetching ? "Downloading..." : "Download Invoice"}</span>
+            <span>{isDownloading ? "Downloading..." : "Download Invoice"}</span>
           </button>
         </div>
       </div>

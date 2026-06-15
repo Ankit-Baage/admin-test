@@ -45,6 +45,17 @@ export const ordersListSlice = apiSlice.injectEndpoints({
       query: ({ orderId, shipment_id }) =>
         `orders/${orderId}/${shipment_id}/invoice`,
     }),
+    uploadInvoice: builder.mutation({
+      query: ({ orderId, shipment_id, file }) => {
+        const formData = new FormData();
+        formData.append("file", file);
+        return {
+          url: `orders/${orderId}/${shipment_id}/invoice`,
+          method: "POST",
+          body: formData,
+        };
+      },
+    }),
   }),
 });
 
@@ -52,6 +63,7 @@ export const {
   useGetOrdersListQuery,
   useGetOrderByIdQuery,
   useLazyDownloadInvoiceQuery,
+  useUploadInvoiceMutation,
 } = ordersListSlice;
 
 // ---------------- Filter → Query Arg ----------------
