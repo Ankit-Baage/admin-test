@@ -3,8 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const refundInitiationFilterSlice = createSlice({
   name: "refundInitiationFilter",
   initialState: {
-    status: null,
-    search: null,
+    status: "",
+    search: "",
   },
   reducers: {
     setRefundInitiationStatusFilter: (state, action) => {

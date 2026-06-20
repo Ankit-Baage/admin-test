@@ -183,27 +183,27 @@
   font-size: 13px;
   font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(135deg, #3b5bdb, #5c7cfa);
+  background: linear-gradient(135deg, #2F3567 0%, #5561A0 100%);
   border: none;
   border-radius: 9px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(59, 91, 219, 0.3);
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.3);
   transition: all 0.2s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(59, 91, 219, 0.42);
-  background: linear-gradient(135deg, #364fc7, #4c6ef5);
+  box-shadow: 0 4px 14px rgba(47, 53, 103, 0.45);
+  background: linear-gradient(135deg, #252c57 0%, #4a5490 100%);
 }
 
 .submitBtn:active:not(:disabled) {
   transform: translateY(0);
-  box-shadow: 0 3px 10px rgba(59, 91, 219, 0.3);
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.3);
 }
 
 .submitBtn:disabled {
-  background: linear-gradient(135deg, #c8cfdf, #d6daeb);
+  background: linear-gradient(135deg, #c8cbda 0%, #d6d9e8 100%);
   color: #9ca3af;
   cursor: not-allowed;
   box-shadow: none;

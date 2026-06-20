@@ -11,7 +11,6 @@ import {
 } from "../../../store/orderFilterSlice";
 import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown";
 import { SearchInput } from "../../../component/shared/formElements/searchInput/SearchInput";
-import { useGetOrdersListQuery } from "../../../services/order/orderApiSlice";
 import classes from "./orderFilterPage.module.css";
 
 const approvalStatusArray = [
@@ -50,11 +49,6 @@ export const OrderFilterPage = () => {
     },
     [dispatch, searchParams, setSearchParams],
   );
-
-  // 🔹 Debounced search
-
-  // 🔹 Fire API automatically whenever filters change
-  useGetOrdersListQuery({ status, search });
 
   return (
     <div className={classes.box}>

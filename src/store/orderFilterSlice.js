@@ -3,8 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const orderFilterSlice = createSlice({
   name: "orderFilter",
   initialState: {
-    status: null,
-    search: null,
+    status: "",
+    search: "",
   },
   reducers: {
     setStatusFilter: (state, action) => {

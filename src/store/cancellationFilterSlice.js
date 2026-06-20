@@ -3,8 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const cancellationFilterSlice = createSlice({
   name: "cancellationFilter",
   initialState: {
-    status: null,
-    search: null,
+    status: "",
+    search: "",
   },
   reducers: {
     setCancellationStatusFilter: (state, action) => {
