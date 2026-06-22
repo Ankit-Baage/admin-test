@@ -64,7 +64,7 @@ export const BlogsFilterPage = () => {
       </div>
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Order Id or Transaction Id"
+          placeholder="Search by Blog Id"
           value={search || ""}
           onSearch={(text) => updateURLAndStore("search", text)}
           onClear={() => updateURLAndStore("search", "")}
