@@ -9,7 +9,7 @@ import { StatusPill } from "../../order/orderTable/orderTableColumnsConfig";
 const columnHelper = createColumnHelper();
 
 export const cancellationTableColumnsConfig = (handleNavigateToDetail) => [
-  columnHelper.accessor("id", {
+  columnHelper.accessor("order_id_label", {
     header: "ID",
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,

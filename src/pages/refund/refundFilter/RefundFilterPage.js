@@ -60,7 +60,7 @@ export const RefundFilterPage = ({ filters }) => {
       {/* Search input */}
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Order Id or Transaction Id"
+          placeholder="Search by Order Id or Shipment Id"
           value={search}
           onSearch={(text) => updateURLAndStore("search", text)}
           onClear={() => updateURLAndStore("search", "")}

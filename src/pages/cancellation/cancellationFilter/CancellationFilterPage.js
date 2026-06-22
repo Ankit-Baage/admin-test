@@ -67,7 +67,7 @@ export const CancellationFilterPage = () => {
       {/* Search input */}
       <div className={classes.box__content}>
         <SearchInput
-          placeholder="Search by Order Id or Transaction Id"
+          placeholder="Search by Order Id"
           value={search}
           onSearch={(text) => updateURLAndStore("search", text)}
           onClear={() => updateURLAndStore("search", "")}
