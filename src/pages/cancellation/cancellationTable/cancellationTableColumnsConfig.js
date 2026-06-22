@@ -10,7 +10,7 @@ const columnHelper = createColumnHelper();
 
 export const cancellationTableColumnsConfig = (handleNavigateToDetail) => [
   columnHelper.accessor("order_id_label", {
-    header: "ID",
+    header: "Order Id",
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,
   }),

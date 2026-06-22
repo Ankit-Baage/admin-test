@@ -10,15 +10,15 @@ const columnHelper = createColumnHelper();
 
 export const refundTableColumnsConfig = (handleNavigateToDetail) => [
   columnHelper.accessor("order_id_label", {
-    header: "ID",
-    cell: (info) => info.getValue(),
-    footer: (props) => props.column.id,
-  }),
-  columnHelper.accessor("order_id", {
     header: "Order Id",
     cell: (info) => info.getValue(),
     footer: (props) => props.column.id,
   }),
+  // columnHelper.accessor("order_id", {
+  //   header: "Order Id",
+  //   cell: (info) => info.getValue(),
+  //   footer: (props) => props.column.id,
+  // }),
   columnHelper.accessor("delivered_on", {
     header: "Delivered On",
     cell: (info) => dateFormatter(info.getValue()),
