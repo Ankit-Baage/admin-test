@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import logo from "../../assets/logoWithName.svg";
 import { Bars3Icon } from "@heroicons/react/24/outline";
 import classes from "./header.module.css";
@@ -7,7 +8,6 @@ export const Header = ({ onMenuClick }) => {
   return (
     <div className={classes.container}>
       <div className={classes.container__box}>
-        
         {/* Menu Button */}
         <button
           className={classes.menuBtn}
@@ -18,10 +18,9 @@ export const Header = ({ onMenuClick }) => {
         </button>
 
         {/* Logo */}
-        <div className={classes.container__box__logo}>
+        <Link to="/" className={classes.container__box__logo}>
           <img src={logo} alt="Logo" className={classes.container__box__img} />
-        </div>
-
+        </Link>
       </div>
     </div>
   );

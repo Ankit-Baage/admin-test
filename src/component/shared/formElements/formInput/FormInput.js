@@ -12,6 +12,7 @@ export const FormInput = ({
   readOnly = false, // ✅ NEW
   value,
   onChange,
+  onKeyDown,
   error,
   required = false,
 }) => {
@@ -34,6 +35,7 @@ export const FormInput = ({
           {...(register ? register(id, validation) : {})}
           value={register ? undefined : value}
           onChange={register ? undefined : onChange}
+          onKeyDown={onKeyDown}
           placeholder=" "
         />
 
