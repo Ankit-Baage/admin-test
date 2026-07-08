@@ -42,7 +42,7 @@ export function checkAuthLoader() {
   const expirationTime = Cookies.get("expirationTime");
 
   if (!token || !expirationTime) {
-    return redirect("login");
+    return redirect("/login");
   }
 
   return null;

@@ -10,11 +10,13 @@ import { CustomDropdown } from "../../../component/customdropdown/CustomDropdown
 
 export const moduleArray = [
   { id: "", label: "Select Module" },
-  { id: "home", label: "Home" },
+  { id: "spares_home", label: "Spares Home" },
   { id: "vrp", label: "VRP" },
   { id: "spares", label: "Spares" },
   { id: "open_box", label: "Open Box" },
   { id: "new_phone", label: "New Phone" },
+  { id: "global_home", label: "Global Home" },
+  { id: "bulk_deals_home", label: "Bulk Deals Home" },
 ];
 
 export const pageArray = [

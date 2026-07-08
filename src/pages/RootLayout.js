@@ -9,23 +9,23 @@ export const RootLayout = () => {
 
   useEffect(() => {
     if (!token) {
-      navigate("login");
+      navigate("/login");
       return;
     }
 
     if (token === "EXPIRED") {
-      navigate("login");
+      navigate("/login");
       return;
     }
 
     const tokenDuration = getExpirationDuration();
     if (!tokenDuration || tokenDuration <= 0) {
-      navigate("login");
+      navigate("/login");
       return;
     }
 
     const timeoutId = setTimeout(() => {
-      navigate("login");
+      navigate("/login");
     }, tokenDuration);
 
     return () => clearTimeout(timeoutId);
