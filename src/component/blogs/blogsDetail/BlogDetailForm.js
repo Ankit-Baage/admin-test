@@ -118,6 +118,21 @@ export const BlogDetailForm = ({
             error={errors.status?.message}
             required
           />
+           <FormCheckboxChips
+            id="platform"
+            label="Platform"
+            options={[
+              { id: "All", label: "All" },
+              { id: "Fuevation", label: "Fuevation" },
+              { id: "MarketPlace", label: "Market Place" },
+            ]}
+            watch={watch}
+            setValue={setValue}
+            register={register}
+            validation={{ required: "Platform is required" }}
+            error={errors.platform?.message}
+            required
+          />
         </div>
         <FormTextarea
           id="seo_description"

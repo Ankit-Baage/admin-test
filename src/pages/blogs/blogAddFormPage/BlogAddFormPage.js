@@ -26,6 +26,7 @@ const emptyDefaults = {
   banner_image_url: "",
   is_featured: null,
   short_desc: "",
+  platform: null,
 };
 
 export const BlogAddFormPage = () => {
@@ -82,6 +83,7 @@ export const BlogAddFormPage = () => {
         response?.message?.displayMessage || "Blog Created Successfully",
       );
       navigate("/blogs");
+      console.log(payload)
     } catch (err) {
       console.error(err);
       toast.error(
@@ -172,6 +174,21 @@ export const BlogAddFormPage = () => {
               register={register}
               validation={{ required: "Blog Type is required" }}
               error={errors.is_featured?.message}
+              required
+            />
+            <FormCheckboxChips
+              id="platform"
+              label="Platform"
+              options={[
+                { id: "All", label: "All" },
+                { id: "Fuevation", label: "Fuevation" },
+                { id: "MarketPlace", label: "Market Place" },
+              ]}
+              watch={watch}
+              setValue={setValue}
+              register={register}
+              validation={{ required: "Platform is required" }}
+              error={errors.platform?.message}
               required
             />
           </div>
