@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.258a36fe.css",
-    "main.js": "/static/js/main.1ec9f11a.js",
+    "main.css": "/static/css/main.2a19b353.css",
+    "main.js": "/static/js/main.63d1fc41.js",
     "static/js/453.a32b1f08.chunk.js": "/static/js/453.a32b1f08.chunk.js",
     "static/media/new_phone.svg": "/static/media/new_phone.4b078645c5682e0c8378ec37d42b1e7c.svg",
     "static/media/payment.svg": "/static/media/payment.c6989f2534cb32ea70bc1ee140d33fa2.svg",
@@ -30,12 +30,12 @@
     "static/media/profileVerification.svg": "/static/media/profileVerification.df77616713e4695b192951feae49523b.svg",
     "static/media/transaction.svg": "/static/media/transaction.70319f277e9ee82ea3273fc08c5de4f0.svg",
     "static/media/totalSales.svg": "/static/media/totalSales.7ed645bb4f680be4ead79cbb47eb624b.svg",
-    "main.258a36fe.css.map": "/static/css/main.258a36fe.css.map",
-    "main.1ec9f11a.js.map": "/static/js/main.1ec9f11a.js.map",
+    "main.2a19b353.css.map": "/static/css/main.2a19b353.css.map",
+    "main.63d1fc41.js.map": "/static/js/main.63d1fc41.js.map",
     "453.a32b1f08.chunk.js.map": "/static/js/453.a32b1f08.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.258a36fe.css",
-    "static/js/main.1ec9f11a.js"
+    "static/css/main.2a19b353.css",
+    "static/js/main.63d1fc41.js"
   ]
 }
