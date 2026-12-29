@@ -2,15 +2,11 @@
   padding: 0 20px;
 }
 
-
-
 .container__outlet {
   display: flex;
   column-gap: 12px;
  padding-top: 100px;
 }
-
-
 
 .container__outlet__box {
   flex-grow: 1;

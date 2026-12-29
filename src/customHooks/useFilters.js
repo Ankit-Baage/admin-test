@@ -1,94 +1,48 @@
-import { useEffect, useRef, useCallback } from "react";
-import { useDispatch, useSelector, shallowEqual } from "react-redux";
-import { useSearchParams } from "react-router-dom";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router";
 
-export function useFilters({
-  selector,
-  action,
-  resetAction,
-  arrayFields = [],
-}) {
-  const dispatch = useDispatch();
-  const reduxFilters = useSelector(selector, shallowEqual);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialized = useRef(false);
+const fields = {
+  search: ["status", "search"],
+  advertisement: ["category", "page"],
+  seller: ["seller_id", "status"],
+  terms: ["main_category_id", "category_id", "sub_category_id"],
+  master: ["brand", "model", "spare"],
+};
 
-  // Initialize Redux from URL on mount AND when returning to page
-  useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-
-    const initialFilters = {};
-    let hasParams = false;
-
-    for (const [key, value] of searchParams.entries()) {
-      if (!value || value === "null") continue;
-      hasParams = true;
-      let val = value.includes(",") ? value.split(",") : value;
-      if (arrayFields.includes(key)) val = Array.isArray(val) ? val : [val];
-      initialFilters[key] = val;
+export function useFilters(scope = "search") {
+  const [params, setParams] = useSearchParams();
+  const filters = useMemo(() => {
+    const result = {};
+    for (const key of fields[scope]) {
+      if (scope === "master") {
+        result[key] = params
+          .getAll(key)
+          .flatMap((value) => value.split(","))
+          .filter(Boolean);
+      } else if (params.get(key)) {
+        result[key] = params.get(key);
+      }
     }
+    return result;
+  }, [params, scope]);
 
-    // If URL has params, sync them to Redux
-    if (hasParams) {
-      dispatch(action(initialFilters));
-    } else {
-      // If URL is empty, clear Redux state
-      dispatch(resetAction());
+  function setFilters(update) {
+    const values = typeof update === "function" ? update(filters) : update;
+    const next = new URLSearchParams(params);
+    for (const key of fields[scope]) {
+      if (!(key in values)) continue;
+      const value = values[key];
+      if (value == null || value === "" || value.length === 0) next.delete(key);
+      else next.set(key, Array.isArray(value) ? value.join(",") : value);
     }
-  }, [dispatch, action, resetAction, searchParams, arrayFields]);
+    setParams(next);
+  }
 
-  // Build URL params (skip null / empty arrays)
-  const buildUrlParams = useCallback((filters) => {
-    const params = new URLSearchParams();
-    Object.entries(filters).forEach(([key, val]) => {
-      if (val === undefined || val === null) return;
-      if (Array.isArray(val) && val.length === 0) return;
-      params.set(key, Array.isArray(val) ? val.join(",") : val);
-    });
-    return params;
-  }, []);
-
-  // Set multiple filters at once
-  const setFilters = useCallback(
-    (newFiltersOrFn) => {
-      dispatch((_, getState) => {
-        const currentFilters = selector(getState());
-        const mergedFilters =
-          typeof newFiltersOrFn === "function"
-            ? newFiltersOrFn(currentFilters)
-            : { ...currentFilters, ...newFiltersOrFn };
-
-        dispatch(action(mergedFilters));
-        setSearchParams(buildUrlParams(mergedFilters), { replace: true });
-      });
-    },
-    [dispatch, action, selector, buildUrlParams, setSearchParams]
-  );
-
-  // Clear single filter
-  const clearOne = useCallback(
-    (key) => {
-      const val = arrayFields.includes(key) ? [] : null;
-      const updatedFilters = { ...reduxFilters, [key]: val };
-      dispatch(action({ [key]: val }));
-      setSearchParams(buildUrlParams(updatedFilters), { replace: true });
-    },
-    [
-      reduxFilters,
-      dispatch,
-      action,
-      arrayFields,
-      buildUrlParams,
-      setSearchParams,
-    ]
-  );
-
-  // Clear all filters
-  const clearAll = useCallback(() => {
-    dispatch(resetAction());
-    setSearchParams(new URLSearchParams(), { replace: true });
-  }, [dispatch, resetAction, setSearchParams]);
-
-  return { filters: reduxFilters, setFilters, clearOne, clearAll };
+  return {
+    filters,
+    setFilters,
+    updateFilter: (key, value) => setFilters({ [key]: value }),
+    clearAll: () =>
+      setFilters(Object.fromEntries(fields[scope].map((key) => [key, null]))),
+  };
 }

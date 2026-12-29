@@ -1,0 +1,83 @@
+.box {
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box__title {
+  color: #2f3567;
+  font-size: 20px;
+  line-height: 21px;
+  font-weight: 700;
+  font-family: "Poppins", sans;
+}
+
+.box__content {
+  /* width: 60%; */
+  flex-grow: 1;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.box__content__filter {
+  width: 25%;
+}
+
+.box__btn {
+  width: max-content;
+  display: flex;
+  align-items: center;
+  column-gap: 6px;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #2f3567 0%, #5561a0 100%);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(47, 53, 103, 0.3);
+}
+
+/* Optional hover effect */
+.box__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(47, 53, 103, 0.4);
+}
+
+.icon {
+  width: 24px;
+}
+
+/* ===========================
+   DISABLED STATE (FINAL)
+=========================== */
+
+.box__btn:disabled {
+  background: #e1e3ec; /* flat neutral gray */
+  color: #9da0b3; /* muted text */
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+
+  /* CRITICAL */
+  transition: none;
+}
+
+/* Kill hover & active completely */
+.box__btn:disabled:hover,
+.box__btn:disabled:active {
+  background: #e1e3ec;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Icon should also look disabled */
+.box__btn:disabled .icon {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

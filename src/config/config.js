@@ -1,9 +1,9 @@
 // export const baseUrl = "https://dev.backend.mobigarage.com/";
 
 export const baseUrl =
-  process.env.REACT_APP_PROD_ENV === "TRUE"
-    ? process.env.REACT_APP_PROD_BASE_URL
-    : process.env.REACT_APP_DEV_BASE_URL;
+  import.meta.env.REACT_APP_PROD_ENV === "TRUE"
+    ? import.meta.env.REACT_APP_PROD_BASE_URL
+    : import.meta.env.REACT_APP_DEV_BASE_URL;
 
 export const version = "v1/";
 export const mode = "mp/";
@@ -27,8 +27,6 @@ export const ordersListUrl = `${baseUrl}${version}${mode}${role}${orders}`
 const coupons ='coupons/' 
 
 export const couponListUrl=`${baseUrl}${version}${mode}${coupons}`
-
-
 
 const filterEndPoint = (category) => `${baseUrl}${version}${mode}${category}/filter_v3`;
 

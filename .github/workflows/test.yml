@@ -1,4 +1,4 @@
-name: Test
+﻿name: Test
 
 on:
   push:
@@ -25,5 +25,71 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm run test:ci -- --runInBand
+      - name: Run minimum build gate
+        id: minimum-gate
+        run: npm run build
+
+      - name: Run repository tests
+        id: module-tests
+        run: npm run test:ci
+
+      - name: Send results to Test Hub
+        if: always()
+        env:
+          TESTHUB_URL: ${{ vars.TESTHUB_URL }}
+          TESTHUB_PROJECT_ID: ${{ vars.TESTHUB_PROJECT_ID }}
+          TESTHUB_ASSIGNMENT_ID: ${{ vars.TESTHUB_ASSIGNMENT_ID }}
+          TESTHUB_WEBHOOK_SECRET: ${{ secrets.TESTHUB_WEBHOOK_SECRET }}
+          JOB_STATUS: ${{ job.status }}
+          GATE_OUTCOME: ${{ steps.minimum-gate.outcome }}
+          TEST_OUTCOME: ${{ steps.module-tests.outcome }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TESTHUB_URL" || -z "$TESTHUB_PROJECT_ID" || -z "$TESTHUB_WEBHOOK_SECRET" ]]; then
+            echo "::notice::Test Hub callback is not configured; set TESTHUB_URL and TESTHUB_PROJECT_ID variables plus TESTHUB_WEBHOOK_SECRET secret."
+            exit 0
+          fi
+
+          event="RUN_FAILED"
+          if [[ "$JOB_STATUS" == "success" ]]; then event="RUN_COMPLETED"; fi
+
+          status_for_hub() {
+            case "$1" in
+              success) echo PASSED ;;
+              failure) echo FAILED ;;
+              *) echo SKIPPED ;;
+            esac
+          }
+
+          payload=$(jq -n \
+            --arg projectId "$TESTHUB_PROJECT_ID" \
+            --arg assignmentId "$TESTHUB_ASSIGNMENT_ID" \
+            --arg event "$event" \
+            --arg externalId "github-${RUN_ID}-${RUN_ATTEMPT}" \
+            --arg runName "${REPOSITORY} CI" \
+            --arg actor "$ACTOR" \
+            --arg branch "$BRANCH" \
+            --arg commitSha "$COMMIT_SHA" \
+            --arg pullRequestUrl "$PULL_REQUEST_URL" \
+            --arg reportUrl "${SERVER_URL}/${REPOSITORY}/actions/runs/${RUN_ID}" \
+            --arg gateStatus "$(status_for_hub "$GATE_OUTCOME")" \
+            --arg testStatus "$(status_for_hub "$TEST_OUTCOME")" \
+            '{projectId: ($projectId|tonumber), source:"github-actions", event:$event,
+              externalId:$externalId, runName:$runName, actor:$actor, branch:$branch,
+              commitSha:$commitSha, pullRequestUrl:$pullRequestUrl, reportUrl:$reportUrl,
+              minimumGateStatus:$gateStatus, testSuiteStatus:$testStatus} +
+             (if $assignmentId == "" then {} else {assignmentId:($assignmentId|tonumber)} end)')
+
+          curl --fail-with-body --silent --show-error \
+            -X POST "${TESTHUB_URL%/}/api/webhooks/ci" \
+            -H 'content-type: application/json' \
+            -H "x-testhub-webhook-secret: ${TESTHUB_WEBHOOK_SECRET}" \
+            --data "$payload"

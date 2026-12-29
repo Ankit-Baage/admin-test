@@ -1,0 +1,39 @@
+.box {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* .box__content {
+  display: flex;
+  column-gap: 60px;
+  align-items: center;
+  width: 20%;
+  
+} */
+
+.box__content__title {
+  color: #2f3567;
+  font-size: 20px;
+  line-height: 21px;
+  font-weight: 700;
+  font-family: "Poppins", sans;
+}
+
+.box__content__dropdown {
+  width: 20%;
+}
+
+.box__btn {
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  font-family: "Poppins", sans;
+  background-color: #FF6F3F;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+
+}
