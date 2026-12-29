@@ -22,4 +22,3 @@ export const formatDate = (timestamp) => {
 
   return `${day}/${month}/${year}`;
 };
-

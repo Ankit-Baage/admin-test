@@ -12,7 +12,6 @@ export const dateFormatter = (seconds) => {
   return `${day}/${month}/${year}`;
 };
 
-
 export const formatToYYYYMMDD = (dateString) => {
   if (!dateString) return "";
 

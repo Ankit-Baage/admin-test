@@ -12,9 +12,6 @@ button {
   background-color: transparent;
 }
 
-
-
-
 body {
 
   -webkit-font-smoothing: antialiased;
@@ -27,12 +24,9 @@ code {
     monospace;
 }
 
-
 .hide-scroll {
   overflow: hidden;
 }
-
-
 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
