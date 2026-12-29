@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 
 import { Header } from "../../components/Header";
 import { SideBar } from "../../components/SideBar";
-import classes from "./dashBoard.module.css";
+import classes from "./dashboard.module.css";
 
 export const DashBoardPage = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
